@@ -1,0 +1,204 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :customer:preBuild UP-TO-DATE
+> Task :customer:preReleaseBuild UP-TO-DATE
+> Task :customer:generateReleaseResValues
+> Task :customer:mapReleaseSourceSetPaths
+> Task :customer:generateReleaseResources
+> Task :customer:createReleaseCompatibleScreenManifests
+> Task :customer:extractDeepLinksRelease
+> Task :customer:mergeReleaseResources
+> Task :customer:processReleaseMainManifest
+> Task :customer:processReleaseManifest
+> Task :customer:processApplicationManifestReleaseForBundle
+> Task :customer:checkReleaseAarMetadata
+> Task :customer:packageReleaseResources
+> Task :customer:parseReleaseLocalResources
+> Task :customer:extractReleaseVersionControlInfo
+> Task :customer:checkReleaseDuplicateClasses
+> Task :customer:javaPreCompileRelease
+> Task :customer:desugarReleaseFileDependencies
+> Task :customer:mergeReleaseStartupProfile
+> Task :customer:processReleaseManifestForPackage
+> Task :customer:mergeExtDexRelease
+> Task :customer:mergeReleaseShaders
+> Task :customer:compileReleaseShaders NO-SOURCE
+> Task :customer:generateReleaseAssets UP-TO-DATE
+> Task :customer:mergeReleaseAssets
+> Task :customer:processReleaseJavaRes NO-SOURCE
+> Task :customer:mergeReleaseJniLibFolders
+> Task :customer:mergeReleaseNativeLibs NO-SOURCE
+> Task :customer:stripReleaseDebugSymbols NO-SOURCE
+> Task :customer:writeReleaseAppMetadata
+> Task :customer:mergeReleaseArtProfile
+> Task :customer:processReleaseResources
+> Task :customer:collectReleaseDependencies
+> Task :customer:mergeReleaseJavaResource
+> Task :customer:bundleReleaseResources
+
+> Task :customer:compileReleaseJavaWithJavac
+Note: /home/runner/work/wasselahlak/wasselahlak/android/customer/src/main/java/com/wasselahlak/app/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :customer:dexBuilderRelease
+> Task :customer:mergeReleaseGlobalSynthetics
+> Task :customer:configureReleaseDependencies
+> Task :customer:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :customer:extractProguardFiles
+> Task :customer:mergeDexRelease
+> Task :customer:generateReleaseLintVitalReportModel
+> Task :customer:buildReleasePreBundle
+> Task :customer:compileReleaseArtProfile
+> Task :admin:preBuild UP-TO-DATE
+> Task :admin:preReleaseBuild UP-TO-DATE
+> Task :admin:generateReleaseResValues
+> Task :customer:parseReleaseIntegrityConfig
+> Task :admin:mapReleaseSourceSetPaths
+> Task :admin:generateReleaseResources
+> Task :admin:createReleaseCompatibleScreenManifests
+> Task :admin:extractDeepLinksRelease
+> Task :admin:processReleaseMainManifest
+> Task :admin:processReleaseManifest
+> Task :admin:processApplicationManifestReleaseForBundle
+> Task :admin:packageReleaseResources
+> Task :admin:checkReleaseAarMetadata
+> Task :admin:processReleaseManifestForPackage
+> Task :admin:parseReleaseLocalResources
+> Task :admin:extractReleaseVersionControlInfo
+> Task :admin:checkReleaseDuplicateClasses
+> Task :admin:javaPreCompileRelease
+> Task :admin:desugarReleaseFileDependencies
+> Task :admin:mergeReleaseStartupProfile
+> Task :admin:mergeExtDexRelease
+> Task :admin:mergeReleaseShaders
+> Task :admin:compileReleaseShaders NO-SOURCE
+> Task :admin:generateReleaseAssets UP-TO-DATE
+> Task :admin:mergeReleaseAssets
+> Task :admin:processReleaseJavaRes NO-SOURCE
+> Task :admin:mergeReleaseResources
+> Task :admin:mergeReleaseJavaResource
+> Task :admin:mergeReleaseJniLibFolders
+> Task :admin:mergeReleaseNativeLibs NO-SOURCE
+> Task :admin:stripReleaseDebugSymbols NO-SOURCE
+> Task :admin:writeReleaseAppMetadata
+> Task :admin:mergeReleaseArtProfile
+> Task :admin:collectReleaseDependencies
+> Task :admin:configureReleaseDependencies
+> Task :admin:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :admin:extractProguardFiles
+> Task :customer:preDebugBuild UP-TO-DATE
+> Task :admin:parseReleaseIntegrityConfig
+> Task :customer:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :customer:javaPreCompileDebug
+> Task :customer:checkDebugAarMetadata
+> Task :customer:generateDebugResValues
+> Task :customer:mapDebugSourceSetPaths
+> Task :customer:generateDebugResources
+> Task :admin:processReleaseResources
+> Task :customer:mergeDebugResources
+> Task :customer:packageDebugResources
+> Task :admin:bundleReleaseResources
+> Task :admin:compileReleaseJavaWithJavac
+> Task :admin:dexBuilderRelease
+> Task :admin:mergeReleaseGlobalSynthetics
+> Task :admin:mergeDexRelease
+> Task :admin:generateReleaseLintVitalReportModel
+> Task :admin:buildReleasePreBundle
+> Task :admin:compileReleaseArtProfile
+> Task :customer:createDebugCompatibleScreenManifests
+> Task :customer:extractDeepLinksDebug
+> Task :customer:parseDebugLocalResources
+> Task :customer:processDebugMainManifest
+> Task :customer:processDebugManifest
+> Task :customer:mergeDebugShaders
+> Task :customer:compileDebugShaders NO-SOURCE
+> Task :customer:processDebugManifestForPackage
+> Task :customer:generateDebugAssets UP-TO-DATE
+> Task :customer:mergeDebugAssets
+> Task :customer:compressDebugAssets
+> Task :customer:desugarDebugFileDependencies
+> Task :customer:processDebugJavaRes NO-SOURCE
+> Task :customer:mergeDebugJavaResource
+> Task :customer:checkDebugDuplicateClasses
+> Task :customer:mergeExtDexDebug
+> Task :customer:mergeLibDexDebug
+> Task :customer:mergeDebugJniLibFolders
+> Task :customer:mergeDebugNativeLibs NO-SOURCE
+> Task :customer:stripDebugDebugSymbols NO-SOURCE
+> Task :customer:processDebugResources
+> Task :customer:validateSigningDebug
+
+> Task :customer:compileDebugJavaWithJavac
+Note: /home/runner/work/wasselahlak/wasselahlak/android/customer/src/main/java/com/wasselahlak/app/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :customer:dexBuilderDebug
+> Task :customer:mergeDebugGlobalSynthetics
+> Task :customer:writeDebugAppMetadata
+> Task :customer:mergeProjectDexDebug
+> Task :customer:writeDebugSigningConfigVersions
+> Task :admin:preDebugBuild UP-TO-DATE
+> Task :admin:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :admin:javaPreCompileDebug
+> Task :admin:checkDebugAarMetadata
+> Task :admin:generateDebugResValues
+> Task :admin:mapDebugSourceSetPaths
+> Task :admin:generateDebugResources
+> Task :admin:mergeDebugResources
+> Task :admin:packageDebugResources
+> Task :admin:parseDebugLocalResources
+> Task :admin:createDebugCompatibleScreenManifests
+> Task :customer:packageDebug
+> Task :customer:createDebugApkListingFileRedirect
+> Task :customer:assembleDebug
+> Task :admin:extractDeepLinksDebug
+> Task :admin:processDebugMainManifest
+> Task :admin:processDebugManifest
+> Task :admin:mergeDebugShaders
+> Task :admin:processDebugManifestForPackage
+> Task :admin:compileDebugShaders NO-SOURCE
+> Task :admin:generateDebugAssets UP-TO-DATE
+> Task :admin:mergeDebugAssets
+> Task :admin:compressDebugAssets
+> Task :admin:desugarDebugFileDependencies
+> Task :admin:processDebugJavaRes NO-SOURCE
+> Task :admin:mergeDebugJavaResource
+> Task :admin:checkDebugDuplicateClasses
+> Task :admin:mergeExtDexDebug
+> Task :admin:mergeLibDexDebug
+> Task :admin:mergeDebugJniLibFolders
+> Task :admin:mergeDebugNativeLibs NO-SOURCE
+> Task :admin:stripDebugDebugSymbols NO-SOURCE
+> Task :admin:validateSigningDebug
+> Task :admin:writeDebugAppMetadata
+> Task :admin:writeDebugSigningConfigVersions
+> Task :admin:processDebugResources
+> Task :admin:compileDebugJavaWithJavac
+> Task :admin:dexBuilderDebug
+> Task :admin:mergeDebugGlobalSynthetics
+> Task :admin:mergeProjectDexDebug
+> Task :admin:packageDebug
+> Task :admin:createDebugApkListingFileRedirect
+> Task :admin:assembleDebug
+> Task :admin:lintVitalAnalyzeRelease
+> Task :customer:lintVitalAnalyzeRelease
+> Task :admin:lintVitalReportRelease
+> Task :customer:lintVitalReportRelease
+> Task :admin:lintVitalRelease
+> Task :customer:lintVitalRelease
+> Task :customer:packageReleaseBundle
+> Task :admin:packageReleaseBundle
+> Task :admin:signReleaseBundle
+> Task :customer:signReleaseBundle
+> Task :admin:produceReleaseBundleIdeListingFile
+> Task :customer:produceReleaseBundleIdeListingFile
+> Task :customer:createReleaseBundleListingFileRedirect
+> Task :customer:bundleRelease
+> Task :admin:createReleaseBundleListingFileRedirect
+> Task :admin:bundleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796044050563.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/wasselahlak/wasselahlak/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 20s
+154 actionable tasks: 154 executed
