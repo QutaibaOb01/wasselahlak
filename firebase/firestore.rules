@@ -11,12 +11,16 @@ service cloud.firestore {
     function str(v, n) { return v is string && v.size() <= n; }
     function num(v, lo, hi) { return (v is int || v is float) && v >= lo && v <= hi; }
 
+    // the Arab countries the site serves (country.js)
+    function COUNTRIES() { return ['sy','lb','jo','ps','eg','sd','iq','sa','kw','ae','qa','bh','om','ye','ly','tn','dz','ma','mr','so','dj','km']; }
+
     // an order exactly as the site sends it, the moment the customer taps send
     function siteOrder(d, id) {
       return d.keys().hasOnly(['code', 'status', 'createdAt', 'updatedAt', 'createdBy', 'budget', 'fee', 'total', 'currency',
                                'split', 'notes', 'shops', 'leftover', 'recipient', 'card', 'sender', 'spent', 'internal',
-                               'photos', 'history', 'source', 'demo', 'track'])
+                               'photos', 'history', 'source', 'demo', 'track', 'country'])
         && (!('track' in d) || (d.track is string && d.track.matches('^[A-Za-z0-9_-]{22}$')))
+        && (!('country' in d) || d.country in COUNTRIES())
         && d.code == id && d.status == 'new' && d.source == 'site' && d.demo == false && d.createdBy == null
         && num(d.budget, 1, 10000) && num(d.fee, 0, 2000) && num(d.total, 1, 12000) && d.currency == 'USD'
         && str(d.createdAt, 40) && str(d.updatedAt, 40)
@@ -72,7 +76,8 @@ service cloud.firestore {
     // the customer's tracking page: one small record per order, found only by its secret key
     function siteTrack(d) {
       return d.keys().hasOnly(['code', 'status', 'fam', 'when', 'paid', 'pay', 'budget', 'fee', 'total', 'spent',
-                               'left', 'rel', 'steps', 'photos', 'createdAt', 'updatedAt', 'by'])
+                               'left', 'rel', 'steps', 'photos', 'createdAt', 'updatedAt', 'by', 'cc'])
+        && (!('cc' in d) || d.cc in COUNTRIES())
         && d.by == 'site' && d.code is string && d.code.matches('^W-[A-Z0-9]{4}$') && d.code != 'W-DEMO'
         && d.status == 'new' && d.fam == '' && d.when == '' && d.paid == false && d.pay == '' && d.spent == null
         && num(d.budget, 1, 10000) && num(d.fee, 0, 2000) && num(d.total, 1, 12000)

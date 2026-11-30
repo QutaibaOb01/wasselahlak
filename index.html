@@ -8,11 +8,12 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15100D">
-<meta name="description" content="حدّد المبلغ اللي بدك تصرفه لأهلك بسوريا، ونحنا منتسوّقلهن على قدّه ومنوصّل لباب البيت مع صورة الفاتورة وصورة التسليم.">
+<meta name="description" content="حدّد المبلغ اللي بدك تصرفه لأهلك بسوريا وكل البلاد العربية، ونحنا منتسوّقلهن على قدّه ومنوصّل لباب البيت مع صورة الفاتورة وصورة التسليم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('wassel-theme');}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}r.setAttribute('data-theme',t);})();</script>
+<script src="country.js?v=1"></script>
 <script>(function(){var r=document.documentElement;try{if(!sessionStorage.getItem('wassel-door')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('door-on');setTimeout(function(){r.classList.remove('door-on');},8000);}}catch(e){}})();</script>
 <style>
 :root{
@@ -23,6 +24,7 @@
   --ink:#2B1E1A;
   --ink-2:#6E5B55;
   --line:#EADDCB;
+  --ribbon:linear-gradient(to bottom,#007A3D 0 33.4%,#FFFFFF 33.4% 66.7%,#000000 66.7%);
   --primary:#007A3D;
   --primary-hover:#00692F;
   --primary-deep:#0B5E33;
@@ -175,13 +177,13 @@ html[data-theme="dark"] .brand .b-word{--jas:#FFFDF6}
 .quick-sum strong{color:var(--ink);font-size:18px}
 
 /* the flag, through the page */
-.site-head::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(to bottom,#007A3D 0 2px,#FFFFFF 2px 4px,#000000 4px 6px);pointer-events:none}
+.site-head::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:var(--ribbon);pointer-events:none}
 .lib-badge{display:inline-flex;align-items:center;gap:12px;padding-block:3px;padding-inline:6px 16px;border-radius:999px;background:rgba(6,16,12,.45);border:1px solid rgba(255,255,255,.26);color:#FFF8EE;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .lib-badge .mini-wave{display:block;width:36px;height:28px;flex:none}
 .lib-badge:hover{background:rgba(6,16,12,.62)}
 .lib{position:relative;isolation:isolate;overflow:hidden;background:#140E0B;color:#FFF8EE;scroll-margin-top:72px}
 .lib > canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
-.lib::before{content:"";position:absolute;inset-inline:0;top:0;height:12px;background:linear-gradient(to bottom,#007A3D 0 4px,#FFFFFF 4px 8px,#000000 8px 12px)}
+.lib::before{content:"";position:absolute;inset-inline:0;top:0;height:12px;background:var(--ribbon)}
 .lib-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:620px;padding:76px 0 96px}
 .lib-copy{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .lib-when{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:rgba(255,248,238,.82)}
@@ -190,9 +192,9 @@ html[data-theme="dark"] .brand .b-word{--jas:#FFFDF6}
 .lib-stage{position:relative;min-height:460px}
 .lib-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .occ li.nat{position:relative;overflow:hidden;border-color:#CFE3D6;padding-top:26px}
-.occ li.nat::before{content:"";position:absolute;inset-inline:0;top:0;height:9px;background:linear-gradient(to bottom,#007A3D 0 3px,#FFFFFF 3px 6px,#000000 6px 9px)}
+.occ li.nat::before{content:"";position:absolute;inset-inline:0;top:0;height:9px;background:var(--ribbon)}
 .occ li.nat .when{background:#E1F0E6;color:#0B5A33}
-.site-foot::after{content:"";display:block;height:12px;background:linear-gradient(to bottom,#007A3D 0 4px,#FFFFFF 4px 8px,#000000 8px 12px)}
+.site-foot::after{content:"";display:block;height:12px;background:var(--ribbon)}
 
 /* sections */
 .section{padding:76px 0;scroll-margin-top:72px}
@@ -541,6 +543,17 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 .sound[aria-pressed="true"] .s-off{display:none}
 .sound[aria-pressed="true"]{color:var(--primary-text);border-color:currentColor}
 @media (max-width:420px){.head-actions{gap:8px}}
+/* the country: its flag in the bar, a sheet to pick another (country.js) */
+html.i18n-wait body{visibility:hidden}
+.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;line-height:1;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.cbtn img{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;flex:none}
+.cbtn:hover{border-color:var(--ink-2)}
+.site-head.on-sky .cbtn{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.35);color:var(--sky-ink);text-shadow:var(--sky-shadow)}
+@media (max-width:860px){.cbtn .cname{display:none}.cbtn{padding:0 9px}}
+@media (max-width:400px){#acctText{display:none}.head-actions{gap:6px}}
+.foot-country{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:5px}
+.foot-country:hover{color:#fff}
+.foot-country img{width:22px;height:16.5px;border-radius:3px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -558,7 +571,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <rect x="12" y="108" width="96" height="7" rx="1.5" fill="#2C2825"/><g transform="translate(20,16) scale(0.16) rotate(-12)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(26,9.5) scale(0.12) rotate(20)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(97,13) scale(0.15) rotate(8)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g></svg>
 </div>
 <p class="door-hi">أهلا وسهلا، تفضّل</p>
-<p class="door-tip" id="doorTip">المس الباب لتسمع صوت الشام</p>
+<p class="door-tip" id="doorTip" data-t="المس الباب لتسمع صوت {cap}">المس الباب لتسمع صوت الشام</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -602,7 +615,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <a href="#ideas">أفكار جاهزة</a>
 <a href="#faq">أسئلة</a>
 </nav>
-<div class="head-actions"><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت الشام" title="صوت الشام"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
+<div class="head-actions"><button type="button" class="cbtn" id="countryBtn" data-country-btn data-no-i18n><img src="flags/sy.svg" alt="" width="24" height="18"><span class="cname" data-cname>سوريا</span></button><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت الشام" title="صوت الشام"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
 </div>
 </header>
 
@@ -611,14 +624,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <section class="hero" id="skyHero" aria-labelledby="heroTitle">
 <canvas id="skyCanvas" aria-hidden="true"></canvas>
 <div class="wrap hero-copy">
-<a class="lib-badge" id="libBadge" href="#liberation" hidden><canvas class="mini-wave" id="libMini" aria-hidden="true"></canvas><span id="libBadgeText">عيد التحرير</span></a>
-<p class="sky-note"><span class="dot" aria-hidden="true"></span>سما الشام هلّق، متل ما هي</p>
+<a class="lib-badge" id="libBadge" href="#liberation" hidden><canvas class="mini-wave" id="libMini" aria-hidden="true"></canvas><span id="libBadgeText" data-no-i18n>عيد التحرير</span></a>
+<p class="sky-note"><span class="dot" aria-hidden="true"></span><span data-t="سما {cap} هلّق، متل ما هي">سما الشام هلّق، متل ما هي</span></p>
 <h1 id="heroTitle"><span class="line">إنت بعيد،</span> <span class="line">بس فيك تكون حدّهم</span></h1>
 <p class="lead">أهلك تحت هالسما. حدّد قديش بدك تصرف، ونحنا منتسوّقلهن على قدّه ومنوصّل لباب البيت، مع صورة الفاتورة وصورة التسليم.</p>
 <div class="cta-row"><a class="btn btn-lamp" href="#build">وصّل لأهلك</a><a class="btn btn-outline" href="#how">كيف منشتغل</a></div>
 </div>
 <div class="wrap live-row" id="liveRow" role="group" aria-label="الشام هلّق">
-<div class="live-item"><span id="lvGreet">هلّق بالشام</span><strong class="num" id="lvTime"></strong><small>بتوقيت دمشق</small></div>
+<div class="live-item"><span id="lvGreet">هلّق بالشام</span><strong class="num" id="lvTime"></strong><small data-t="بتوقيت {clock}">بتوقيت دمشق</small></div>
 <div class="live-item"><span id="lvWeek">اليوم</span><strong id="lvDay"></strong><small id="lvHijri"></small></div>
 <div class="live-item"><span>الشمس</span><strong class="num" id="lvSun"></strong><small id="lvSun2"></small></div>
 <div class="live-item" id="lvHereItem" hidden><span id="lvHereLbl">عندك</span><strong class="num" id="lvHere"></strong><small id="lvHereDiff"></small></div>
@@ -629,7 +642,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <div class="wrap story-grid">
 <div class="call">
 <h2 class="sr-only" id="storyTitle">ليش وصّل؟</h2>
-<p class="now-line"><span class="dot" aria-hidden="true"></span><span>هلّق <span class="num" id="nowClock"></span> بالشام</span></p>
+<p class="now-line"><span class="dot" aria-hidden="true"></span><span id="nowLine" data-no-i18n>هلّق <span class="num" id="nowClock"></span> بالشام</span></p>
 <p class="moment" id="moment">يمكن أمك عم تحضّر الغدا، وعم تحسب شو ناقص بالمطبخ.</p>
 <p>وكل جمعة بتتصل،</p>
 <p>وبتسأل: ناقصكن شي؟</p>
@@ -679,10 +692,10 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <canvas id="libSky" aria-hidden="true"></canvas>
 <div class="wrap lib-grid">
 <div class="lib-copy">
-<p class="lib-when"><span id="libWhen">٨ كانون الأول</span></p>
-<h2 id="libTitle">عيد التحرير.</h2>
-<p>الشام عم تتزيّن، والأعلام عالبلكونات. خلّي فرحة العيد توصل لبيت أهلك: حلو العيد، ورد، وعلم جديد للبلكون.</p>
-<button type="button" class="btn btn-lamp" data-occ="0">جهّز سلة العيد</button>
+<p class="lib-when" data-no-i18n><span id="libWhen">٨ كانون الأول</span></p>
+<h2 id="libTitle" data-no-i18n>عيد التحرير.</h2>
+<p id="libText" data-no-i18n>الشام عم تتزيّن، والأعلام عالبلكونات. خلّي فرحة العيد توصل لبيت أهلك: حلو العيد، ورد، وعلم جديد للبلكون.</p>
+<button type="button" class="btn btn-lamp" id="libGo" data-occ="0">جهّز سلة العيد</button>
 </div>
 <div class="lib-stage" id="libStage" aria-hidden="true"><canvas id="libFlag"></canvas></div>
 </div>
@@ -722,7 +735,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 </div>
 <div class="field"><label for="notes">أهلك بيحبوا شي معين؟ أو في شي ما لازم نجيبه؟</label><textarea id="notes" name="notes" rows="3" maxlength="400" placeholder="مثلاً: أمي بتحب الشاي الخمير، وأبوي ما بياكل سكر"></textarea>
 <div class="note-chips" id="noteChips"></div></div>
-<div class="field"><label for="shops">في محلات معيّنة بتحب نجيب منها؟ (اختياري)</label><input id="shops" name="shops" maxlength="200" autocomplete="off" placeholder="مثلاً: الحلو من محل معروف بالميدان، والخبز من فرن الحارة"><p class="hint">منجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.</p></div>
+<div class="field"><label for="shops">في محلات معيّنة بتحب نجيب منها؟ (اختياري)</label><input id="shops" name="shops" maxlength="200" autocomplete="off" placeholder="مثلاً: الحلو من محل معروف بالميدان، والخبز من فرن الحارة"><p class="hint">منجيب منها إذا كانت قريبة من بيت أهلك. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.</p></div>
 <fieldset class="field"><legend id="leftLbl">إذا ضل شي من المبلغ</legend><div class="chips" role="radiogroup" aria-labelledby="leftLbl" id="leftChips"></div></fieldset>
 </div>
 
@@ -765,9 +778,9 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <div class="sum-rec" id="sumRec"></div>
 <p class="err" id="sendErr"></p>
 <a class="btn btn-primary btn-block" id="sendBtn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>ابعت الطلب عالواتساب</a>
-<p class="hint">رح ينفتح الواتساب برسالة فيها طلبك ورقمه ورابط تتبّعه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط الدفع بـ PayPal. لما تبعت الطلب، بتكون موافق على <a href="terms.html">الشروط</a> و<a href="privacy.html">سياسة الخصوصية</a>.</p>
+<p class="hint" data-th>رح ينفتح الواتساب برسالة فيها طلبك ورقمه ورابط تتبّعه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط الدفع بـ PayPal. لما تبعت الطلب، بتكون موافق على <a href="terms.html">الشروط</a> و<a href="privacy.html">سياسة الخصوصية</a>.</p>
 <div class="after" id="afterSend" hidden>
-<p>انفتح الواتساب برسالة طلبك <b id="afterCode"></b>؟ إذا ما انفتح، انسخ الطلب وابعته إلنا.</p>
+<p data-th>انفتح الواتساب برسالة طلبك <b id="afterCode"></b>؟ إذا ما انفتح، انسخ الطلب وابعته إلنا.</p>
 <div class="row">
 <button type="button" class="small-btn" id="copyBtn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>انسخ الطلب</span></button>
 <a class="small-btn" id="trackLink" href="track.html"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>تابع طلبك</a>
@@ -801,7 +814,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <button type="button" class="btn btn-cream" data-idea="winter">جهّز طلب الشتوية</button>
 </div>
 <div class="season-fact" id="nightFact" hidden>
-<small><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>طول الليل بالشام اليوم</small>
+<small><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span data-t="طول الليل {capIn} اليوم">طول الليل بالشام اليوم</span></small>
 <strong class="num" id="nightLen"></strong>
 <span id="nightNote"></span>
 </div>
@@ -823,10 +836,10 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <div id="areas">
 <div class="section-head">
 <h2 class="section-title" id="areasTitle">وين منوصّل؟</h2>
-<p class="section-sub">هلّق لدمشق وريفها، وقريباً لباقي المحافظات.</p>
+<p class="section-sub" data-t="منوصّل لكل محافظات {country} ومدنها.">منوصّل لكل محافظات سوريا ومدنها.</p>
 </div>
 <ul class="areas" id="areasList"></ul>
-<p class="areas-note">منطقة أهلك مو بالقائمة؟ <a id="waAreas" href="https://wa.me/" target="_blank" rel="noopener">احكينا عالواتساب</a>، ومنشوف إذا فينا نوصلها.</p>
+<p class="areas-note" data-th>منطقة أهلك مو بالقائمة؟ <a id="waAreas" href="https://wa.me/" target="_blank" rel="noopener">احكينا عالواتساب</a>، ومنشوف إذا فينا نوصلها.</p>
 </div>
 <div>
 <div class="section-head"><h2 class="section-title" id="faqTitle">أسئلة بتخطر عبالك</h2></div>
@@ -850,13 +863,13 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <div class="foot-grid">
 <div class="foot-brand">
 <div class="foot-logo" role="img" aria-label="وصّل لأهلك"><svg class="b-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#door"/></svg><svg class="b-word" viewBox="0 0 142.4 99.7" aria-hidden="true"><use href="#word"/></svg></div>
-<p>من قلبك لباب بيتهم. منتسوّق لأهلك بسوريا على قد ميزانيتك، ومنوصّل مع صورة الفاتورة والتسليم.</p>
+<p data-t="من قلبك لباب بيتهم. منتسوّق لأهلك {inCountry} على قد ميزانيتك، ومنوصّل مع صورة الفاتورة والتسليم.">من قلبك لباب بيتهم. منتسوّق لأهلك بسوريا على قد ميزانيتك، ومنوصّل مع صورة الفاتورة والتسليم.</p>
 </div>
 <nav class="foot-col" aria-label="الموقع"><h3>الموقع</h3><ul><li><a href="#how">كيف منشتغل</a></li><li><a href="#build">جهّز طلبك</a></li><li><a href="#ideas">أفكار جاهزة</a></li></ul></nav>
 <nav class="foot-col" aria-label="مساعدة"><h3>مساعدة</h3><ul><li><a href="track.html">تتبّع طلبك</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#areas">وين منوصّل</a></li><li><a href="terms.html">الشروط والاسترجاع</a></li><li><a href="privacy.html">الخصوصية</a></li></ul></nav>
 <div class="foot-col"><h3>تواصل معنا</h3><ul><li><a id="waFoot" href="https://wa.me/" target="_blank" rel="noopener">واتساب</a></li><li id="waNumText"></li></ul></div>
 </div>
-<div class="foot-bottom"><span>© ٢٠٢٦ وصّل لأهلك</span><span>دمشق وريفها</span></div>
+<div class="foot-bottom"><span>© ٢٠٢٦ وصّل لأهلك</span><button type="button" class="foot-country" data-country-btn data-no-i18n><img src="flags/sy.svg" alt="" width="22" height="17"><span data-cname>سوريا</span></button></div>
 </div>
 </footer>
 
@@ -869,6 +882,19 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <script>
 (function () {
   'use strict';
+
+  /* the country this page speaks to (country.js) and its dialect: T('…') takes the Syrian wording and gives back the country's */
+  var I18 = window.WASSEL_I18N || null;
+  var CO = window.WASSEL_COUNTRY || { code: 'sy', name: 'سوريا', dialect: 'syr', cap: 'الشام', capIn: 'بالشام', capOn: 'عالشام', clock: 'دمشق', inCountry: 'بسوريا', tz: 'Asia/Damascus', lat: 33.5138, lon: 36.2765,
+    dial: '963', phone: '+963 9•• ••• •••', stripes: ['#007A3D', '#FFFFFF', '#000000'], xmas: [12, 25], mothersDay: true, winter: true, digits: 'arab', locale: 'ar-SY-u-nu-arab', flag: 'flags/sy.svg',
+    groups: [['دمشق', ['المزّة', 'المالكي', 'أبو رمانة', 'كفرسوسة', 'المهاجرين', 'ركن الدين', 'الميدان', 'باب توما', 'القصاع', 'الشعلان', 'دمّر']], ['ريف دمشق', ['قدسيا', 'جرمانا', 'صحنايا', 'داريا', 'التل', 'دوما']]], national: [] };
+  if (!CO.areas) { CO.areas = []; CO.groups.forEach(function (g) { g[1].forEach(function (a) { CO.areas.push(a); }); }); }
+  var TZ = CO.tz, LOC = CO.locale, GEO = { lat: CO.lat, lon: CO.lon };
+  function T(s, v) {
+    if (I18) return I18.t(s, v);
+    var b = { cap: CO.cap, capIn: CO.capIn, capOn: CO.capOn, country: CO.name, inCountry: CO.inCountry, clock: CO.clock };
+    return String(s).replace(/\{(\w+)\}/g, function (a, k) { return v && v[k] != null ? v[k] : b[k] != null ? b[k] : a; });
+  }
 
   /* ===== إعدادات وصّل: عدّلها هون ===== */
   /* every order and sign-in also lands in Wassel's database (Firebase), the moment it's sent */
@@ -915,30 +941,35 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     { id: 'month', name: 'مونة الشهر', items: ['رز وسكر', 'زيت زيتون', 'برغل ناعم وخشن', 'عدس أحمر', 'شاي ومتة', 'سمنة ومعكرونة'], amount: 75, cats: ['pantry', 'clean'], note: '' },
     { id: 'breakfast', name: 'فطور الجمعة', items: ['فول وحمص من عند الفوّال', 'لبنة مدعبلة وجبنة بلدية', 'زيتون أخضر وأسود', 'زيت وزعتر حلبي', 'مربى مشمش', 'خبز طازة'], amount: 30, cats: ['dairy', 'pantry', 'produce'], note: 'فطور الجمعة: فول وحمص، لبنة، جبنة، زيتون، زيت وزعتر، خبز' },
     { id: 'winter', name: 'سلة الشتوية', items: ['حرامات دافية', 'جرابات صوف', 'زهورات وبابونج', 'عدس للشوربة', 'قمر الدين', 'صابون غار'], amount: 80, cats: ['winter', 'pantry'], note: 'حرامات وجرابات صوف وزهورات للبرد', tag: 'موسم الشتوية' },
-    { id: 'sweets', name: 'حلو الشام', items: ['برازق وغريبة', 'معمول بالتمر والفستق', 'بقلاوة', 'مبرومة'], amount: 35, cats: ['sweets'], note: 'حلو شامي: برازق، غريبة، معمول، بقلاوة' },
+    { id: 'sweets', name: 'حلو {cap}', items: ['برازق وغريبة', 'معمول بالتمر والفستق', 'بقلاوة', 'مبرومة'], amount: 35, cats: ['sweets'], note: 'حلو شامي: برازق، غريبة، معمول، بقلاوة' },
     { id: 'birthday', name: 'عيد ميلاد', items: ['كيكة مكتوب عليها الاسم', 'ورد جوري', 'شمع', 'كرت برسالتك', 'هدية صغيرة'], amount: 45, cats: ['sweets', 'gift'], note: 'كيكة عيد ميلاد مكتوب عليها الاسم: ' },
     { id: 'meds', name: 'دوا الشهر', items: ['دوا الضغط', 'دوا السكري', 'فيتامينات', 'حسب الوصفة اللي بتبعتها'], amount: 40, cats: ['meds'], note: 'رح ابعت صورة الوصفة عالواتساب' }
   ];
-  // fixed: [شهر، يوم] بالميلادي. hijri: [شهر، يوم] بالهجري، وموعده الفعلي حسب رؤية الهلال
-  var OCCASIONS = [
-    { name: 'عيد التحرير', fixed: [12, 8], line: 'الشام بتتزيّن: حلو العيد، ورد، وعلم جديد للبلكون.', amount: 50, cats: ['sweets', 'gift'], note: 'لعيد التحرير: حلو العيد وورد، وعلم سوريا للبلكون', national: true },
-    { name: 'عيد الميلاد ورأس السنة', fixed: [12, 25], line: 'حلو العيد وهدية صغيرة للبيت.', amount: 50, cats: ['sweets', 'gift'], note: 'لعيد الميلاد ورأس السنة' },
+  // fixed: [شهر، يوم] بالميلادي. hijri: [شهر، يوم] بالهجري، وموعده الفعلي حسب رؤية الهلال. أعياد البلد الوطنية جاية من country.js
+  var OCCASIONS = (CO.national || []).map(function (o) { var x = {}; for (var k in o) x[k] = o[k]; x.national = true; x.own = true; return x; });
+  if (CO.xmas) OCCASIONS.push(CO.xmas[0] === 1
+    ? { name: 'عيد الميلاد المجيد', fixed: CO.xmas, line: 'حلو العيد وهدية صغيرة للبيت.', amount: 50, cats: ['sweets', 'gift'], note: 'لعيد الميلاد' }
+    : { name: 'عيد الميلاد ورأس السنة', fixed: CO.xmas, line: 'حلو العيد وهدية صغيرة للبيت.', amount: 50, cats: ['sweets', 'gift'], note: 'لعيد الميلاد ورأس السنة' });
+  OCCASIONS.push(
     { name: 'رمضان', hijri: [9, 1], line: 'مونة رمضان: تمر وقمر الدين وعرق سوس.', amount: 100, cats: ['pantry', 'sweets', 'produce'], note: 'مونة رمضان: تمر وقمر الدين وعرق سوس' },
-    { name: 'عيد الفطر', hijri: [10, 1], line: 'معمول وحلو العيد وهدايا للصغار.', amount: 75, cats: ['sweets', 'gift'], note: 'لعيد الفطر: معمول وهدايا للصغار' },
-    { name: 'عيد الثورة السورية', fixed: [3, 18], line: 'ذكرى انطلاق الثورة. لمّة حلوة بالبيت، وعلم عالبلكون.', amount: 40, cats: ['sweets', 'gift'], note: 'لذكرى انطلاق الثورة: حلو، وعلم سوريا للبيت', national: true },
-    { name: 'عيد الجلاء', fixed: [4, 17], line: 'عيد الاستقلال، والشام بعزّ الربيع.', amount: 40, cats: ['sweets', 'produce'], note: 'لعيد الجلاء', national: true },
-    { name: 'عيد الأم', fixed: [3, 21], line: 'ورد وكرت بكلماتك، وشي بتحبه.', amount: 50, cats: ['gift', 'sweets'], note: 'لعيد الأم' },
-    { name: 'عيد الأضحى', hijri: [12, 10], line: 'لحمة العيد وحلو للضيافة.', amount: 100, cats: ['meat', 'sweets'], note: 'لعيد الأضحى' }
-  ];
+    { name: 'عيد الفطر', hijri: [10, 1], line: 'معمول وحلو العيد وهدايا للصغار.', amount: 75, cats: ['sweets', 'gift'], note: 'لعيد الفطر: معمول وهدايا للصغار' });
+  if (CO.mothersDay) OCCASIONS.push({ name: 'عيد الأم', fixed: [3, 21], line: 'ورد وكرت بكلماتك، وشي بتحبه.', amount: 50, cats: ['gift', 'sweets'], note: 'لعيد الأم' });
+  OCCASIONS.push({ name: 'عيد الأضحى', hijri: [12, 10], line: 'لحمة العيد وحلو للضيافة.', amount: 100, cats: ['meat', 'sweets'], note: 'لعيد الأضحى' });
   var CITY = {
     'Europe/Berlin': 'برلين', 'Europe/Vienna': 'فيينا', 'Europe/Amsterdam': 'أمستردام', 'Europe/Brussels': 'بروكسل', 'Europe/Stockholm': 'ستوكهولم',
     'Europe/Copenhagen': 'كوبنهاغن', 'Europe/Oslo': 'أوسلو', 'Europe/Helsinki': 'هلسنكي', 'Europe/Paris': 'باريس', 'Europe/London': 'لندن', 'Europe/Zurich': 'زيورخ',
     'Europe/Rome': 'روما', 'Europe/Madrid': 'مدريد', 'Europe/Athens': 'أثينا', 'Europe/Istanbul': 'إسطنبول', 'Asia/Istanbul': 'إسطنبول', 'Europe/Warsaw': 'وارسو',
-    'Asia/Amman': 'عمّان', 'Asia/Beirut': 'بيروت', 'Asia/Baghdad': 'بغداد', 'Asia/Riyadh': 'الرياض', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'الدوحة',
-    'Asia/Bahrain': 'البحرين', 'Asia/Dubai': 'دبي', 'Asia/Muscat': 'مسقط', 'Africa/Cairo': 'القاهرة', 'America/Toronto': 'تورنتو', 'America/Montreal': 'مونتريال',
-    'America/New_York': 'نيويورك', 'America/Chicago': 'شيكاغو', 'America/Los_Angeles': 'لوس أنجلوس', 'America/Vancouver': 'فانكوفر', 'Australia/Sydney': 'سيدني'
+    'Europe/Dublin': 'دبلن', 'Europe/Lisbon': 'لشبونة', 'Europe/Prague': 'براغ', 'Europe/Budapest': 'بودابست', 'Europe/Bucharest': 'بوخارست', 'Europe/Moscow': 'موسكو',
+    'Europe/Luxembourg': 'لوكسمبورغ', 'Asia/Nicosia': 'نيقوسيا', 'Europe/Malta': 'مالطا', 'Asia/Tbilisi': 'تبليسي', 'Asia/Baku': 'باكو', 'Asia/Yerevan': 'يريفان',
+    'Asia/Damascus': 'دمشق', 'Asia/Amman': 'عمّان', 'Asia/Beirut': 'بيروت', 'Asia/Hebron': 'الخليل', 'Asia/Gaza': 'غزة', 'Asia/Jerusalem': 'القدس', 'Asia/Baghdad': 'بغداد',
+    'Asia/Riyadh': 'الرياض', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'الدوحة', 'Asia/Bahrain': 'البحرين', 'Asia/Dubai': 'دبي', 'Asia/Muscat': 'مسقط', 'Asia/Aden': 'عدن',
+    'Africa/Cairo': 'القاهرة', 'Africa/Khartoum': 'الخرطوم', 'Africa/Tripoli': 'طرابلس', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر', 'Africa/Casablanca': 'الدار البيضاء',
+    'Africa/Nouakchott': 'نواكشوط', 'Africa/Mogadishu': 'مقديشو', 'Africa/Djibouti': 'جيبوتي', 'Indian/Comoro': 'موروني', 'Africa/Nairobi': 'نيروبي', 'Africa/Johannesburg': 'جوهانسبرغ',
+    'Asia/Tehran': 'طهران', 'Asia/Karachi': 'كراتشي', 'Asia/Kolkata': 'الهند', 'Asia/Kuala_Lumpur': 'كوالالمبور', 'Asia/Shanghai': 'الصين', 'Asia/Tokyo': 'طوكيو',
+    'America/Toronto': 'تورنتو', 'America/Montreal': 'مونتريال', 'America/New_York': 'نيويورك', 'America/Detroit': 'ديترويت', 'America/Chicago': 'شيكاغو', 'America/Denver': 'دنفر',
+    'America/Phoenix': 'فينيكس', 'America/Los_Angeles': 'لوس أنجلوس', 'America/Vancouver': 'فانكوفر', 'America/Sao_Paulo': 'ساو باولو', 'America/Buenos_Aires': 'بوينس آيرس',
+    'America/Mexico_City': 'مكسيكو', 'Australia/Sydney': 'سيدني', 'Australia/Melbourne': 'ملبورن', 'Pacific/Auckland': 'أوكلاند'
   };
-  var DAMASCUS = { lat: 33.5138, lon: 36.2765 };
   var RELATIONS = [
     { id: 'mom', label: 'أمي', to: 'لأمي', g: 'f', call: 'يا أمي' },
     { id: 'dad', label: 'أبوي', to: 'لأبوي', g: 'm', call: 'يا أبوي' },
@@ -948,7 +979,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     { id: 'brother', label: 'أخوي', to: 'لأخوي', g: 'm', call: 'يا أخوي' },
     { id: 'dear', label: 'حدا غالي', to: 'لحدا غالي', g: 'n', call: '' }
   ];
-  var AREAS = ['المزّة', 'المالكي', 'أبو رمانة', 'كفرسوسة', 'المهاجرين', 'ركن الدين', 'الميدان', 'باب توما', 'القصاع', 'الشعلان', 'دمّر', 'قدسيا', 'جرمانا', 'صحنايا', 'داريا', 'التل', 'دوما'];
+  var GROUPS = CO.groups, AREAS = CO.areas;
   var TIMES = ['الصبح', 'الضهر', 'المسا'];
   var LEFTOVER = ['زيدوا شي على ذوقكن', 'خلّوه رصيد إلي للطلب الجاي'];
   var NOTE_CHIPS = ['بلا سكر', 'أكل صحي', 'في أطفال بالبيت', 'منتجات بلدية', 'ماركات معروفة'];
@@ -969,10 +1000,10 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   function catOf(id) { return find(CATS, id); }
   function usd(n) { return '<bdi>$' + n + '</bdi>'; }
   function usdText(n) { return '$' + n; }
-  var numFmt = (function () { try { return new Intl.NumberFormat('ar-SY'); } catch (e) { return { format: String }; } })();
+  var numFmt = (function () { try { return new Intl.NumberFormat(LOC); } catch (e) { return { format: String }; } })();
   function n(x) { return numFmt.format(x); }
   function fee(a) { return Math.max(FEE_MIN, Math.round(a * FEE_PERCENT / 100)); }
-  function feeFaqText() { return 'رسوم الخدمة والتوصيل ' + n(FEE_PERCENT) + '٪ من المبلغ، وأقل شي ' + n(FEE_MIN) + ' دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.'; }
+  function feeFaqText() { return T('رسوم الخدمة والتوصيل {p}٪ من المبلغ، وأقل شي {m} دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.', { p: n(FEE_PERCENT), m: n(FEE_MIN) }); }
   /* the price lives in prices.json on GitHub: whoever runs Wassel changes it there, no code */
   var PRICE_URLS = ['https://raw.githubusercontent.com/QutaibaOb01/wasselahlak/main/prices.json', 'prices.json'];
   function applyPrices(c) {
@@ -1014,7 +1045,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     for (var i = 0; i < 16; i++) s += String.fromCharCode(b[i]);
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-  function trackUrl() { return SITE_URL + 'track.html#' + state.track; }
+  function trackUrl() { return SITE_URL + 'track.html?c=' + CO.code + '#' + state.track; }
 
   function autoSplit() {
     var sel = state.cats.filter(catOf), total = state.amount, split = {};
@@ -1042,6 +1073,9 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       if (LEFTOVER.indexOf(src.leftover) > -1) state.leftover = src.leftover;
       var st = parseInt(src.step, 10); if (st >= 1 && st <= 4) state.step = st;
       if (src.form) Object.keys(state.form).forEach(function (k) { if (typeof src.form[k] === 'string') state.form[k] = src.form[k]; });
+      /* a draft from another country keeps everything but the area, which has to be one of this country's */
+      if (state.form.rArea && areaValues().indexOf(state.form.rArea) === -1) state.form.rArea = '';
+      if (TIMES.indexOf(state.form.time) === -1) state.form.time = TIMES[0];
     }
     if (!state.code) state.code = newCode();
     if (!/^[A-Za-z0-9_-]{22}$/.test(state.track || '')) state.track = newToken();
@@ -1049,56 +1083,76 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   }
 
   /* ---------- rendering ---------- */
+  /* what the customer sees is in their dialect; the order record keeps the Syrian original for the dashboard */
+  function relLabel(r) { return T(r.label); }
+  function relTo(r) { return T(r.to); }
+  function catName(c) { return c ? T(c.name) : ''; }
+  function restOf(g) { return T('{g}، منطقة تانية', { g: g }); }
+  function areaValues() {
+    var v = [];
+    GROUPS.forEach(function (g) { g[1].forEach(function (a) { v.push(a); }); if (GROUPS.length > 1) v.push(restOf(g[0])); });
+    v.push(T('منطقة تانية (منحكي عالواتساب)'));
+    return v;
+  }
+  function ideaList() { return IDEAS.filter(function (d) { return CO.winter || d.id !== 'winter'; }); }
   function renderStatic() {
     $('#quickAmts').innerHTML = [25, 50, 100, 150].map(function (a) {
       return '<label class="chip"><input type="radio" name="qamt" value="' + a + '"><span>' + usd(a) + '</span></label>';
-    }).join('') + '<label class="chip"><input type="radio" name="qamt" value="other"><span>مبلغ تاني</span></label>' +
-      '<span class="amt-other" id="qOther"><label class="sr-only" for="qOtherIn">المبلغ بالدولار</label><input id="qOtherIn" type="number" inputmode="numeric" min="' + MIN_AMOUNT + '" max="' + MAX_AMOUNT + '" dir="ltr" placeholder="$"></span>';
+    }).join('') + '<label class="chip"><input type="radio" name="qamt" value="other"><span>' + T('مبلغ تاني') + '</span></label>' +
+      '<span class="amt-other" id="qOther"><label class="sr-only" for="qOtherIn">' + T('المبلغ بالدولار') + '</label><input id="qOtherIn" type="number" inputmode="numeric" min="' + MIN_AMOUNT + '" max="' + MAX_AMOUNT + '" dir="ltr" placeholder="$"></span>';
     $('#quickRels').innerHTML = RELATIONS.map(function (r) {
-      return '<label class="chip"><input type="radio" name="qrel" value="' + r.id + '"><span>' + r.label + '</span></label>';
+      return '<label class="chip"><input type="radio" name="qrel" value="' + r.id + '"><span>' + esc(relLabel(r)) + '</span></label>';
     }).join('');
     $('#amounts').innerHTML = AMOUNTS.map(function (a) {
       return '<label class="amt"><input type="radio" name="amt" value="' + a + '"><span class="num">' + usd(a) + '</span></label>';
     }).join('');
     $('#catPick').innerHTML = CATS.map(function (c) {
-      return '<button type="button" class="cat-btn" data-cat="' + c.id + '" aria-pressed="false"><span class="ic" data-color="' + c.color + '"><svg class="i" aria-hidden="true"><use href="#' + c.icon + '"/></svg></span>' + c.name + '<span class="tick" aria-hidden="true"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg></span></button>';
+      return '<button type="button" class="cat-btn" data-cat="' + c.id + '" aria-pressed="false"><span class="ic" data-color="' + c.color + '"><svg class="i" aria-hidden="true"><use href="#' + c.icon + '"/></svg></span>' + esc(catName(c)) + '<span class="tick" aria-hidden="true"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg></span></button>';
     }).join('');
-    $('#noteChips').innerHTML = NOTE_CHIPS.map(function (n) { return '<button type="button" data-note="' + esc(n) + '">+ ' + esc(n) + '</button>'; }).join('');
-    $('#leftChips').innerHTML = LEFTOVER.map(function (l, i) { return '<label class="chip"><input type="radio" name="leftover" value="' + esc(l) + '"><span>' + esc(l) + '</span></label>'; }).join('');
-    $('#rRel').innerHTML = RELATIONS.map(function (r) { return '<option value="' + r.id + '">' + r.label + '</option>'; }).join('');
-    $('#rArea').innerHTML = '<option value="">اختار المنطقة</option>' + AREAS.map(function (a) { return '<option>' + a + '</option>'; }).join('') + '<option>منطقة تانية (منحكي عالواتساب)</option>';
-    $('#timeChips').innerHTML = TIMES.map(function (t) { return '<label class="chip"><input type="radio" name="time" value="' + t + '"><span>' + t + '</span></label>'; }).join('');
-    $('#areasList').innerHTML = AREAS.map(function (a) { return '<li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>' + a + '</li>'; }).join('');
-    $('#ideasList').innerHTML = IDEAS.map(function (d) {
+    $('#noteChips').innerHTML = NOTE_CHIPS.map(function (x) { var t = T(x); return '<button type="button" data-note="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join('');
+    $('#leftChips').innerHTML = LEFTOVER.map(function (l) { return '<label class="chip"><input type="radio" name="leftover" value="' + esc(l) + '"><span>' + esc(T(l)) + '</span></label>'; }).join('');
+    $('#rRel').innerHTML = RELATIONS.map(function (r) { return '<option value="' + r.id + '">' + esc(relLabel(r)) + '</option>'; }).join('');
+    var opts = '<option value="">' + T('اختار المنطقة') + '</option>';
+    if (GROUPS.length > 1) opts += GROUPS.map(function (g) {
+      return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('') + '<option>' + esc(restOf(g[0])) + '</option></optgroup>';
+    }).join('');
+    else opts += GROUPS[0][1].map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('');
+    $('#rArea').innerHTML = opts + '<option>' + esc(T('منطقة تانية (منحكي عالواتساب)')) + '</option>';
+    $('#rPhone').placeholder = CO.phone;
+    $('#timeChips').innerHTML = TIMES.map(function (t) { return '<label class="chip"><input type="radio" name="time" value="' + t + '"><span>' + T(t) + '</span></label>'; }).join('');
+    $('#areasList').innerHTML = (GROUPS.length > 1 ? GROUPS.map(function (g) { return g[0]; }) : GROUPS[0][1]).map(function (a) { return '<li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>' + esc(a) + '</li>'; }).join('');
+    $('#ideasList').innerHTML = ideaList().map(function (d) {
       return '<li class="list-card"><span class="tape" aria-hidden="true"></span>' +
-        (d.tag ? '<span class="tag season-tag" style="align-self:flex-start">' + d.tag + '</span>' : '') +
-        '<h3>' + d.name + '</h3><ul class="hand-list">' + d.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-        '<div class="list-foot"><span class="pill">مقترح ' + usd(d.amount) + '</span><button type="button" class="btn btn-line btn-sm" data-idea="' + d.id + '">جهّز هالقايمة</button></div></li>';
+        (d.tag ? '<span class="tag season-tag" style="align-self:flex-start">' + T(d.tag) + '</span>' : '') +
+        '<h3>' + T(d.name) + '</h3><ul class="hand-list">' + d.items.map(function (x) { return '<li>' + T(x) + '</li>'; }).join('') + '</ul>' +
+        '<div class="list-foot"><span class="pill">' + T('مقترح {amt}', { amt: usd(d.amount) }) + '</span><button type="button" class="btn btn-line btn-sm" data-idea="' + d.id + '">' + T('جهّز هالقايمة') + '</button></div></li>';
     }).join('');
     renderOccasions();
     var faq = [
       ['كيف بتعرفوا شو تشتروا؟', 'من التصنيفات اللي بتختارها والملاحظات اللي بتكتبها. وإذا في شي مو واضح، منسألك عالواتساب قبل ما نشتري.'],
       ['كيف بعرف إنو المبلغ انصرف كله؟', 'منبعتلك صورة الفاتورة مع صورة التسليم، وبتشوف شو انشترى وبقديش.'],
       ['شو بصير إذا ضل شي من المبلغ؟', 'إنت بتختار وقت الطلب: يا منزيد شي على ذوقنا، يا منخلّيه رصيد إلك للطلب الجاي.'],
-      ['قديش الرسوم؟', feeFaqText(), 'faqFee'],
+      ['قديش الرسوم؟', null, 'faqFee'],
       ['كيف بدفع؟', 'بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع PayPal بالمبلغ. بتدفع فيه بحسابك، أو بالفيزا والماستركارد من جوّا PayPal. ورقم بطاقتك ما منشوفه أبداً.'],
       ['كيف بعرف وين صار طلبي؟', 'مع كل طلب بيوصلك رابط «تابع طلبك». بتشوف فيه إذا أهلك ثبّتوا الوقت، والدفع، والتسوّق، والتوصيل، وصور الفاتورة والتسليم. ولقيت كل طلباتك من هالجهاز بصفحة <a href="track.html">تتبّع الطلب</a>.'],
       ['فيني ألغي الطلب؟', 'أكيد. قبل ما تدفع بتلغيه بكلمة عالواتساب. وبعد الدفع وقبل ما نبلّش نتسوّق، بترجعلك مصاريك كاملة. التفاصيل بـ<a href="terms.html#refund">شروط الإلغاء والاسترجاع</a>.'],
       ['أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟', 'أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نحكي معهن عليه لنتفق عالوقت.'],
       ['شو إذا ما كان حدا بالبيت؟', 'قبل ما نثبّت الطلب منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا. إذا اليوم ما بيناسبهن منأجّل لليوم اللي بيختاروه، وإذا ما ردّوا منحكيك لنلاقي حدا يستلم.'],
-      ['فيني اختار المحلات اللي بتجيبوا منها؟', 'أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.']
+      ['فيني اختار المحلات اللي بتجيبوا منها؟', 'أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت قريبة من بيت أهلك. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.'],
+      ['بتوصلوا لكل البلاد العربية؟', 'إي. منوصّل لكل البلاد العربية، ولكل المحافظات بسوريا. اختار بلد أهلك من زر العلم فوق، وبتلاقي مدنه ومناسباته.']
     ];
     $('#faqList').innerHTML = faq.map(function (q) {
-      return '<details><summary>' + q[0] + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p' + (q[2] ? ' id="' + q[2] + '"' : '') + '>' + q[1] + '</p></details>';
+      return '<details><summary>' + T(q[0]) + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p' + (q[2] ? ' id="' + q[2] + '"' : '') + '>' + (q[1] === null ? feeFaqText() : T(q[1])) + '</p></details>';
     }).join('');
     $('#waNumText').innerHTML = WHATSAPP_NUMBER ? '<bdi dir="ltr">+' + WHATSAPP_NUMBER.replace(/\D/g, '') + '</bdi>' : '';
   }
 
-  function cardDefault() {
-    var r = relOf(state.rel);
-    if (r.call) return 'اشتقتلك ' + r.call + '، وقلبي معك دايماً.';
-    return 'اشتقتلكن، وقلبي معكن دايماً.';
-  }
+  /* what the card says when they leave it empty */
+  var CARD = {
+    mom: 'اشتقتلك يا أمي، وقلبي معك دايماً.', dad: 'اشتقتلك يا أبوي، وقلبي معك دايماً.', grandma: 'اشتقتلك يا ستّي، وقلبي معك دايماً.',
+    grandpa: 'اشتقتلك يا جدّي، وقلبي معك دايماً.', sister: 'اشتقتلك يا أختي، وقلبي معك دايماً.', brother: 'اشتقتلك يا أخوي، وقلبي معك دايماً.', dear: 'اشتقتلكن، وقلبي معكن دايماً.'
+  };
+  function cardDefault() { return T(CARD[relOf(state.rel).id] || CARD.dear); }
 
   function syncInputs() {
     var a = state.amount, isPreset = AMOUNTS.indexOf(a) > -1, isQuick = [25, 50, 100, 150].indexOf(a) > -1;
@@ -1136,19 +1190,19 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     var sel = state.cats.filter(catOf);
     $('#allocBar').innerHTML = barHTML();
     if (!sel.length) {
-      $('#allocList').innerHTML = '<li class="alloc-empty" style="display:block">اختار شي واحد عالأقل من فوق، أو خلّيها على ذوقنا كلها.</li>';
+      $('#allocList').innerHTML = '<li class="alloc-empty" style="display:block">' + T('اختار شي واحد عالأقل من فوق، أو خلّيها على ذوقنا كلها.') + '</li>';
     } else {
       $('#allocList').innerHTML = sel.map(function (id) {
-        var c = catOf(id), v = state.split[id] || 0;
-        return '<li><span class="sw" style="background:' + c.color + '"></span><span class="alloc-name">' + c.name + '</span>' +
-          '<span class="mini-step" role="group" aria-label="مبلغ ' + c.name + '">' +
-          '<button type="button" data-more="' + id + '" aria-label="زيد ٥ دولار على ' + c.name + '"' + (canMore(id) ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>' +
+        var c = catOf(id), v = state.split[id] || 0, nm = esc(catName(c));
+        return '<li><span class="sw" style="background:' + c.color + '"></span><span class="alloc-name">' + nm + '</span>' +
+          '<span class="mini-step" role="group" aria-label="' + T('مبلغ {c}', { c: nm }) + '">' +
+          '<button type="button" data-more="' + id + '" aria-label="' + T('زيد ٥ دولار على {c}', { c: nm }) + '"' + (canMore(id) ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>' +
           '<output class="num">' + usd(v) + '</output>' +
-          '<button type="button" data-less="' + id + '" aria-label="نقّص ٥ دولار من ' + c.name + '"' + (v > 0 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button></span></li>';
+          '<button type="button" data-less="' + id + '" aria-label="' + T('نقّص ٥ دولار من {c}', { c: nm }) + '"' + (v > 0 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button></span></li>';
       }).join('');
     }
     var rest = unallocated();
-    $('#allocRest').innerHTML = rest > 0 ? 'باقي ' + usd(rest) + ' منشتري فيهن على ذوقنا، حسب شو بيلزم البيت.' : 'توزّع المبلغ كله.';
+    $('#allocRest').innerHTML = rest > 0 ? T('باقي {amt} منشتري فيهن على ذوقنا، حسب شو بيلزم البيت.', { amt: usd(rest) }) : T('توزّع المبلغ كله.');
   }
   function canMore(id) {
     if (unallocated() >= 1) return true;
@@ -1159,30 +1213,30 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     var r = relOf(state.rel), f = fee(state.amount), tot = state.amount + f;
     $('#sumCode').textContent = state.code;
     $('#sumBudget').innerHTML = usd(state.amount);
-    $('#sumTo').textContent = r.to;
+    $('#sumTo').textContent = relTo(r);
     $('#sumBar').innerHTML = barHTML();
     var rows = state.cats.filter(function (id) { return (state.split[id] || 0) > 0; }).map(function (id) {
       var c = catOf(id);
-      return '<li><span class="sw" style="background:' + c.color + '"></span>' + c.name + '<b class="num">' + usd(state.split[id]) + '</b></li>';
+      return '<li><span class="sw" style="background:' + c.color + '"></span>' + esc(catName(c)) + '<b class="num">' + usd(state.split[id]) + '</b></li>';
     });
-    if (unallocated() > 0) rows.push('<li><span class="sw" style="background:#E3D3BF"></span>على ذوقنا<b class="num">' + usd(unallocated()) + '</b></li>');
+    if (unallocated() > 0) rows.push('<li><span class="sw" style="background:#E3D3BF"></span>' + T('على ذوقنا') + '<b class="num">' + usd(unallocated()) + '</b></li>');
     $('#sumSplit').innerHTML = rows.join('');
     $('#sumB2').innerHTML = usd(state.amount);
     $('#sumFee').innerHTML = usd(f);
     $('#sumTotal').innerHTML = usd(tot);
     var fm = state.form;
     $('#sumRec').innerHTML = fm.rName.trim()
-      ? '<b>' + esc(fm.rName.trim()) + '</b> (' + r.label + ')' + (fm.rArea ? '، ' + esc(fm.rArea) : '') + (fm.rPhone.trim() ? '<br><bdi dir="ltr">' + esc(fm.rPhone.trim()) + '</bdi>' : '') + '<br>أحسن وقت: ' + esc(fm.time)
-      : 'لسا ما عبّيت معلومات المستلم. بتعبّيها بالخطوة الثالثة.';
-    $('#quickSum').innerHTML = 'المجموع مع الرسوم: <strong class="num">' + usd(tot) + '</strong>';
+      ? '<b>' + esc(fm.rName.trim()) + '</b> (' + esc(relLabel(r)) + ')' + (fm.rArea ? '، ' + esc(fm.rArea) : '') + (fm.rPhone.trim() ? '<br><bdi dir="ltr">' + esc(fm.rPhone.trim()) + '</bdi>' : '') + '<br>' + T('أحسن وقت') + ': ' + esc(T(fm.time))
+      : T('لسا ما عبّيت معلومات المستلم. بتعبّيها بالخطوة الثالثة.');
+    $('#quickSum').innerHTML = T('المجموع مع الرسوم: {amt}', { amt: '<strong class="num">' + usd(tot) + '</strong>' });
     $('#bigAmt').innerHTML = usd(state.amount);
-    $('#bigAmtNote').textContent = 'منتسوّق فيهن ' + r.to + '، والرسوم ' + usdText(f) + ' فوقهن';
+    $('#bigAmtNote').textContent = T('منتسوّق فيهن {to}، والرسوم {fee} فوقهن', { to: relTo(r), fee: usdText(f) });
     $('#dockAmt').innerHTML = usd(state.amount);
-    $('#dockTo').textContent = r.to;
-    $$('[data-rel-cta]').forEach(function (a) { a.textContent = 'جهّز طلب ' + r.to; });
+    $('#dockTo').textContent = relTo(r);
+    $$('[data-rel-cta]').forEach(function (a) { a.textContent = T('جهّز طلب {to}', { to: relTo(r) }); });
     $('#msg').placeholder = cardDefault();
     $('#msgPreview').textContent = fm.msg.trim() || cardDefault();
-    $('#fromPreview').textContent = fm.sName.trim() ? 'من ' + fm.sName.trim() : '';
+    $('#fromPreview').textContent = fm.sName.trim() ? T('من {name}', { name: fm.sName.trim() }) : '';
     $('#afterCode').textContent = state.code;
     renderVoice();
     renderDay();
@@ -1206,30 +1260,32 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   function line(s) { return String(s).replace(/\s*\n\s*/g, ' / ').trim(); }
   function orderText() {
     var r = relOf(state.rel), f = state.form, fe = fee(state.amount), L = [];
-    L.push('مرحبا وصّل، بدي وصّل طلب ' + r.to);
-    L.push('رقم الطلب: ' + state.code);
+    function lbl(k, v) { L.push(T(k) + ': ' + v); }
+    L.push(T('مرحبا وصّل، بدي وصّل طلب {to}', { to: relTo(r) }));
+    lbl('رقم الطلب', state.code);
+    lbl('البلد', CO.name);
     L.push('');
-    L.push('المبلغ للتسوّق: $' + state.amount);
-    L.push('رسوم الخدمة والتوصيل: $' + fe);
-    L.push('المجموع: $' + (state.amount + fe));
+    lbl('المبلغ للتسوّق', '$' + state.amount);
+    lbl('رسوم الخدمة والتوصيل', '$' + fe);
+    lbl('المجموع', '$' + (state.amount + fe));
     L.push('');
-    L.push('شو نشتري:');
-    state.cats.forEach(function (id) { var v = state.split[id] || 0; if (v > 0) L.push('- ' + catOf(id).name + ': $' + v); });
-    if (unallocated() > 0) L.push('- على ذوقكن: $' + unallocated());
-    if (state.notes.trim()) L.push('ملاحظات: ' + line(state.notes));
-    if (f.shops.trim()) L.push('المحلات: ' + line(f.shops));
-    L.push('إذا ضل شي من المبلغ: ' + state.leftover);
+    L.push(T('شو نشتري') + ':');
+    state.cats.forEach(function (id) { var v = state.split[id] || 0; if (v > 0) L.push('- ' + catName(catOf(id)) + ': $' + v); });
+    if (unallocated() > 0) L.push('- ' + T('على ذوقكن') + ': $' + unallocated());
+    if (state.notes.trim()) lbl('ملاحظات', line(state.notes));
+    if (f.shops.trim()) lbl('المحلات', line(f.shops));
+    lbl('إذا ضل شي من المبلغ', T(state.leftover));
     L.push('');
-    L.push('المستلم: ' + (line(f.rName) || '-') + ' (' + r.label + ')');
-    L.push('الموبايل: ' + (line(f.rPhone) || '-'));
-    L.push('المنطقة: ' + (f.rArea || '-'));
-    if (f.rAddr.trim()) L.push('العنوان: ' + line(f.rAddr));
-    L.push('أحسن وقت: ' + f.time);
-    if (f.msg.trim()) { L.push(''); L.push('رسالة الكرت: ' + line(f.msg)); }
+    lbl('المستلم', (line(f.rName) || '-') + ' (' + relLabel(r) + ')');
+    lbl('الموبايل', line(f.rPhone) || '-');
+    lbl('المنطقة', f.rArea || '-');
+    if (f.rAddr.trim()) lbl('العنوان', line(f.rAddr));
+    lbl('أحسن وقت', T(f.time));
+    if (f.msg.trim()) { L.push(''); lbl('رسالة الكرت', line(f.msg)); }
     L.push('');
-    L.push('من: ' + (line(f.sName) || '-'));
+    lbl('من', line(f.sName) || '-');
     L.push('');
-    L.push('تابع طلبك: ' + trackUrl());
+    lbl('تابع طلبك', trackUrl());
     return L.join('\n');
   }
   /* the same order as a database record, shaped the way the dashboard keeps it */
@@ -1245,7 +1301,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       recipient: { name: cut(f.rName, 80), rel: cut(r.label, 40), phone: cut(f.rPhone, 40), area: cut(f.rArea, 80), addr: cut(f.rAddr, 300), time: cut(f.time, 40) },
       card: cut(f.msg, 300), sender: { name: cut(f.sName, 80), phone: cut(p && p.phone, 40) },
       spent: null, internal: '', photos: { receipt: null, delivery: null },
-      history: [{ status: 'new', at: now, by: null }], source: 'site', demo: false, track: state.track
+      history: [{ status: 'new', at: now, by: null }], source: 'site', demo: false, track: state.track, country: CO.code
     };
   }
   /* what the customer's tracking page shows: no names, numbers or addresses */
@@ -1255,7 +1311,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       code: state.code, status: 'new', fam: '', when: '', paid: false, pay: '',
       budget: state.amount, fee: fe, total: state.amount + fe, spent: null,
       left: cut(state.leftover, 120), rel: cut(r.label, 40), steps: { new: now },
-      photos: { receipt: null, delivery: null }, createdAt: now, updatedAt: now, by: 'site'
+      photos: { receipt: null, delivery: null }, createdAt: now, updatedAt: now, by: 'site', cc: CO.code
     };
   }
   /* sent twice before Wassel touches it: the database keeps the latest copy */
@@ -1295,29 +1351,32 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       alertNew(o);
       markSent(o.code);
     }
-    /* then the full exchange, which also replaces an earlier copy when the customer sends again */
-    fsSend('POST', 'track?documentId=' + tk, t).then(function (r) {
-      if (r && r.status === 409) return fsSend('PATCH', 'track/' + tk + '?currentDocument.exists=true', t);
-    });
-    return fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), body).then(function (r) {
-      if (r && r.status === 409) return fsSend('PATCH', 'orders/' + encodeURIComponent(o.code) + '?currentDocument.exists=true', body);
-      /* a database that does not know tracking keys yet still gets the order */
-      if (r && r.status === 403) { var o2 = JSON.parse(JSON.stringify(o)); delete o2.track; fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), { fields: fsFields(o2) }); }
-      return r;
+    /* then the full exchange, which also replaces an earlier copy when the customer sends again;
+       a database that does not know a newer field yet (the country, the tracking key) still gets the rest */
+    putDoc('track', tk, trackDoc(), [['cc']]);
+    return putDoc('orders', o.code, o, [['country'], ['track']]);
+  }
+  function strip(o, keys) { var c = JSON.parse(JSON.stringify(o)); keys.forEach(function (k) { delete c[k]; }); return c; }
+  function putDoc(coll, id, obj, fallbacks) {
+    var body = { fields: fsFields(obj) }, path = coll + '/' + encodeURIComponent(id) + '?currentDocument.exists=true';
+    function retry(r) { return r && r.status === 403 && fallbacks.length ? putDoc(coll, id, strip(obj, fallbacks[0]), fallbacks.slice(1)) : r; }
+    return fsSend('POST', coll + '?documentId=' + encodeURIComponent(id), body).then(function (r) {
+      if (r && r.status === 409) return fsSend('PATCH', path, body).then(retry);
+      return retry(r);
     });
   }
   /* a push on Wassel's phone (the free ntfy app): the order number and the total, nothing about the family */
   function alertNew(o) {
     if (!ALERT_TOPIC) return;
-    var msg = { topic: ALERT_TOPIC, title: 'طلب جديد ' + o.code, message: 'المجموع $' + o.total + '، ' + relOf(state.rel).to, priority: 4, tags: ['shopping_cart'], click: SITE_URL + 'admin/#' + o.code };
+    var msg = { topic: ALERT_TOPIC, title: 'طلب جديد ' + o.code, message: 'المجموع $' + o.total + '، ' + relOf(state.rel).to + '، ' + CO.name, priority: 4, tags: ['shopping_cart'], click: SITE_URL + 'admin/#' + o.code };
     if (beacon('https://ntfy.sh/', msg)) return;
     try { fetch('https://ntfy.sh/', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify(msg) }).catch(function () { }); } catch (e) { }
   }
   function waLink(text) { return (WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/') + '?text=' + encodeURIComponent(text); }
   function updateLinks() {
     $('#sendBtn').href = waLink(orderText());
-    $('#waFoot').href = waLink('مرحبا وصّل، عندي سؤال:');
-    $('#waAreas').href = waLink('مرحبا وصّل، بتوصلوا لمنطقة: ');
+    $('#waFoot').href = waLink(T('مرحبا وصّل، عندي سؤال:') + ' ');
+    $('#waAreas').href = waLink(T('مرحبا وصّل، أهلي {inCountry}. بتوصلوا لمنطقة:') + ' ');
   }
 
   /* ---------- validation ---------- */
@@ -1329,11 +1388,11 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   function errorsFor(step) {
     var f = state.form, e = [];
     if (step === 3) {
-      if (!f.rName.trim()) e.push(['rName', 'اكتب اسم المستلم.']);
-      if (f.rPhone.replace(/\D/g, '').length < 9) e.push(['rPhone', 'اكتب رقم موبايل المستلم كامل، مع رمز البلد إذا بتعرفه.']);
-      if (!f.rArea) e.push(['rArea', 'اختار منطقة أهلك.']);
+      if (!f.rName.trim()) e.push(['rName', T('اكتب اسم المستلم.')]);
+      if (f.rPhone.replace(/\D/g, '').length < 7) e.push(['rPhone', T('اكتب رقم موبايل المستلم كامل، مع رمز البلد إذا بتعرفه.')]);
+      if (!f.rArea) e.push(['rArea', T('اختار منطقة أهلك.')]);
     }
-    if (step === 4 && !f.sName.trim()) e.push(['sName', 'اكتب اسمك، لنعرف الطلب من مين.']);
+    if (step === 4 && !f.sName.trim()) e.push(['sName', T('اكتب اسمك، لنعرف الطلب من مين.')]);
     return e;
   }
   function showErrors(list) {
@@ -1360,11 +1419,12 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     state.amount = p.amount;
     state.cats = p.cats.slice();
     autoSplit();
-    if (p.note && state.notes.indexOf(p.note) === -1) state.notes = (state.notes.trim() ? state.notes.trim() + '\n' : '') + p.note;
+    var note = p.note ? T(p.note) : '';
+    if (note && state.notes.indexOf(note) === -1) state.notes = (state.notes.trim() ? state.notes.trim() + '\n' : '') + note;
     state.step = 2;
     save(); syncInputs(); renderAll();
     scrollToBuild();
-    showToast('جهّزنالك «' + label + '». عدّل المبلغ والتفاصيل متل ما بدك.');
+    showToast(T('جهّزنالك «{x}». عدّل المبلغ والتفاصيل متل ما بدك.', { x: label }));
   }
 
   var toastTimer;
@@ -1376,42 +1436,54 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
   }
 
-  /* ---------- Damascus, live ---------- */
+  /* ---------- home, live: the chosen country's clock, sun and calendar ---------- */
   var DAY = 86400000;
-  var tf = (function () { try { return new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit' }); } catch (e) { return null; } })();
-  var hijriNum = (function () { try { var f = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { timeZone: 'Asia/Damascus', month: 'numeric', day: 'numeric' }); return f.resolvedOptions().calendar === 'islamic-umalqura' ? f : null; } catch (e) { return null; } })();
-  var hijriTxt = (function () { try { var f = new Intl.DateTimeFormat('ar-SY-u-ca-islamic-umalqura', { timeZone: 'Asia/Damascus', day: 'numeric', month: 'long' }); return f.resolvedOptions().calendar === 'islamic-umalqura' ? f : null; } catch (e) { return null; } })();
+  var tf = (function () { try { return new Intl.DateTimeFormat(LOC, { timeZone: TZ, hour: 'numeric', minute: '2-digit' }); } catch (e) { return null; } })();
+  var hijriNum = (function () { try { var f = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { timeZone: TZ, month: 'numeric', day: 'numeric' }); return f.resolvedOptions().calendar === 'islamic-umalqura' ? f : null; } catch (e) { return null; } })();
+  var hijriTxt = (function () { try { var f = new Intl.DateTimeFormat(LOC.replace('-u-nu-', '-u-ca-islamic-umalqura-nu-'), { timeZone: TZ, day: 'numeric', month: 'long' }); return f.resolvedOptions().calendar === 'islamic-umalqura' ? f : null; } catch (e) { return null; } })();
   function parts(fmt, d) { var p = {}; fmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; }); return p; }
-  function damascusYMD(d) { var p = parts(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'numeric', day: 'numeric' }), d); return { y: +p.year, m: +p.month, d: +p.day }; }
+  function homeYMD(d) { var p = parts(new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric' }), d); return { y: +p.year, m: +p.month, d: +p.day }; }
+  /* minutes the country's clock is ahead of UTC at this moment */
+  function tzOffset(date) {
+    var p = parts(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }), date);
+    return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - date.getTime()) / 60000);
+  }
   function sunTimes(ymd) {
     var rad = Math.PI / 180, base = Date.UTC(ymd.y, ymd.m - 1, ymd.d);
     var doy = Math.round((base - Date.UTC(ymd.y, 0, 0)) / DAY), g = 2 * Math.PI / 365 * (doy - 1);
     var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
     var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    var lat = DAMASCUS.lat * rad;
+    var lat = GEO.lat * rad;
     var cosH = Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl);
     var H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad;
-    return { rise: new Date(base + (720 - 4 * (DAMASCUS.lon + H) - eq) * 60000), set: new Date(base + (720 - 4 * (DAMASCUS.lon - H) - eq) * 60000) };
+    return { rise: new Date(base + (720 - 4 * (GEO.lon + H) - eq) * 60000), set: new Date(base + (720 - 4 * (GEO.lon - H) - eq) * 60000) };
   }
   function minutesOfDay(tz, d) { var p = parts(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }), d); return (+p.hour % 24) * 60 + (+p.minute); }
   function hereInfo(now) {
     var tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return null; }
-    if (!tz || tz === 'Asia/Damascus') return null;
-    var diff = minutesOfDay('Asia/Damascus', now) - minutesOfDay(tz, now);
+    if (!tz || tz === TZ) return null;
+    var diff = minutesOfDay(TZ, now) - minutesOfDay(tz, now);
     if (diff > 720) diff -= 1440; if (diff < -720) diff += 1440;
-    return { city: CITY[tz] || '', time: new Intl.DateTimeFormat('ar-SY', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(now), diff: diff };
+    return { city: CITY[tz] || '', time: new Intl.DateTimeFormat(LOC, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(now), diff: diff };
   }
   function diffText(m) {
-    if (m === 0) return 'نفس الوقت تبع الشام';
+    if (m === 0) return T('نفس الوقت تبع {cap}');
     var a = Math.abs(m), h = Math.floor(a / 60), mm = a % 60, s = '';
-    if (h === 1) s = 'بساعة'; else if (h === 2) s = 'بساعتين'; else if (h) s = 'بـ' + n(h) + (h <= 10 ? ' ساعات' : ' ساعة');
-    if (mm) s += (s ? ' و' : 'بـ') + n(mm) + ' دقيقة';
-    return (m > 0 ? 'الشام سابقتك ' : 'الشام وراك ') + s;
+    if (h === 1) s = T('بساعة'); else if (h === 2) s = T('بساعتين'); else if (h) s = T(h <= 10 ? 'بـ{n} ساعات' : 'بـ{n} ساعة', { n: n(h) });
+    if (mm) s = s ? T('{s} و{n} دقيقة', { s: s, n: n(mm) }) : T('بـ{n} دقيقة', { n: n(mm) });
+    return T(m > 0 ? '{cap} سابقتك {s}' : '{cap} وراك {s}', { s: s });
   }
   function daysToFixed(m, d) {
-    var t = damascusYMD(new Date()), today = Date.UTC(t.y, t.m - 1, t.d), target = Date.UTC(t.y, m - 1, d);
+    var t = homeYMD(new Date()), today = Date.UTC(t.y, t.m - 1, t.d), target = Date.UTC(t.y, m - 1, d);
     if (target < today) target = Date.UTC(t.y + 1, m - 1, d);
     return Math.round((target - today) / DAY);
+  }
+  /* signed: days from today to the nearest time this date comes round (negative: just gone) */
+  function dayDiff(m, d) {
+    var t = homeYMD(new Date()), today = Date.UTC(t.y, t.m - 1, t.d), x = Math.round((Date.UTC(t.y, m - 1, d) - today) / DAY);
+    if (x < -180) x = Math.round((Date.UTC(t.y + 1, m - 1, d) - today) / DAY);
+    if (x > 180) x = Math.round((Date.UTC(t.y - 1, m - 1, d) - today) / DAY);
+    return x;
   }
   function daysToHijri(m, d) {
     if (!hijriNum) return null;
@@ -1420,23 +1492,33 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     return null;
   }
   function countText(days) {
-    if (days === 0) return 'اليوم';
-    if (days === 1) return 'بكرا';
-    if (days === 2) return 'بعد يومين';
-    return 'بعد ' + n(days) + (days <= 10 ? ' أيام' : ' يوم');
+    if (days === 0) return T('اليوم');
+    if (days === 1) return T('بكرا');
+    if (days === 2) return T('بعد يومين');
+    return T(days <= 10 ? 'بعد {n} أيام' : 'بعد {n} يوم', { n: n(days) });
   }
   function renderOccasions() {
-    var dayFmt = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', day: 'numeric', month: 'long' });
+    var dayFmt = new Intl.DateTimeFormat(LOC, { timeZone: TZ, day: 'numeric', month: 'long' });
     var list = OCCASIONS.map(function (o, i) {
       var days = o.fixed ? daysToFixed(o.fixed[0], o.fixed[1]) : daysToHijri(o.hijri[0], o.hijri[1]);
       return { o: o, i: i, days: days };
     }).filter(function (x) { return x.days !== null; }).sort(function (a, b) { return a.days - b.days; }).slice(0, 8);
     $('#occList').innerHTML = list.map(function (x) {
       var date = dayFmt.format(new Date(Date.now() + x.days * DAY));
-      return '<li' + (x.o.national ? ' class="nat"' : '') + '><span class="when">' + (x.o.hijri ? 'حوالي ' : '') + date + '</span><strong class="count num">' + countText(x.days) + '</strong>' +
-        (x.o.hijri ? '<span class="approx">الموعد الأكيد حسب رؤية الهلال</span>' : '') +
-        '<h3>' + x.o.name + '</h3><p>' + x.o.line + '</p><button type="button" data-occ="' + x.i + '">جهّز طلب للمناسبة</button></li>';
+      return '<li' + (x.o.national ? ' class="nat"' : '') + '><span class="when">' + (x.o.hijri ? T('حوالي {d}', { d: date }) : date) + '</span><strong class="count num">' + countText(x.days) + '</strong>' +
+        (x.o.hijri ? '<span class="approx">' + T('الموعد الأكيد حسب رؤية الهلال') + '</span>' : '') +
+        '<h3>' + esc(T(x.o.name)) + '</h3><p>' + esc(T(x.o.line)) + '</p><button type="button" data-occ="' + x.i + '">' + T('جهّز طلب للمناسبة') + '</button></li>';
     }).join('');
+  }
+  /* fireworks over the city around the country's national days: 2 on the eve and the day, 1 around them */
+  function partyLevel(date) {
+    var pd = homeYMD(date), lvl = 0;
+    (CO.national || []).forEach(function (o) {
+      var x = Math.round((Date.UTC(pd.y, o.fixed[0] - 1, o.fixed[1]) - Date.UTC(pd.y, pd.m - 1, pd.d)) / DAY);
+      if (x < -300) x += 365; if (x > 300) x -= 365;
+      if (x === 0 || x === 1) lvl = 2; else if (x >= -1 && x <= 3 && lvl < 1) lvl = 1;
+    });
+    return lvl;
   }
   /* ---------- the sky over Damascus, painted from where the sun and moon really are ---------- */
   var Sky = (function () {
@@ -1474,11 +1556,11 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       var hr = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600, g = 2 * Math.PI / 365 * (doy - 1 + (hr - 12) / 24);
       var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
       var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-      var ha = ((hr * 60 + eq + 4 * DAMASCUS.lon) / 4 - 180) * RAD;
+      var ha = ((hr * 60 + eq + 4 * GEO.lon) / 4 - 180) * RAD;
       return altAz(ha, decl);
     }
     function altAz(ha, dec) {
-      var lat = DAMASCUS.lat * RAD;
+      var lat = GEO.lat * RAD;
       return {
         alt: Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha)) / RAD,
         az: Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat)) / RAD + 180
@@ -1489,7 +1571,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       var n = (d.getTime() - Date.UTC(2000, 0, 1, 12)) / DAY, gM = (357.528 + 0.9856003 * n) * RAD;
       var lam = (280.46 + 0.9856474 * n + 1.915 * Math.sin(gM) + 0.02 * Math.sin(2 * gM) + 360 * p) * RAD, eps = 23.44 * RAD;
       var ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)), dec = Math.asin(Math.sin(eps) * Math.sin(lam));
-      return altAz((280.46061837 + 360.98564736629 * n + DAMASCUS.lon) * RAD - ra, dec);
+      return altAz((280.46061837 + 360.98564736629 * n + GEO.lon) * RAD - ra, dec);
     }
     function drawMoon(c, x, y, r, p, a) {
       var waxing = p < .5, k = Math.cos(2 * Math.PI * p);
@@ -1521,7 +1603,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       } catch (e) { return null; }
     })();
 
-    /* the flag of Syria: green, white, black, three red stars, 2:3 */
+    /* the flag: Syria's drawn here (green, white, black, three red stars, 2:3); any other from its picture in flags/ */
     function starPath(c, cx, cy, R) {
       c.beginPath();
       for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * .382 : R; c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
@@ -1531,6 +1613,12 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       var cv = document.createElement('canvas'), h = w * 2 / 3;
       cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
       var c = cv.getContext('2d'); c.scale(cv.width / w, cv.height / h);
+      if (CO.code !== 'sy') {
+        var F = I18 && I18.flag;
+        if (F && F.ok) { try { c.drawImage(F.img, 0, 0, w, h); return cv; } catch (e) { } }
+        CO.stripes.forEach(function (col, i, a) { c.fillStyle = col; c.fillRect(0, h * i / a.length, w, h / a.length + .5); });
+        return cv;
+      }
       c.fillStyle = '#007A3D'; c.fillRect(0, 0, w, h / 3 + .5);
       c.fillStyle = '#FFFFFF'; c.fillRect(0, h / 3, w, h / 3 + .5);
       c.fillStyle = '#000000'; c.fillRect(0, h * 2 / 3, w, h / 3);
@@ -1565,7 +1653,16 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     }
 
     /* fireworks in the colours of the flag, plus gold: big peonies, and now and then a golden willow */
-    var FW_COLS = [[255, 255, 255], [52, 201, 124], [255, 82, 96], [255, 214, 122], [255, 170, 60]];
+    var FW_COLS = CO.code === 'sy' ? [[255, 255, 255], [52, 201, 124], [255, 82, 96], [255, 214, 122], [255, 170, 60]] : (function () {
+      var out = [];
+      CO.stripes.forEach(function (hx) {
+        var v = parseInt(hx.slice(1), 16), c = [v >> 16 & 255, v >> 8 & 255, v & 255], mx = Math.max(c[0], c[1], c[2]);
+        if (mx < 40) return;
+        c = c.map(function (x) { return Math.round(Math.min(255, x * 255 / mx) * .82 + 255 * .18); });
+        if (!out.some(function (o) { return Math.abs(o[0] - c[0]) + Math.abs(o[1] - c[1]) + Math.abs(o[2] - c[2]) < 30; })) out.push(c);
+      });
+      return out.concat([[255, 214, 122], [255, 170, 60]]);
+    })();
     function fwBurst(st, p, mob) {
       var R = st.R, willow = R() < .28, j;
       var c1 = willow ? [255, 196, 96] : FW_COLS[(R() * FW_COLS.length) | 0], c2 = willow ? [255, 236, 200] : FW_COLS[(R() * FW_COLS.length) | 0];
@@ -1771,8 +1868,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     Scene.prototype.render = function (sun, moon, ph) {
       var w = this.w, h = this.h, d = this.d, L = this.L, S = skyAt(sun.alt), nf = clamp((2 - sun.alt) / 9, 0, 1), self = this, i;
       this.S = S; this.nf = nf; this.sun = sun;
-      var pd = damascusYMD(this.when || new Date()), md = pd.m * 100 + pd.d;
-      this.party = md >= 1205 && md <= 1209 ? (md === 1207 || md === 1208 ? 2 : 1) : 0;
+      this.party = partyLevel(this.when || new Date());
       var b = this.bg.getContext('2d');
       b.setTransform(d, 0, 0, d, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
       var g = b.createLinearGradient(0, 0, 0, L.ridge + 10);
@@ -2060,7 +2156,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
         px - pr, top, 0, 0, 0, px + pr, top, 0, 1, 0, px - pr, -3.4, 0, 0, 1, px + pr, -3.4, 0, 1, 1,
         px - fr, top + fr * 2, 0, 0, 0, px + fr, top + fr * 2, 0, 1, 0, px - fr, top, 0, 0, 1, px + fr, top, 0, 1, 1
       ]), gl.STATIC_DRAW);
-      /* the cloth: the flag, a faint weave, a darker hem at the hoist */
+      this.tex = gl.createTexture();
+      this.retex();
+      this.c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.gl = null; });
+    };
+    /* the cloth: the flag, a faint weave, a darker hem at the hoist */
+    GLFlag.prototype.retex = function () {
+      var gl = this.gl, i;
+      if (!gl) { if (this.ctx2 && this.w) this.img2 = flatFlag(this.w * .62, this.d * 1.2); return; }
       var tc = document.createElement('canvas'); tc.width = 1024; tc.height = 1024;
       var x = tc.getContext('2d'), R = rng(42);
       x.drawImage(flatFlag(1024, 1), 0, 0, 1024, 1024);
@@ -2068,11 +2171,10 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       for (i = 0; i < dd.length; i += 4) { var nz = (R() - .5) * 9; dd[i] += nz; dd[i + 1] += nz; dd[i + 2] += nz; }
       x.putImageData(img, 0, 0);
       x.globalAlpha = .16; x.fillStyle = '#000'; x.fillRect(0, 0, 10, 1024); x.globalAlpha = 1;
-      this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+      gl.bindTexture(gl.TEXTURE_2D, this.tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
       gl.generateMipmap(gl.TEXTURE_2D);
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
-      this.c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.gl = null; });
     };
     GLFlag.prototype.frame = function (t) {
       if (!this.gl) {
@@ -2198,42 +2300,47 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       if (dayFront && dayFront !== back) { dayFront.dim = true; dayFront.c.classList.remove('on'); }
       dayFront = back; kick();
     }
-    return { init: init, refresh: refresh, showDay: showDay, sunPos: sunPos, moonPos: moonPos, moonPhase: moonPhase };
+    /* the flag's picture arrived after the canvases were painted: paint them again */
+    function reflag() {
+      scenes.forEach(function (s) { if (s instanceof GLFlag) s.retex(); else s.sig = ''; });
+      rebuild(); refresh(true);
+    }
+    return { init: init, refresh: refresh, showDay: showDay, sunPos: sunPos, moonPos: moonPos, moonPhase: moonPhase, reflag: reflag };
   })();
 
   function tick() {
     try {
-      var now = new Date(), ymd = damascusYMD(now), sun = sunTimes(ymd), tomorrow = sunTimes(damascusYMD(new Date(now.getTime() + DAY)));
-      var h = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Damascus', hour: '2-digit', hourCycle: 'h23' }).format(now), 10) % 24;
+      var now = new Date(), ymd = homeYMD(now), sun = sunTimes(ymd), tomorrow = sunTimes(homeYMD(new Date(now.getTime() + DAY)));
+      var h = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(now), 10) % 24;
       var night = now < sun.rise || now > sun.set, nearSet = !night && (sun.set - now) < 45 * 60000;
-      $('#lvGreet').textContent = nearSet ? 'الشمس عم تغيب بالشام'
-        : night ? (now > sun.set ? (h < 23 ? 'مسا الخير عالشام' : 'الشام نايمة هلّق') : (h < 5 ? 'الشام نايمة هلّق' : 'الشام عم تفيق'))
-        : (h < 12 ? 'صباح الخير عالشام' : h < 15 ? 'الضهر بالشام' : 'عصرية الشام');
+      $('#lvGreet').textContent = nearSet ? T('الشمس عم تغيب {capIn}')
+        : night ? (now > sun.set ? (h < 23 ? T('مسا الخير {capOn}') : T('{cap} نايمة هلّق')) : (h < 5 ? T('{cap} نايمة هلّق') : T('{cap} عم تفيق')))
+        : (h < 12 ? T('صباح الخير {capOn}') : h < 15 ? T('الضهر {capIn}') : T('عصرية {cap}'));
       $('#lvTime').textContent = tf.format(now);
-      $('#lvWeek').textContent = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', weekday: 'long' }).format(now);
-      $('#lvDay').textContent = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', day: 'numeric', month: 'long' }).format(now);
+      $('#lvWeek').textContent = new Intl.DateTimeFormat(LOC, { timeZone: TZ, weekday: 'long' }).format(now);
+      $('#lvDay').textContent = new Intl.DateTimeFormat(LOC, { timeZone: TZ, day: 'numeric', month: 'long' }).format(now);
       $('#lvHijri').textContent = hijriTxt ? hijriTxt.format(now) : '';
-      if (now > sun.set) { $('#lvSun').textContent = 'غابت ' + tf.format(sun.set); $('#lvSun2').textContent = 'بتطلع بكرا ' + tf.format(tomorrow.rise); }
-      else if (now < sun.rise) { $('#lvSun').textContent = 'بتطلع ' + tf.format(sun.rise); $('#lvSun2').textContent = 'وبتغيب ' + tf.format(sun.set); }
-      else { $('#lvSun').textContent = 'بتغيب ' + tf.format(sun.set); $('#lvSun2').textContent = 'طلعت ' + tf.format(sun.rise); }
+      if (now > sun.set) { $('#lvSun').textContent = T('غابت {t}', { t: tf.format(sun.set) }); $('#lvSun2').textContent = T('بتطلع بكرا {t}', { t: tf.format(tomorrow.rise) }); }
+      else if (now < sun.rise) { $('#lvSun').textContent = T('بتطلع {t}', { t: tf.format(sun.rise) }); $('#lvSun2').textContent = T('وبتغيب {t}', { t: tf.format(sun.set) }); }
+      else { $('#lvSun').textContent = T('بتغيب {t}', { t: tf.format(sun.set) }); $('#lvSun2').textContent = T('طلعت {t}', { t: tf.format(sun.rise) }); }
       var hi = hereInfo(now);
       if (hi) {
-        $('#lvHereLbl').textContent = hi.city ? 'عندك ب' + hi.city : 'عندك هلّق';
+        $('#lvHereLbl').textContent = hi.city ? T('عندك ب{city}', { city: hi.city }) : T('عندك هلّق');
         $('#lvHere').textContent = hi.time;
         $('#lvHereDiff').textContent = diffText(hi.diff);
         $('#lvHereItem').hidden = false;
       }
-      var winter = ymd.m >= 10 || ymd.m <= 3;
+      var winter = CO.winter && (ymd.m >= 10 || ymd.m <= 3);
       $('#seasonBand').hidden = !winter;
       if (winter) {
         var nightMin = Math.round(1440 - (sun.set - sun.rise) / 60000), nh = Math.floor(nightMin / 60), nm = nightMin % 60;
-        $('#nightLen').textContent = n(nh) + ' ساعة' + (nm ? ' و' + n(nm) + ' دقيقة' : '');
-        $('#nightNote').textContent = 'الشمس بتغيب ' + tf.format(sun.set) + '، وبتطلع بكرا ' + tf.format(tomorrow.rise);
+        $('#nightLen').textContent = T(nm ? '{h} ساعة و{m} دقيقة' : '{h} ساعة', { h: n(nh), m: n(nm) });
+        $('#nightNote').textContent = T('الشمس بتغيب {a}، وبتطلع بكرا {b}', { a: tf.format(sun.set), b: tf.format(tomorrow.rise) });
         $('#nightFact').hidden = false;
       }
     } catch (e) { var lr = $('#liveRow'); if (lr) lr.hidden = true; }
     try { renderVoice(); } catch (e) { }
-    try { renderLiberation(); } catch (e) { }
+    try { renderNational(); } catch (e) { }
     Sky.refresh();
   }
 
@@ -2255,75 +2362,79 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     el.textContent = text;
     if (el.animate && !reduceMotion()) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'ease-out' });
   }
-  /* a guess, said as a guess ("يمكن"), from the real hour, weekday and month in Damascus */
+  /* a guess, said as a guess ("يمكن"), from the real hour, weekday and month at home */
   function momentText(r, now) {
-    var w = voiceOf(r).who, y = 'يمكن ' + w + ' ';
-    var h = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Damascus', hour: '2-digit', hourCycle: 'h23' }).format(now), 10) % 24;
-    var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Damascus', weekday: 'short' }).format(now);
-    var hm = hijriNum ? +parts(hijriNum, now).month : 0, sun = sunTimes(damascusYMD(now)), lit = now > sun.rise && now < sun.set;
+    var v = { who: T(voiceOf(r).who) };
+    function G(f, m, p) { return T(g3(r, f, m, p), v); }
+    var h = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(now), 10) % 24;
+    var wd = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' }).format(now);
+    var hm = hijriNum ? +parts(hijriNum, now).month : 0, sun = sunTimes(homeYMD(now)), lit = now > sun.rise && now < sun.set;
     if (hm === 9) {
-      if (lit) return g3(r, y + 'صايمة هلّق، وعم تحضّر الفطور من بكّير.', y + 'صايم هلّق، وعم يعدّ الدقايق للمغرب.', y + 'صايمين هلّق، وعم يحضّروا الفطور من بكّير.');
-      if (h < 5) return g3(r, y + 'قايمة عالسحور.', y + 'قايم عالسحور.', y + 'قايمين عالسحور.');
-      return g3(r, y + 'فطرت، والسفرة ناقصتك.', y + 'فطر، والسفرة ناقصتك.', y + 'فطروا، والسفرة ناقصتك.');
+      if (lit) return G('يمكن {who} صايمة هلّق، وعم تحضّر الفطور من بكّير.', 'يمكن {who} صايم هلّق، وعم يعدّ الدقايق للمغرب.', 'يمكن {who} صايمين هلّق، وعم يحضّروا الفطور من بكّير.');
+      if (h < 5) return G('يمكن {who} قايمة عالسحور.', 'يمكن {who} قايم عالسحور.', 'يمكن {who} قايمين عالسحور.');
+      return G('يمكن {who} فطرت، والسفرة ناقصتك.', 'يمكن {who} فطر، والسفرة ناقصتك.', 'يمكن {who} فطروا، والسفرة ناقصتك.');
     }
-    if (wd === 'Fri' && h >= 9 && h < 21) return g3(r, 'اليوم جمعة. ' + y + 'ناطرة اتصالك من الصبح.', 'اليوم جمعة. ' + y + 'ناطر اتصالك من الصبح.', 'اليوم جمعة. ' + y + 'ناطرين اتصالك من الصبح.');
-    if (h < 4) return g3(r, y + 'نايمة. ويمكن صاحية، وعم تدعيلك.', y + 'نايم. ويمكن صاحي، وعم يدعيلك.', y + 'نايمين. ويمكن صاحيين، وعم يدعولك.');
-    if (h < 7) return g3(r, y + 'صاحية قبل الكل، وحاطّة الركوة عالنار.', y + 'صاحي قبل الكل، ورايح عالفرن يجيب خبز سخن.', y + 'صاحيين قبل الكل، والركوة عالنار.');
-    if (h < 10) return g3(r, y + 'عم تشرب قهوة الصبح عالبلكون، وفيروز عم تغنّي.', y + 'عم يشرب قهوة الصبح، وعم يسمع الأخبار.', y + 'عم يشربوا قهوة الصبح، وفيروز عم تغنّي.');
-    if (h < 13) return g3(r, y + 'عم تحضّر الغدا، وعم تحسب شو ناقص بالمطبخ.', y + 'نازل عالسوق، وعم يحسب الأسعار براسه.', y + 'عم يحضّروا الغدا، وعم يحسبوا شو ناقص بالمطبخ.');
-    if (h < 16) return g3(r, 'وقت الغدا. ' + y + 'حطّت صحن زيادة عالسفرة، من العادة.', 'وقت الغدا. ' + y + 'قاعد عالسفرة، وعم يسأل عنك.', 'وقت الغدا. ' + y + 'حطّوا صحن زيادة عالسفرة، من العادة.');
-    if (lit) return g3(r, 'عصرية الشام. ' + y + 'عم تشرب متّة مع الجيران، وعم تحكي عنك.', 'عصرية الشام. ' + y + 'عم يشرب متّة مع الجيران، وعم يحكي عنك.', 'عصرية الشام. ' + y + 'عم يشربوا متّة مع الجيران، وعم يحكوا عنك.');
-    if (h < 22) return g3(r, y + 'عم تتطلّع عالموبايل كل شوي، يمكن تتصل.', y + 'عم يتطلّع عالموبايل كل شوي، يمكن تتصل.', y + 'عم يتطلّعوا عالموبايل كل شوي، يمكن تتصل.');
-    return g3(r, y + 'عم تتفرّج عالمسلسل، وبالها عندك.', y + 'عم يتفرّج عالأخبار، وبالو عندك.', y + 'عم يتفرّجوا عالمسلسل، وبالهن عندك.');
+    if (wd === 'Fri' && h >= 9 && h < 21) return G('اليوم جمعة. يمكن {who} ناطرة اتصالك من الصبح.', 'اليوم جمعة. يمكن {who} ناطر اتصالك من الصبح.', 'اليوم جمعة. يمكن {who} ناطرين اتصالك من الصبح.');
+    if (h < 4) return G('يمكن {who} نايمة. ويمكن صاحية، وعم تدعيلك.', 'يمكن {who} نايم. ويمكن صاحي، وعم يدعيلك.', 'يمكن {who} نايمين. ويمكن صاحيين، وعم يدعولك.');
+    if (h < 7) return G('يمكن {who} صاحية قبل الكل، وحاطّة الركوة عالنار.', 'يمكن {who} صاحي قبل الكل، ورايح عالفرن يجيب خبز سخن.', 'يمكن {who} صاحيين قبل الكل، والركوة عالنار.');
+    if (h < 10) return G('يمكن {who} عم تشرب قهوة الصبح عالبلكون، وفيروز عم تغنّي.', 'يمكن {who} عم يشرب قهوة الصبح، وعم يسمع الأخبار.', 'يمكن {who} عم يشربوا قهوة الصبح، وفيروز عم تغنّي.');
+    if (h < 13) return G('يمكن {who} عم تحضّر الغدا، وعم تحسب شو ناقص بالمطبخ.', 'يمكن {who} نازل عالسوق، وعم يحسب الأسعار براسه.', 'يمكن {who} عم يحضّروا الغدا، وعم يحسبوا شو ناقص بالمطبخ.');
+    if (h < 16) return G('وقت الغدا. يمكن {who} حطّت صحن زيادة عالسفرة، من العادة.', 'وقت الغدا. يمكن {who} قاعد عالسفرة، وعم يسأل عنك.', 'وقت الغدا. يمكن {who} حطّوا صحن زيادة عالسفرة، من العادة.');
+    if (lit) return G('عصرية {cap}. يمكن {who} عم تشرب متّة مع الجيران، وعم تحكي عنك.', 'عصرية {cap}. يمكن {who} عم يشرب متّة مع الجيران، وعم يحكي عنك.', 'عصرية {cap}. يمكن {who} عم يشربوا متّة مع الجيران، وعم يحكوا عنك.');
+    if (h < 22) return G('يمكن {who} عم تتطلّع عالموبايل كل شوي، يمكن تتصل.', 'يمكن {who} عم يتطلّع عالموبايل كل شوي، يمكن تتصل.', 'يمكن {who} عم يتطلّعوا عالموبايل كل شوي، يمكن تتصل.');
+    return G('يمكن {who} عم تتفرّج عالمسلسل، وبالها عندك.', 'يمكن {who} عم يتفرّج عالأخبار، وبالو عندك.', 'يمكن {who} عم يتفرّجوا عالمسلسل، وبالهن عندك.');
   }
   function renderVoice() {
     if (!$('#voice')) return;
     var r = relOf(state.rel), V = voiceOf(r), now = new Date();
-    if (tf) $('#nowClock').textContent = tf.format(now);
+    if (tf) $('#nowLine').innerHTML = T('هلّق {t} {capIn}', { t: '<span class="num" id="nowClock">' + esc(tf.format(now)) + '</span>' });
     swapText($('#moment'), momentText(r, now));
-    swapText($('#voice'), V.voice);
-    swapText($('#storyBody'), 'إنو في أشيا ناقصة، ' + g3(r, 'بس ما بدها تتقّل عليك. وصّل بيخلّيك حدّها', 'بس ما بدو يتقّل عليك. وصّل بيخلّيك حدّو', 'بس ما بدهن يتقّلوا عليك. وصّل بيخلّيك حدّهن') +
-      ' بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.');
+    swapText($('#voice'), T(V.voice));
+    swapText($('#storyBody'), T(g3(r,
+      'إنو في أشيا ناقصة، بس ما بدها تتقّل عليك. وصّل بيخلّيك حدّها بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.',
+      'إنو في أشيا ناقصة، بس ما بدو يتقّل عليك. وصّل بيخلّيك حدّو بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.',
+      'إنو في أشيا ناقصة، بس ما بدهن يتقّلوا عليك. وصّل بيخلّيك حدّهن بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.')));
   }
 
   /* ---------- one day of an order, scrolled through under today's sky ---------- */
   var DAY_STEPS = [[9, 10], [11, 30], [13, 15], [16, 40], [16, 45], [21, 30]], dayStep = -1;
-  var hmFmt = (function () { try { return new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit', hour12: true }); } catch (e) { return null; } })();
-  function damascusAt(h, m) { var t = damascusYMD(new Date()); return new Date(Date.UTC(t.y, t.m - 1, t.d, h - 3, m)); }
-  function partOfDay(h) { return h < 11 ? 'الصبح' : h < 13 ? 'قبل الضهر' : h < 15 ? 'الضهر' : h < 18 ? 'العصر' : 'المسا'; }
+  var hmFmt = (function () { try { return new Intl.DateTimeFormat(LOC, { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true }); } catch (e) { return null; } })();
+  function homeAt(h, m) { var t = homeYMD(new Date()), g = Date.UTC(t.y, t.m - 1, t.d, h, m); return new Date(g - tzOffset(new Date(g)) * 60000); }
+  function partOfDay(h) { return T(h < 11 ? 'الصبح' : h < 13 ? 'قبل الضهر' : h < 15 ? 'الضهر' : h < 18 ? 'العصر' : 'المسا'); }
   function hmOf(d) { if (!hmFmt) return ''; var p = parts(hmFmt, d); return p.hour + ':' + p.minute; }
   function hereAt(d) {
     var tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; }
-    if (!tz || tz === 'Asia/Damascus') return '';
-    var t = new Intl.DateTimeFormat('ar-SY', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(d);
-    return CITY[tz] ? 'وعندك ب' + CITY[tz] + ' ' + t : 'وعندك ' + t;
+    if (!tz || tz === TZ) return '';
+    var t = new Intl.DateTimeFormat(LOC, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(d);
+    return CITY[tz] ? T('وعندك ب{city} {t}', { city: CITY[tz], t: t }) : T('وعندك {t}', { t: t });
   }
   function renderDay() {
     if (!$('#daySteps')) return;
     var r = relOf(state.rel), V = voiceOf(r), f = state.form;
     $$('.day-time').forEach(function (el) {
-      var i = +el.getAttribute('data-i'), s = DAY_STEPS[i], d = damascusAt(s[0], s[1]), txt = hmOf(d) + ' ' + partOfDay(s[0]) + ' بالشام';
+      var i = +el.getAttribute('data-i'), s = DAY_STEPS[i], d = homeAt(s[0], s[1]), txt = T('{t} {part} {capIn}', { t: hmOf(d), part: partOfDay(s[0]) });
       if (i === 0) { var here = hereAt(d); if (here) txt += '، ' + here; }
       el.textContent = txt;
     });
-    $('#dayTicks').innerHTML = DAY_STEPS.map(function (s, i) { return '<li' + (i === dayStep ? ' class="on"' : '') + '>' + hmOf(damascusAt(s[0], s[1])) + '</li>'; }).join('');
-    $('#art0').textContent = 'مرحبا وصّل، بدي وصّل طلب ' + r.to + '\nرقم الطلب: ' + state.code + '\nالمبلغ للتسوّق: $' + state.amount;
-    var names = state.cats.map(catOf).filter(Boolean).map(function (c) { return c.name; });
-    if (!names.length) names = ['على ذوقكن'];
-    $('#art0b').textContent = 'حكينا مع ' + V.who + '، واتفقنا ' + g3(r, 'معها', 'معه', 'معهن') + ' نوصل العصر.';
-    $('#art1t').textContent = 'طلب ' + r.to;
+    $('#dayTicks').innerHTML = DAY_STEPS.map(function (s, i) { return '<li' + (i === dayStep ? ' class="on"' : '') + '>' + hmOf(homeAt(s[0], s[1])) + '</li>'; }).join('');
+    var who = { who: T(V.who) };
+    $('#art0').textContent = T('مرحبا وصّل، بدي وصّل طلب {to}', { to: relTo(r) }) + '\n' + T('رقم الطلب') + ': ' + state.code + '\n' + T('المبلغ للتسوّق') + ': $' + state.amount;
+    var names = state.cats.map(catOf).filter(Boolean).map(catName);
+    if (!names.length) names = [T('على ذوقكن')];
+    $('#art0b').textContent = T(g3(r, 'حكينا مع {who}، واتفقنا معها نوصل العصر.', 'حكينا مع {who}، واتفقنا معه نوصل العصر.', 'حكينا مع {who}، واتفقنا معهن نوصل العصر.'), who);
+    $('#art1t').textContent = T('طلب {to}', { to: relTo(r) });
     $('#art1').innerHTML = names.slice(0, 4).map(function (nm, i) { return '<li' + (i < 2 ? ' class="done"' : '') + '>' + esc(nm) + '</li>'; }).join('');
     var msg = f.msg.trim() || cardDefault();
     if (msg.length > 120) msg = msg.slice(0, 118) + '…';
     $('#art3').textContent = msg;
-    $('#art3f').textContent = f.sName.trim() ? 'من ' + f.sName.trim() : '';
-    $('#art4').textContent = 'وصلت الأمانة لإيد ' + V.who + '.';
+    $('#art3f').textContent = f.sName.trim() ? T('من {name}', { name: f.sName.trim() }) : '';
+    $('#art4').textContent = T('وصلت الأمانة لإيد {who}.', who);
     var wave = $('#artWave');
     if (wave && !wave.childNodes.length) wave.innerHTML = Array.apply(null, Array(30)).map(function (_, i) { return '<i style="height:' + (5 + Math.round(19 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45)))) + 'px"></i>'; }).join('');
-    $('#day4h').textContent = g3(r, 'بتشوفها وهي عم تستلم.', 'بتشوفو وهو عم يستلم.', 'بتشوفهن وهنّي عم يستلموا.');
-    $('#day4p').textContent = 'صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية ' + g3(r, 'إذا حبّت تقلّك شي.', 'إذا حبّ يقلّك شي.', 'إذا حبّوا يقولولك شي.');
-    $('#day5h').textContent = 'وبالليل، ' + V.who + ' ' + g3(r, 'عم تحكي لجارتها:', 'عم يحكي لجارو:', 'عم يحكوا للجيران:');
-    $('#day5q').textContent = V.proud;
+    $('#day4h').textContent = T(g3(r, 'بتشوفها وهي عم تستلم.', 'بتشوفو وهو عم يستلم.', 'بتشوفهن وهنّي عم يستلموا.'));
+    $('#day4p').textContent = T(g3(r, 'صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّت تقلّك شي.', 'صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّ يقلّك شي.', 'صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّوا يقولولك شي.'));
+    $('#day5h').textContent = T(g3(r, 'وبالليل، {who} عم تحكي لجارتها:', 'وبالليل، {who} عم يحكي لجارو:', 'وبالليل، {who} عم يحكوا للجيران:'), who);
+    $('#day5q').textContent = T(V.proud);
   }
   function setDayStep(i) {
     if (i === dayStep || i < 0 || i >= DAY_STEPS.length) return;
@@ -2331,7 +2442,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     $$('.day-step').forEach(function (s, k) { s.classList.toggle('on', k === i); });
     $$('.art').forEach(function (a) { a.classList.toggle('on', +a.getAttribute('data-step') === i); });
     $$('#dayTicks li').forEach(function (t, k) { t.classList.toggle('on', k === i); });
-    Sky.showDay(damascusAt(DAY_STEPS[i][0], DAY_STEPS[i][1]));
+    Sky.showDay(homeAt(DAY_STEPS[i][0], DAY_STEPS[i][1]));
   }
   function initDay() {
     if (!$('#daySteps')) return;
@@ -2344,19 +2455,32 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     $$('.day-scroll span').forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------- عيد التحرير: 8 كانون الأول, by the official holidays decree ---------- */
+  /* ---------- the country's own national days: a band in its flag from about two weeks before (Syria's عيد التحرير: 8 كانون الأول) ---------- */
   var ORD = ['', 'الأولى', 'التانية', 'التالتة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'التامنة', 'التاسعة', 'العاشرة'];
-  function renderLiberation() {
-    var t = damascusYMD(new Date()), md = t.m * 100 + t.d, season = md >= 1120 && md <= 1210, after = md > 1208;
-    var band = $('#liberation'), badge = $('#libBadge');
-    if (band) band.hidden = !season;
-    if (badge) badge.hidden = !season;
-    if (!season) return;
-    var days = daysToFixed(12, 8), nth = t.y - 2024;
-    var soon = days === 0 ? 'اليوم' : days === 1 ? 'بكرا' : countText(days);
-    if ($('#libBadgeText')) $('#libBadgeText').textContent = after ? 'كل عام وسوريا بخير' : days === 0 ? 'اليوم عيد التحرير' : soon + ': عيد التحرير';
-    if ($('#libTitle')) $('#libTitle').textContent = after ? 'كل عام وسوريا بخير.' : days === 0 ? 'اليوم عيد التحرير.' : soon + '، عيد التحرير.';
-    if ($('#libWhen')) $('#libWhen').textContent = 'الذكرى ' + (ORD[nth] || n(nth)) + '، ' + n(8) + ' كانون الأول';
+  function nationalNow() {
+    var best = null;
+    OCCASIONS.forEach(function (o, i) {
+      if (!o.own || !o.fixed) return;
+      var x = dayDiff(o.fixed[0], o.fixed[1]);
+      if (x >= -2 && x <= 18 && (!best || Math.abs(x) < Math.abs(best.x))) best = { o: o, i: i, x: x };
+    });
+    return best;
+  }
+  function renderNational() {
+    var nat = nationalNow(), band = $('#liberation'), badge = $('#libBadge');
+    if (band) band.hidden = !nat;
+    if (badge) badge.hidden = !nat;
+    if (!nat) return;
+    var o = nat.o, x = nat.x, name = T(o.name), after = x < 0, hail = T('كل عام و{country} بخير');
+    var soon = x === 0 ? T('اليوم') : x === 1 ? T('بكرا') : countText(x);
+    $('#libBadgeText').textContent = after ? hail : x === 0 ? T('اليوم {name}', { name: name }) : T('{soon}: {name}', { soon: soon, name: name });
+    $('#libTitle').textContent = after ? hail + '.' : x === 0 ? T('اليوم {name}.', { name: name }) : T('{soon}، {name}.', { soon: soon, name: name });
+    var t = homeYMD(new Date()), yr = t.y + (t.m === 12 && o.fixed[0] === 1 ? 1 : t.m === 1 && o.fixed[0] === 12 ? -1 : 0);
+    var date = new Intl.DateTimeFormat(LOC, { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(Date.UTC(yr, o.fixed[0] - 1, o.fixed[1])));
+    var nth = o.since ? yr - o.since : 0;
+    $('#libWhen').textContent = nth > 0 ? T('الذكرى {nth}، {date}', { nth: ORD[nth] || n(nth), date: date }) : date;
+    $('#libText').textContent = o.band ? T(o.band) : T('{line} خلّي فرحة العيد توصل لبيت أهلك.', { line: T(o.line) });
+    $('#libGo').setAttribute('data-occ', nat.i);
   }
 
   /* ---------- the account: name and WhatsApp number, kept on this device only ---------- */
@@ -2366,13 +2490,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   function renderAccount() {
     var a = $('#acctLink'), p = getProfile();
     if (a) {
-      $('#acctText').textContent = p ? 'أهلا، ' + p.name.trim().split(/\s+/)[0] : 'دخول';
-      a.setAttribute('aria-label', p ? 'حسابك: ' + p.name : 'ادخل أو كمّل كضيف');
+      $('#acctText').textContent = p ? T('أهلا، {name}', { name: p.name.trim().split(/\s+/)[0] }) : T('دخول');
+      a.setAttribute('aria-label', p ? T('حسابك: {name}', { name: p.name }) : T('ادخل أو كمّل كضيف'));
     }
-    var box = $('#famBox'), fam = p && p.family ? p.family : [];
+    /* the family saved from earlier orders, in this country */
+    var box = $('#famBox'), fam = (p && p.family ? p.family : []).map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return (x.m.cc || 'sy') === CO.code; });
     if (box) {
       box.hidden = !fam.length;
-      $('#famChips').innerHTML = fam.map(function (m, i) { return '<button type="button" class="fam-chip" data-fam="' + i + '">' + esc(relOf(m.rel).label) + ' <span>' + esc(m.rName) + '</span></button>'; }).join('');
+      $('#famChips').innerHTML = fam.map(function (x) { return '<button type="button" class="fam-chip" data-fam="' + x.i + '">' + esc(relLabel(relOf(x.m.rel))) + ' <span>' + esc(x.m.rName) + '</span></button>'; }).join('');
     }
   }
   function useFamily(i) {
@@ -2382,17 +2507,17 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     ['rName', 'rPhone', 'rArea', 'rAddr'].forEach(function (k) { if (m[k]) state.form[k] = m[k]; });
     ['rName', 'rPhone', 'rArea'].forEach(function (k) { setErr(k, ''); });
     save(); syncInputs(); renderSummary();
-    showToast('عبّينا معلومات ' + m.rName + '. راجعها وكمّل.');
+    showToast(T('عبّينا معلومات {name}. راجعها وكمّل.', { name: m.rName }));
   }
   function rememberOrder() {
     var p = getProfile();
     if (!p) return;
     var f = state.form, fam = p.family || [], key = (f.rPhone || '').replace(/\D/g, '') || f.rName.trim();
-    fam = fam.filter(function (m) { return ((m.rPhone || '').replace(/\D/g, '') || m.rName) !== key; });
-    fam.unshift({ rel: state.rel, rName: f.rName.trim(), rPhone: f.rPhone.trim(), rArea: f.rArea, rAddr: f.rAddr.trim() });
+    fam = fam.filter(function (m) { return ((m.rPhone || '').replace(/\D/g, '') || m.rName) !== key || (m.cc || 'sy') !== CO.code; });
+    fam.unshift({ rel: state.rel, rName: f.rName.trim(), rPhone: f.rPhone.trim(), rArea: f.rArea, rAddr: f.rAddr.trim(), cc: CO.code });
     p.family = fam.slice(0, 8);
     var orders = (p.orders || []).filter(function (o) { return o.code !== state.code; });
-    orders.unshift({ code: state.code, at: Date.now(), amount: state.amount, total: state.amount + fee(state.amount), rel: state.rel, relLabel: relOf(state.rel).label, rName: f.rName.trim(), tk: state.track });
+    orders.unshift({ code: state.code, at: Date.now(), amount: state.amount, total: state.amount + fee(state.amount), rel: state.rel, relLabel: relOf(state.rel).label, rName: f.rName.trim(), tk: state.track, cc: CO.code });
     p.orders = orders.slice(0, 20);
     setProfile(p);
     renderAccount();
@@ -2402,14 +2527,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     var list = [];
     try { list = JSON.parse(localStorage.getItem('wassel-tracks') || '[]') || []; } catch (e) { list = []; }
     list = list.filter(function (o) { return o && o.code !== state.code; });
-    list.unshift({ code: state.code, tk: state.track, at: Date.now(), total: state.amount + fee(state.amount), rel: relOf(state.rel).label });
+    list.unshift({ code: state.code, tk: state.track, at: Date.now(), total: state.amount + fee(state.amount), rel: relOf(state.rel).label, cc: CO.code });
     try { localStorage.setItem('wassel-tracks', JSON.stringify(list.slice(0, 20))); } catch (e) { }
   }
   function welcome() {
     var p = getProfile();
     if (p && !state.form.sName.trim()) { state.form.sName = p.name.trim(); save(); syncInputs(); renderSummary(); }
     if (/[?&]welcome=1/.test(location.search) && p) {
-      showToast('أهلا ' + p.name.trim().split(/\s+/)[0] + '، عبّينا اسمك بالطلب.');
+      showToast(T('أهلا {name}، عبّينا اسمك بالطلب.', { name: p.name.trim().split(/\s+/)[0] }));
       try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
     }
   }
@@ -2457,9 +2582,9 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
         if (state.notes.indexOf(n) === -1) state.notes = (state.notes.trim() ? state.notes.trim() + '، ' : '') + n;
         $('#notes').value = state.notes; save(); renderSummary();
       } else if (t.hasAttribute('data-idea')) {
-        var d = find(IDEAS, t.getAttribute('data-idea')); if (d) applyPreset(d, d.name);
+        var d = find(IDEAS, t.getAttribute('data-idea')); if (d) applyPreset(d, T(d.name));
       } else if (t.hasAttribute('data-occ')) {
-        var o = OCCASIONS[+t.getAttribute('data-occ')]; if (o) applyPreset(o, o.name);
+        var o = OCCASIONS[+t.getAttribute('data-occ')]; if (o) applyPreset(o, T(o.name));
       } else if (t.hasAttribute('data-fam')) {
         useFamily(+t.getAttribute('data-fam'));
       } else if (t.classList.contains('wz-tab')) {
@@ -2486,7 +2611,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       var el = e.target;
       if (el.id === 'amtCustom' || el.id === 'qOtherIn') {
         var v = parseInt(el.value, 10);
-        if (el.id === 'amtCustom') $('#amtErr').textContent = el.value && !(v >= MIN_AMOUNT && v <= MAX_AMOUNT) ? 'اكتب مبلغ بين ' + MIN_AMOUNT + ' و' + MAX_AMOUNT + ' دولار.' : '';
+        if (el.id === 'amtCustom') $('#amtErr').textContent = el.value && !(v >= MIN_AMOUNT && v <= MAX_AMOUNT) ? T('اكتب مبلغ بين {a} و{b} دولار.', { a: MIN_AMOUNT, b: MAX_AMOUNT }) : '';
         if (v >= MIN_AMOUNT && v <= MAX_AMOUNT) {
           setAmount(v);
           $$('input[name="amt"]').forEach(function (i) { i.checked = +i.value === v; });
@@ -2518,29 +2643,29 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     $('#sendBtn').addEventListener('click', function (e) {
       $('#sendErr').textContent = '';
       var e3 = errorsFor(3), e4 = errorsFor(4);
-      if (e3.length) { e.preventDefault(); goStep(3); showErrors(e3); $('#sendErr').textContent = 'كمّل معلومات المستلم بالخطوة الثالثة.'; return; }
-      if (e4.length) { e.preventDefault(); goStep(4); showErrors(e4); $('#sendErr').textContent = 'اكتب اسمك بالخطوة الرابعة.'; return; }
+      if (e3.length) { e.preventDefault(); goStep(3); showErrors(e3); $('#sendErr').textContent = T('كمّل معلومات المستلم بالخطوة الثالثة.'); return; }
+      if (e4.length) { e.preventDefault(); goStep(4); showErrors(e4); $('#sendErr').textContent = T('اكتب اسمك بالخطوة الرابعة.'); return; }
       if (freshCode()) renderAll();
       this.href = waLink(orderText());
       saveOrder();
       sentHere[state.code] = true;
       rememberOrder();
       rememberTrack();
-      $('#trackLink').href = 'track.html#' + state.track;
+      $('#trackLink').href = 'track.html?c=' + CO.code + '#' + state.track;
       $('#afterSend').hidden = false;
       $('#copyOut').hidden = true;
     });
 
     $('#copyBtn').addEventListener('click', function () {
       var text = orderText(), label = $('span', this), out = $('#copyOut');
-      function fallback() { out.hidden = false; out.value = text; out.focus(); out.select(); label.textContent = 'حدّدنا النص، انسخه'; }
-      try { navigator.clipboard.writeText(text).then(function () { label.textContent = 'انتسخ الطلب'; }, fallback); } catch (err) { fallback(); }
+      function fallback() { out.hidden = false; out.value = text; out.focus(); out.select(); label.textContent = T('حدّدنا النص، انسخه'); }
+      try { navigator.clipboard.writeText(text).then(function () { label.textContent = T('انتسخ الطلب'); }, fallback); } catch (err) { fallback(); }
     });
     $('#newOrder').addEventListener('click', function () {
       state.code = newCode(); state.track = newToken(); state.form.msg = ''; state.step = 1;
       save(); syncInputs(); renderAll();
       $('#afterSend').hidden = true;
-      showToast('بلّشنا طلب جديد برقم ' + state.code);
+      showToast(T('بلّشنا طلب جديد برقم {code}', { code: state.code }));
     });
 
     var head = $('.site-head');
@@ -2570,7 +2695,18 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     io.observe(st);
   }
 
+  /* the first visit: ask where the family is, once the door has opened */
+  function askCountry() {
+    if (!I18 || I18.chosen) return;
+    var asked = false, root = document.documentElement;
+    function go() { if (asked || I18.chosen) return; asked = true; I18.open({ first: true }); }
+    if (root.classList.contains('door-on')) { document.addEventListener('wassel:door', function () { setTimeout(go, 250); }); setTimeout(go, 9000); }
+    else setTimeout(go, 700);
+  }
   function start(data) {
+    if (I18) { I18.dom(document.body); I18.mount(); }
+    var sb = $('#soundBtn'); if (sb) { sb.setAttribute('aria-label', T('صوت {cap}')); sb.title = T('صوت {cap}'); }
+    var lr = $('#liveRow'); if (lr) lr.setAttribute('aria-label', T('{cap} هلّق'));
     load(data);
     freshCode();
     renderStatic();
@@ -2587,6 +2723,11 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     initDay();
     tick();
     setInterval(tick, 30000);
+    if (I18) {
+      if (CO.code !== 'sy') I18.flag.on(function () { Sky.reflag(); });
+      I18.ready();
+      askCountry();
+    }
   }
 
   var hot = window.claude && window.claude.hot;
@@ -2595,7 +2736,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 })();
 </script>
 <script>
-/* the way in through the logo's door, and the sound of Damascus: birds by day, crickets by night */
+/* the way in through the logo's door, and the sound of home: birds by day, crickets by night */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -2608,14 +2749,15 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-    /* day or night in Damascus, by the same sun the sky at the top of the page follows */
+    /* day or night at home, by the same sun the sky at the top of the page follows */
+    var HOME = window.WASSEL_COUNTRY || { tz: 'Asia/Damascus', lat: 33.5138, lon: 36.2765 };
     function nightInDamascus(now) {
       try {
-        var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+        var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: HOME.tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
         var rad = Math.PI / 180, base = Date.UTC(+p.year, +p.month - 1, +p.day), doy = Math.round((base - Date.UTC(+p.year, 0, 0)) / 86400000), g = 2 * Math.PI / 365 * (doy - 1);
         var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
         var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-        var lat = 33.5138 * rad, lon = 36.2765, H = Math.acos(Math.max(-1, Math.min(1, Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl)))) / rad;
+        var lat = HOME.lat * rad, lon = HOME.lon, H = Math.acos(Math.max(-1, Math.min(1, Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl)))) / rad;
         var rise = base + (720 - 4 * (lon + H) - eq) * 60000, set = base + (720 - 4 * (lon - H) - eq) * 60000, t = now.getTime();
         return t < rise || t > set;
       } catch (e) { var h = now.getUTCHours() + 3; h %= 24; return h < 6 || h >= 18; }
@@ -2846,7 +2988,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   if (!intro || !root.classList.contains('door-on')) return;
   try { sessionStorage.setItem('wassel-door', '1'); } catch (e) { }
   var tip = document.getElementById('doorTip');
-  if (tip) tip.textContent = Sound.isNight() ? 'المس الباب لتسمع ليل الشام' : 'المس الباب لتسمع عصافير الشام';
+  var I18 = window.WASSEL_I18N, T = function (x) { return I18 ? I18.t(x) : x.replace('{cap}', 'الشام'); };
+  if (tip) tip.textContent = Sound.isNight() ? T('المس الباب لتسمع ليل {cap}') : T('المس الباب لتسمع عصافير {cap}');
   var stage = 0, timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function open() {
@@ -2864,6 +3007,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     stage = 3; timers.forEach(clearTimeout);
     root.classList.remove('door-on');
     if (intro.parentNode) intro.parentNode.removeChild(intro);
+    try { document.dispatchEvent(new Event('wassel:door')); } catch (e) { }
   }
   intro.addEventListener('click', function () {
     if (stage === 0) { unlock(true); open(); }

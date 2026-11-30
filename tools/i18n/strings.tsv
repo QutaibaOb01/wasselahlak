@@ -1,0 +1,572 @@
+1	rghzli	اليوم الصبح	dash
+2	l9gfc	اليوم الضهر	dash
+3	17lzvbz	اليوم العصر	dash
+4	165lgqf	اليوم المسا	dash
+5	n6pxoo	بعد بكرا	dash
+6	13c8wh5	بكرا الصبح	dash
+7	175tdxn	بكرا الضهر	dash
+8	1bju6vk	بكرا العصر	dash
+9	656zlo	بكرا المسا	dash
+10	ctjl6	المس الباب لتسمع عصافير {cap}	door
+11	k8zec5	المس الباب لتسمع ليل {cap}	door
+12	1fzbe3d	{cap} سابقتك {s}	index
+13	9tpcnq	{cap} عم تفيق	index
+14	jbey8w	{cap} نايمة هلّق	index
+15	1fx6k53	{cap} هلّق	index,login
+16	veeim7	{cap} وراك {s}	index
+17	ybvgvd	{g}، منطقة تانية	index
+18	fj6xdj	{h} ساعة	index
+19	3yefny	{h} ساعة و{m} دقيقة	index
+20	13sp9gv	{line} خلّي فرحة العيد توصل لبيت أهلك.	index
+21	1exgfwi	{s} و{n} دقيقة	index
+22	1jfmhqx	«اللي برّا ما بينسونا.»	index
+23	zr8l07	«حبايبنا برّا ما بينسونا.»	index
+24	1cm499v	«لا والله، كلشي تمام. المهم صحتك.»	index
+25	ocyngc	«لا والله، كلشي تمام… ما في داعي.»	index
+26	1xiexjs	«لا يا أمي، الله يرضى عليك، كلشي موجود.»	index,static:index
+27	1u1aw60	«لا يا بابا، الحمد لله، ما ناقصنا شي. الله يحميك.»	index
+28	1vul3cg	«لا يا تقبرني، ما بدي شي… بس اشتقتلك.»	index
+29	4f0wq3	«لا يا جدّو، الله يرضى عليك، ما ناقصنا غير شوفتك.»	index
+30	97vntt	«لا، الله يسلّم إيديك، كلشي موجود.»	index
+31	1q274ys	«ولاد ولادي ما بينسوني.»	index
+32	1ekxjq	«ولادي ما بينسوني.»	index,static:index
+33	1nclwka	أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نحكي معهن عليه لنتفق عالوقت.	index
+34	1yc1ezn	أبوك	index,track
+35	18ukvc	أبوي	index,login
+36	kyi2sw	أحسن وقت	index
+37	1pk4shn	أختك	index,track
+38	1n28d8w	أختي	index,login
+39	1n8ovit	أخوك	index,track
+40	1p6m3dm	أخوي	index,login
+41	gvp0ih	أكل صحي	index
+42	1d21ou4	أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت قريبة من بيت أهلك. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.	index
+43	rzqp17	أكيد. قبل ما تدفع بتلغيه بكلمة عالواتساب. وبعد الدفع وقبل ما نبلّش نتسوّق، بترجعلك مصاريك كاملة. التفاصيل بـ<a href="terms.html#refund">شروط الإلغاء والاسترجاع</a>.	index
+44	17y7y8x	ألبان وأجبان	index
+45	17qdg8y	أمك	index,track
+46	1a89vhp	أمي	index,login
+47	xy7ms6	أهلا {name}، عبّينا اسمك بالطلب.	index
+48	24tljn	أهلا، {name}	index
+49	dbfd92	أهلك	index,track
+50	1b335l4	أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟	index
+51	1cbkllk	إذا ضل شي من المبلغ	index,static:index
+52	1l6s62q	إنت بتختار وقت الطلب: يا منزيد شي على ذوقنا، يا منخلّيه رصيد إلك للطلب الجاي.	index
+53	1rh4fud	إنو في أشيا ناقصة، بس ما بدها تتقّل عليك. وصّل بيخلّيك حدّها بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.	index,static:index
+54	15t94ky	إنو في أشيا ناقصة، بس ما بدهن يتقّلوا عليك. وصّل بيخلّيك حدّهن بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.	index
+55	1gx6rwx	إنو في أشيا ناقصة، بس ما بدو يتقّل عليك. وصّل بيخلّيك حدّو بالتفاصيل الصغيرة: كيس الخبز، علبة الدوا، كيلو اللحمة قبل العزيمة، وباقة الورد بالعيد.	index
+56	15bklnl	إي. منوصّل لكل البلاد العربية، ولكل المحافظات بسوريا. اختار بلد أهلك من زر العلم فوق، وبتلاقي مدنه ومناسباته.	index
+57	18pwz52	اختار المنطقة	index
+58	121jh5k	اختار شي واحد عالأقل من فوق، أو خلّيها على ذوقنا كلها.	index
+59	mf8kvw	اختار منطقة أهلك.	index
+60	1dyxr4z	ادخل أو كمّل كضيف	index
+61	1vwuaol	اشتقتلك يا أبوي، وقلبي معك دايماً.	index
+62	kjbm9d	اشتقتلك يا أختي، وقلبي معك دايماً.	index
+63	j5by8r	اشتقتلك يا أخوي، وقلبي معك دايماً.	index
+64	13nbdkg	اشتقتلك يا أمي، وقلبي معك دايماً.	index
+65	174cxr0	اشتقتلك يا جدّي، وقلبي معك دايماً.	index
+66	1j9e17o	اشتقتلك يا ستّي، وقلبي معك دايماً.	index
+67	10w9jgf	اشتقتلكن، وقلبي معكن دايماً.	index
+68	15lq7s6	اكتب اسم المستلم.	index
+69	12mcswh	اكتب اسمك بالخطوة الرابعة.	index
+70	1yhen5e	اكتب اسمك، لنعرف الطلب من مين.	index
+71	11l1cjw	اكتب رقم موبايل المستلم كامل، مع رمز البلد إذا بتعرفه.	index
+72	rp0jw2	اكتب مبلغ بين {a} و{b} دولار.	index
+73	hxd33z	البلد	index
+74	16iq3vh	الذكرى {nth}، {date}	index
+75	dxz314	الشمس بتغيب {a}، وبتطلع بكرا {b}	index
+76	1i3wlkh	الشمس عم تغيب {capIn}	index
+77	102zjh6	الصبح	index
+78	4lpt64	الضهر	index
+79	1x1pnxj	الضهر {capIn}	index
+80	xszkpn	العصر	index
+81	jkyq2e	العنوان	index
+82	1bj78vv	المبلغ بالدولار	index
+83	1ag1vin	المبلغ للتسوّق	index,static:index,track
+84	1e0dbwh	المجموع	index,static:index,track
+85	n6xnv3	المجموع مع الرسوم: {amt}	index
+86	1c7gxh1	المحلات	index
+87	16wj9iz	المسا	index
+88	1bh30s7	المستلم	index
+89	h6d8c7	المنطقة	index,static:index
+90	1osu838	الموبايل	index
+91	1btig5w	الموعد الأكيد حسب رؤية الهلال	index
+92	1yw7jjn	اليوم	index,static:index
+93	qynrs	اليوم {name}	index
+94	exo7k2	اليوم {name}.	index
+95	rwwwmx	اليوم جمعة. يمكن {who} ناطر اتصالك من الصبح.	index
+96	1dfn28q	اليوم جمعة. يمكن {who} ناطرة اتصالك من الصبح.	index
+97	1xl5bp	اليوم جمعة. يمكن {who} ناطرين اتصالك من الصبح.	index
+98	1r3f0jf	انتسخ الطلب	index
+99	o9qvqz	باقي {amt} منشتري فيهن على ذوقنا، حسب شو بيلزم البيت.	index
+100	xrzakt	بتشوفها وهي عم تستلم.	index,static:index
+101	1i8ei6e	بتشوفهن وهنّي عم يستلموا.	index
+102	k7fgnd	بتشوفو وهو عم يستلم.	index
+103	1gd9gb1	بتطلع {t}	index
+104	1pw9c72	بتطلع بكرا {t}	index
+105	157r2l3	بتغيب {t}	index
+106	irptpu	بتوصلوا لكل البلاد العربية؟	index
+107	192w7cz	برازق وغريبة	index
+108	1pogjpr	برغل ناعم وخشن	index
+109	qyfg77	بساعة	index
+110	q7wkra	بساعتين	index
+111	huo7dg	بعد {n} أيام	index
+112	9jdra2	بعد {n} يوم	index
+113	1pkhq4r	بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع PayPal بالمبلغ. بتدفع فيه بحسابك، أو بالفيزا والماستركارد من جوّا PayPal. ورقم بطاقتك ما منشوفه أبداً.	index
+114	i7bcuu	بعد يومين	index
+115	ovuu7b	بـ{n} دقيقة	index
+116	14d1kaj	بـ{n} ساعات	index
+117	11njzrx	بـ{n} ساعة	index
+118	hoggqd	بقلاوة	index
+119	1sh50c0	بكرا	index
+120	y5ut6f	بلا سكر	index
+121	96x3w9	بلّشنا طلب جديد برقم {code}	index
+122	8fgdyx	تابع طلبك	index,static:index,static:track,track
+123	1tziugf	توزّع المبلغ كله.	index
+124	jpepak	جدّك	index,track
+125	m7b4jb	جدّي	index,login
+126	1b4oyd8	جرابات صوف	index
+127	1ry785x	جهّز طلب {to}	index
+128	1mu74qc	جهّز طلب للمناسبة	index
+129	122ij5q	جهّز هالقايمة	index
+130	1n8npqh	جهّزنالك «{x}». عدّل المبلغ والتفاصيل متل ما بدك.	index
+131	o74fyb	حدا غالي	index,login
+132	m4455t	حدّدنا النص، انسخه	index
+133	1ltd4z6	حرامات دافية	index
+134	1hcipt6	حرامات وجرابات صوف وزهورات للبرد	index
+135	1nmbdz1	حرامات وشتوية	index
+136	1qhlg9g	حسابك: {name}	index
+137	133po8f	حسب الوصفة اللي بتبعتها	index
+138	xjboyf	حكينا مع {who}، واتفقنا معه نوصل العصر.	index
+139	1sqpxei	حكينا مع {who}، واتفقنا معها نوصل العصر.	index
+140	trxt4d	حكينا مع {who}، واتفقنا معهن نوصل العصر.	index
+141	g10tte	حلو {cap}	index
+142	ov7jbv	حلو العيد وهدية صغيرة للبيت.	index
+143	xr4zmv	حلو شامي: برازق، غريبة، معمول، بقلاوة	index
+144	tiq4gn	حلويات	index
+145	1ui8wi1	حوالي {d}	index
+146	1f96oq2	خبز طازة	index
+147	h73i51	خضرة وفواكه	index
+148	79c5l0	خلّوه رصيد إلي للطلب الجاي	index
+149	1kpfv50	دخول	index,static:index
+150	1nb9tgf	دوا	index
+151	15e80s7	دوا السكري	index
+152	1vmovce	دوا الشهر	index
+153	15d0zjn	دوا الضغط	index
+154	11clb8b	رح ابعت صورة الوصفة عالواتساب	index
+155	1dtoi4j	رز وسكر	index
+156	1aol82a	رسالة الكرت	index
+157	1buk1ii	رسوم الخدمة والتوصيل	index,static:index,track
+158	12ceb0v	رسوم الخدمة والتوصيل {p}٪ من المبلغ، وأقل شي {m} دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.	index
+159	1k4yerp	رقم الطلب	index,static:index
+160	eycbaa	رمضان	index
+161	1gn3j1b	زهورات وبابونج	index
+162	vq63ox	زيت زيتون	index
+163	bzprac	زيت وزعتر حلبي	index
+164	13r80mu	زيتون أخضر وأسود	index
+165	1ryoyot	زيد ٥ دولار على {c}	index
+166	f1nqjw	زيدوا شي على ذوقكن	index
+167	1s0zw2g	ستّك	index,track
+168	1q32o7n	ستّي	index,login
+169	1dh9etj	سلة الشتوية	index
+170	re5m0f	سمنة ومعكرونة	index
+171	krt890	شاي ومتة	index
+172	mvecq9	شمع	index
+173	ls9u9m	شو إذا ما كان حدا بالبيت؟	index
+174	7976b3	شو بصير إذا ضل شي من المبلغ؟	index
+175	1u2wb5a	شو نشتري	index,static:index
+176	kdzjv3	صابون غار	index
+177	cneyon	صباح الخير {capOn}	index
+178	oy6eck	صوت {cap}	index
+179	1x1713o	صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّ يقلّك شي.	index
+180	5ak3z2	صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّت تقلّك شي.	index,static:index
+181	60pzzs	صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّوا يقولولك شي.	index
+182	yzbi1h	طلب {to}	index
+183	1q9gn7j	طلعت {t}	index
+184	1rftryn	عبّينا معلومات {name}. راجعها وكمّل.	index
+185	gsp2pg	عدس أحمر	index
+186	1ll2nte	عدس للشوربة	index
+187	1mqqr91	عصرية {cap}	index
+188	12ox8hc	عصرية {cap}. يمكن {who} عم تشرب متّة مع الجيران، وعم تحكي عنك.	index
+189	uicw6o	عصرية {cap}. يمكن {who} عم يشرب متّة مع الجيران، وعم يحكي عنك.	index
+190	wlvvr8	عصرية {cap}. يمكن {who} عم يشربوا متّة مع الجيران، وعم يحكوا عنك.	index
+191	18422rs	على ذوقكن	index
+192	k2zy	على ذوقنا	index
+193	11r7dj5	عندك ب{city}	index
+194	1gj9cn8	عندك هلّق	index
+195	z4117d	عيد الأضحى	index
+196	1n033nq	عيد الأم	index
+197	ui53d9	عيد الفطر	index
+198	16b7tou	عيد الميلاد المجيد	index
+199	1g07jtj	عيد الميلاد ورأس السنة	index
+200	1u89k2c	عيد ميلاد	index
+201	1ryme5q	غابت {t}	index
+202	e3w6ic	فطور الجمعة	index
+203	rciuzs	فطور الجمعة: فول وحمص، لبنة، جبنة، زيتون، زيت وزعتر، خبز	index
+204	qmydry	فول وحمص من عند الفوّال	index
+205	mfelw9	في أطفال بالبيت	index
+206	1qqz1el	فيتامينات	index
+207	k1jh9e	فيني ألغي الطلب؟	index
+208	ftk1ml	فيني اختار المحلات اللي بتجيبوا منها؟	index
+209	iswn62	قبل الضهر	index
+210	gfjfdw	قبل ما نثبّت الطلب منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا. إذا اليوم ما بيناسبهن منأجّل لليوم اللي بيختاروه، وإذا ما ردّوا منحكيك لنلاقي حدا يستلم.	index
+211	1lunx1h	قديش الرسوم؟	index
+212	17pw73v	قمر الدين	index
+213	sqf0mp	كرت برسالتك	index,static:index
+214	apav2q	كل عام و{country} بخير	index
+215	w5sa8q	كمّل معلومات المستلم بالخطوة الثالثة.	index
+216	25fzxc	كيف بتعرفوا شو تشتروا؟	index
+217	1cnzv7j	كيف بدفع؟	index
+218	1cvnu2q	كيف بعرف إنو المبلغ انصرف كله؟	index
+219	1ey79h1	كيف بعرف وين صار طلبي؟	index
+220	cpnfu8	كيكة عيد ميلاد مكتوب عليها الاسم:	index
+221	qwf4od	كيكة مكتوب عليها الاسم	index
+222	10i16qm	لأبوي	index
+223	3z0soe	لأختي	index
+224	6agpn8	لأخوي	index
+225	1yd3owv	لأمي	index
+226	1ilij2j	لبنة مدعبلة وجبنة بلدية	index
+227	acbphp	لجدّي	index
+228	1nhw0xp	لحدا غالي	index
+229	a45agf	لحمة العيد وحلو للضيافة.	index
+230	523o7y	لحمة وفروج	index
+231	1u0fw9r	لسا ما عبّيت معلومات المستلم. بتعبّيها بالخطوة الثالثة.	index
+232	1b24aol	لستّي	index
+233	1jjta8r	لعيد الأضحى	index
+234	1irpnas	لعيد الأم	index
+235	ldek4h	لعيد الفطر: معمول وهدايا للصغار	index
+236	t8q73r	لعيد الميلاد	index
+237	1wv2tb5	لعيد الميلاد ورأس السنة	index
+238	1n08idl	ماركات معروفة	index
+239	1uok7uv	مبرومة	index
+240	4z13pn	مبلغ {c}	index
+241	13dftod	مبلغ تاني	index
+242	1ve5qcw	مربى مشمش	index
+243	utc75d	مرحبا وصّل، أهلي {inCountry}. بتوصلوا لمنطقة:	index
+244	sgvzk6	مرحبا وصّل، بدي وصّل طلب {to}	index
+245	1gvpzqb	مرحبا وصّل، عندي سؤال:	index
+246	1hvtibh	مسا الخير {capOn}	index
+247	1bdbln1	مع كل طلب بيوصلك رابط «تابع طلبك». بتشوف فيه إذا أهلك ثبّتوا الوقت، والدفع، والتسوّق، والتوصيل، وصور الفاتورة والتسليم. ولقيت كل طلباتك من هالجهاز بصفحة <a href="track.html">تتبّع الطلب</a>.	index
+248	o2jdx8	معمول بالتمر والفستق	index
+249	4tte0z	معمول وحلو العيد وهدايا للصغار.	index
+250	8sy1e6	مقترح {amt}	index
+251	md9w21	ملاحظات	index
+252	5ib06q	من	index
+253	1diw1mz	من {name}	index
+254	2q9z5i	من التصنيفات اللي بتختارها والملاحظات اللي بتكتبها. وإذا في شي مو واضح، منسألك عالواتساب قبل ما نشتري.	index
+255	1ho6fyf	منبعتلك صورة الفاتورة مع صورة التسليم، وبتشوف شو انشترى وبقديش.	index
+256	1mbdicl	منتجات بلدية	index
+257	h02zl1	منتسوّق فيهن {to}، والرسوم {fee} فوقهن	index
+258	jra49	منطقة تانية (منحكي عالواتساب)	index
+259	aftcdd	منظفات وعناية	index
+260	orxx4m	موسم الشتوية	index
+261	ujn1l	مونة	index
+262	1aql4s0	مونة الشهر	index
+263	1766gii	مونة رمضان: تمر وقمر الدين وعرق سوس	index
+264	a14j4s	مونة رمضان: تمر وقمر الدين وعرق سوس.	index
+265	p4p0k3	نفس الوقت تبع {cap}	index
+266	1fmd3lh	نقّص ٥ دولار من {c}	index
+267	1bfyq6f	هدية صغيرة	index
+268	1rrknoq	هدية وورد	index
+269	1gtqbnk	هلّق {t} {capIn}	index
+270	1bvxlfa	وبالليل، {who} عم تحكي لجارتها:	index
+271	h1aivf	وبالليل، {who} عم يحكوا للجيران:	index
+272	tyat4i	وبالليل، {who} عم يحكي لجارو:	index
+273	1osm85	وبتغيب {t}	index
+274	16ejv86	ورد جوري	index
+275	1v1mt23	ورد وكرت بكلماتك، وشي بتحبه.	index
+276	1h8ec71	وصلت الأمانة لإيد {who}.	index
+277	5f9e00	وعندك {t}	index
+278	hd7d6t	وعندك ب{city} {t}	index
+279	18hjffi	وقت الغدا. يمكن {who} حطّت صحن زيادة عالسفرة، من العادة.	index
+280	2ax6wz	وقت الغدا. يمكن {who} حطّوا صحن زيادة عالسفرة، من العادة.	index
+281	197ms1x	وقت الغدا. يمكن {who} قاعد عالسفرة، وعم يسأل عنك.	index
+282	1einfoi	يمكن {who} صاحي قبل الكل، ورايح عالفرن يجيب خبز سخن.	index
+283	1uznf7a	يمكن {who} صاحية قبل الكل، وحاطّة الركوة عالنار.	index
+284	cg1wy8	يمكن {who} صاحيين قبل الكل، والركوة عالنار.	index
+285	8zya68	يمكن {who} صايم هلّق، وعم يعدّ الدقايق للمغرب.	index
+286	1700h9i	يمكن {who} صايمة هلّق، وعم تحضّر الفطور من بكّير.	index
+287	1kcvvu8	يمكن {who} صايمين هلّق، وعم يحضّروا الفطور من بكّير.	index
+288	1prh6fq	يمكن {who} عم تتطلّع عالموبايل كل شوي، يمكن تتصل.	index
+289	1swj8i1	يمكن {who} عم تتفرّج عالمسلسل، وبالها عندك.	index
+290	ia3h78	يمكن {who} عم تحضّر الغدا، وعم تحسب شو ناقص بالمطبخ.	index
+291	1wylpht	يمكن {who} عم تشرب قهوة الصبح عالبلكون، وفيروز عم تغنّي.	index
+292	mivjee	يمكن {who} عم يتطلّع عالموبايل كل شوي، يمكن تتصل.	index
+293	9rn64h	يمكن {who} عم يتطلّعوا عالموبايل كل شوي، يمكن تتصل.	index
+294	uw6r1r	يمكن {who} عم يتفرّج عالأخبار، وبالو عندك.	index
+295	1v62x8d	يمكن {who} عم يتفرّجوا عالمسلسل، وبالهن عندك.	index
+296	1lstlb4	يمكن {who} عم يحضّروا الغدا، وعم يحسبوا شو ناقص بالمطبخ.	index
+297	11x9la8	يمكن {who} عم يشرب قهوة الصبح، وعم يسمع الأخبار.	index
+298	1rbrm2z	يمكن {who} عم يشربوا قهوة الصبح، وفيروز عم تغنّي.	index
+299	jdjcro	يمكن {who} فطر، والسفرة ناقصتك.	index
+300	1gkvniu	يمكن {who} فطرت، والسفرة ناقصتك.	index
+301	1moe43n	يمكن {who} فطروا، والسفرة ناقصتك.	index
+302	1xb9egq	يمكن {who} قايم عالسحور.	index
+303	1kcxl25	يمكن {who} قايمة عالسحور.	index
+304	1652fce	يمكن {who} قايمين عالسحور.	index
+305	vwxf9d	يمكن {who} نازل عالسوق، وعم يحسب الأسعار براسه.	index
+306	1y9bk8x	يمكن {who} نايم. ويمكن صاحي، وعم يدعيلك.	index
+307	occydt	يمكن {who} نايمة. ويمكن صاحية، وعم تدعيلك.	index
+308	488ogv	يمكن {who} نايمين. ويمكن صاحيين، وعم يدعولك.	index
+309	1e7iwr	أهلا {name}	login
+310	o6gr87	اطلع وامسح معلوماتي من هالجهاز	login,static:login
+311	1vs9grf	اكتب اسمك، منستعمله بالطلب وبالكرت.	login
+312	1efvegi	اكتب رقم الواتساب مع رمز البلد، مثلاً {ex}	login
+313	1ksqyfl	تابع	login
+314	tqz7on	حسابك	login
+315	1a7sg5d	لحظة…	login
+316	3x6ck6	ما قدرنا نحفظ معلوماتك على هالجهاز. فيك تكمّل كضيف.	login
+317	d7kbwb	متأكد؟ اكبس كمان مرة لنمسح معلوماتك	login
+318	1qr86wk	هلّق {capIn} {t}، {day}	login
+319	ifk6ub	أهلك وين؟	picker
+320	1dshj0q	اختار بلد أهلك	picker
+321	134gjoj	البلد: {country}. غيّر البلد	picker
+322	17dm58i	العراق والخليج واليمن	picker
+323	7eiuhb	القرن الأفريقي وجزر القمر	picker
+324	1bpwdpr	المغرب العربي	picker
+325	t9sre2	بلاد الشام	picker
+326	r8h6gl	سكّر	picker,static:track
+327	kb8ve2	منوصّل لكل البلاد العربية. اختار البلد، والموقع بيحكيلك بلهجته وبيعرف مدنه وأعياده.	picker
+328	19i1u8w	وادي النيل	picker
+329	1y8zsgr	© ٢٠٢٦ وصّل لأهلك	static:index,static:track
+330	1j6geow	«من عند حبايبك اللي برّا.» ومع الأغراض كرت، مكتوب عليه كلمتك بخط الإيد.	static:index
+331	1o2re9f	أحسن وقت للتوصيل	static:index
+332	xi5ns4	أربع خطوات، وبتشوف الملخّص والمجموع قبل ما تبعت.	static:index
+333	txc2y0	أسئلة	static:index
+334	nmy5t3	أسئلة بتخطر عبالك	static:index
+335	1gi2d9h	أفكار جاهزة	static:index
+336	1wro2hk	أقسام الموقع	static:index
+337	48dy93	أهلا وسهلا، تفضّل	static:index
+338	1qdbuhy	أهلك المحفوظين	static:index,static:login
+339	16rui83	أهلك بيحبوا شي معين؟ أو في شي ما لازم نجيبه؟	static:index
+340	5cees0	أهلك تحت هالسما. حدّد قديش بدك تصرف، ونحنا منتسوّقلهن على قدّه ومنوصّل لباب البيت، مع صورة الفاتورة وصورة التسليم.	static:index
+341	1c2py9k	أو اكتب مبلغ تاني بالدولار	static:index
+342	1epwalk	إنت بعيد،	static:index,static:login
+343	1wate0g	ابعت الطلب عالواتساب	static:index
+344	1ccy8ue	اختار المبلغ	static:index
+345	qcbwbr	اختار شو بيلزم أهلك ومنوزّع المبلغ تلقائياً، وفيك تعدّل التوزيع.	static:index
+346	ryvuca	اسم المستلم	static:index
+347	g12p47	اسمك	static:index,static:login
+348	1tqod5x	اطلب هلّق	static:index
+349	fu4cvr	التالي	static:index
+350	1j41wjh	الخصوصية	static:index,static:track
+351	xpk1ec	الخضرجي، اللحّام، الفرن والصيدلية، أو المحلات اللي بتسمّيلنا ياها. منقّي متل ما كنت إنت بتنقّي، وإذا احترنا منسألك.	static:index
+352	p3stt5	الشارع، البناية، الطابق، وعلامة قريبة	static:index
+353	1rgrjcc	الشروط والاسترجاع	static:index,static:track
+354	4nr2cu	الشمس	static:index
+355	2zp1h	العنوان بالتفصيل	static:index
+356	e5bvs0	الكرت	static:index
+357	1mbfp9t	الليالي عم تطول والبرد بيقرص. حرامات وجرابات صوف، زهورات وعدس للشوربة… حدّد المبلغ ومنجيبلهن دفاهن لباب البيت.	static:index
+358	748op9	المبلغ	static:index
+359	19kixxi	المس الباب لتسمع صوت {cap}	static:index
+360	x7wr72	الوضع الليلي	static:index,static:login,static:track
+361	me8571	انسخ الطلب	static:index
+362	1ews7fn	انفتح الواتساب برسالة طلبك <b id="afterCode"></b>؟ إذا ما انفتح، انسخ الطلب وابعته إلنا.	static:index
+363	maerzb	بتبعتلنا الطلب، من وين ما كنت.	static:index
+364	y8c52t	بتحدّد المبلغ وشو بيلزمهن، والطلب بيوصلنا عالواتساب. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا.	static:index
+365	1jd3f9j	بتوصلك صورة الفاتورة.	static:index
+366	cp1tml	بتوقيت {clock}	static:index
+367	10h6dzu	بس إنت بتعرف…	static:index
+368	gemcyy	بس فيك تكون حدّهم	static:index,static:login
+369	l2kdmx	تتبّع طلبك	static:index,static:track
+370	6w6i7r	تخطّى للمحتوى	static:index
+371	16mv5ri	تواصل معنا	static:index
+372	1lg9rgs	جهّز سلة العيد	static:index
+373	1tccj3c	جهّز طلب الشتوية	static:index
+374	tf7gxn	جهّز طلبك	static:index
+375	18lxzt9	جهّز طلبك على قد ميزانيتك	static:index
+376	1u55tfn	خطوات الطلب	static:index
+377	1rwzcds	خلّي فرحة المناسبة توصلهن قبلها بيومين.	static:index
+378	ymw5io	خلّيه يحسّ فيك اليوم.	static:index
+379	q5v3zm	دفّي أهلك هالشتوية	static:index
+380	nz1btl	دقّة عالباب: «مين؟»	static:index
+381	1rt4l5v	رجوع	static:index
+382	ky10bp	رح ينفتح الواتساب برسالة فيها طلبك ورقمه ورابط تتبّعه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط الدفع بـ PayPal. لما تبعت الطلب، بتكون موافق على <a href="terms.html">الشروط</a> و<a href="privacy.html">سياسة الخصوصية</a>.	static:index
+383	1x689ww	سما {cap} هلّق، متل ما هي	static:index
+384	rki2yw	شو انشترى وبقديش، لآخر قرش. وإذا ضل شي من المبلغ، إنت بتقرر شو منعمل فيه.	static:index
+385	10z0zuq	شو بدك تكتبلهن؟ (اختياري)	static:index
+386	p7arqb	شو نشتري؟	static:index
+387	9bz5xv	صورة التسليم	static:index,track
+388	1d4k6qx	صورة الفاتورة	static:index,track
+389	1qa89c6	طول الليل {capIn} اليوم	static:index
+390	z4qbsd	في حدا ناطرك تحت هالسما.	static:index
+391	cjc0p6	في محلات معيّنة بتحب نجيب منها؟ (اختياري)	static:index
+392	puqbvz	قديش بدك تصرف لأهلك؟	static:index
+393	190psd2	قديش بدك تصرف؟	static:index
+394	17q32s4	قرابته منك	static:index
+395	ahf1hf	قوايم متل اللي بتكتبها الأم قبل ما تنزل عالسوق. اختار وحدة ومنجهّزلك الطلب، وبعدين بتعدّل المبلغ والتفاصيل.	static:index
+396	1qav5q0	كمّل الطلب	static:index
+397	7hhiwi	كيف منشتغل	static:index
+398	10yug2u	كيف منشتغل؟ يوم واحد بحياة طلبك	static:index
+399	3sy3g5	لمين الطلب، ووين منوصّله؟	static:index
+400	1m06v2	لمين ووين	static:index
+401	1mtttjz	لمين؟	static:index
+402	nv8cna	ليش وصّل؟	static:index
+403	gq8drp	مثلاً 60	static:index
+404	g7fof7	مثلاً: أحمد	static:index,static:login
+405	ofqn79	مثلاً: أم أحمد	static:index
+406	184vd2n	مثلاً: أمي بتحب الشاي الخمير، وأبوي ما بياكل سكر	static:index
+407	16p37er	مثلاً: الحلو من محل معروف بالميدان، والخبز من فرن الحارة	static:index
+408	8054ld	مساعدة	static:index
+409	14v70d2	ملخّص طلبك	static:index
+410	1sacfi5	من قلبك لباب بيتهم. منتسوّق لأهلك {inCountry} على قد ميزانيتك، ومنوصّل مع صورة الفاتورة والتسليم.	static:index
+411	527udj	مناسبات جاية	static:index
+412	21646c	منتسوّق بـ	static:index
+413	1wpuopt	منتسوّق من دكاكين حارتهن.	static:index
+414	42iwbd	منجيب منها إذا كانت قريبة من بيت أهلك. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.	static:index
+415	1itpkm1	منطقة أهلك مو بالقائمة؟ <a id="waAreas" href="https://wa.me/" target="_blank" rel="noopener">احكينا عالواتساب</a>، ومنشوف إذا فينا نوصلها.	static:index
+416	1xmr5q2	منوصّل لكل محافظات {country} ومدنها.	static:index
+417	1qptdw3	موبايل المستلم	static:index
+418	1iat3fo	نص الطلب	static:index
+419	1wvqpl3	هاد المبلغ اللي منتسوّق فيه لأهلك. رسوم الخدمة والتوصيل بتنضاف فوقه، وبتشوفها بالملخّص.	static:index
+420	g69emb	هي الفاتورة: شو انشترى وبقديش.	static:index
+421	1bmgmig	واتساب	static:index,static:track
+422	ri0nzf	وبتسأل: ناقصكن شي؟	static:index
+423	1q5t9ux	وصّل لأهلك، للرئيسية	static:index,static:login,static:track
+424	9qzh94	وكل جمعة بتتصل،	static:index
+425	3gnkuo	وين منوصّل	static:index
+426	1vrsvh9	وين منوصّل؟	static:index
+427	1vpb9zv	١:١٥ م	static:index
+428	13yym1z	٤:٤٥ م	static:index
+429	1djf9h0	٩:١٠ ص	static:index
+430	1jemy6l	٩:٤٠ ص	static:index
+431	152bmma	أهلا	static:login
+432	um8x16	أهلا فيك	static:login
+433	q9c6yv	أهلك تحت نفس السما. ادخل، أو كمّل كضيف، وخلّي طلبهن يوصل لباب البيت.	static:login
+434	gbqnji	أو	static:login
+435	spuvoh	ادخل	static:login
+436	8vzmay	ادخل برقم الواتساب لنعبّيلك طلبك أسرع، ولتلاقي عناوين أهلك محفوظة.	static:login
+437	1kmk2ox	الطلب كلو بيمشي عالواتساب، فما في داعي تسجّل إذا ما بدك.	static:login
+438	vmj35v	بعد أول طلب بتبعته من هالجهاز، بتلاقي أهلك هون وبتعبّي معلوماتهن بكبسة.	static:login
+439	1q51ihg	جهّز طلب جديد	static:login
+440	194hhup	رقم الواتساب	static:login
+441	ftve3z	سياسة الخصوصية	static:login
+442	16hln4s	طلباتك	static:login
+443	yumqdw	كمّل كضيف	static:login
+444	1hru4wb	لسا ما بعتت طلبات من هالجهاز.	static:login
+445	12xcj9t	ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز وبسجلّ زبائن وصّل، لنتواصل معك عالواتساب بخصوص طلباتك. وما منشاركهن مع حدا.	static:login
+446	1lznpxq	احكينا عالواتساب	static:track,track
+447	1mwwu2i	اسألنا عالواتساب	static:track
+448	id3c7q	افتح رابط «تابع طلبك» اللي بيوصلك مع الطلب عالواتساب، أو اختار طلب بعتّه من هالجهاز.	static:track
+449	1u60z29	الحساب	static:track
+450	jepo27	الرئيسية	static:track
+451	s8fkh2	الصور	static:track
+452	r82wc1	الصورة بحجمها	static:track
+453	11xbv33	انتقل للمحتوى	static:track
+454	1rfwcvu	جهّز طلب	static:track
+455	u3igko	حدّث الصفحة	static:track,track
+456	xxjjaj	روابط الموقع	static:track
+457	nxoegq	طلب	static:track
+458	18jh768	طلبات من هالجهاز	static:track
+459	z7v5it	عم نجيب طلبك…	static:track,track
+460	1vbhlrl	عندك سؤال عن الطلب، أو بدك تغيّر شي؟	static:track
+461	17xwv8p	لحظة.	static:track,track
+462	noyfik	ما في طلبات محفوظة على هالجهاز.	static:track
+463	1rjqh7d	ما لقيت الرابط؟ ابعتلنا رقم طلبك ومنقلّك وين صار.	static:track
+464	nkj8v1	مراحل الطلب	static:track
+465	q26evq	{w} استلم الأغراض. صورة التسليم وصورة الفاتورة تحت.	track
+466	o7vq7i	{w} استلمت الأغراض. صورة التسليم وصورة الفاتورة تحت.	track
+467	ij8bzz	{w} استلموا الأغراض. صورة التسليم وصورة الفاتورة تحت.	track
+468	1hxzfqt	{w} اعتذر عن الاستلام	track
+469	1g04693	{w} اعتذر عن الاستلام هلّق	track
+470	w4wlkt	{w} اعتذرت عن الاستلام	track
+471	s4r57j	{w} اعتذرت عن الاستلام هلّق	track
+472	1rn1l70	{w} اعتذروا عن الاستلام	track
+473	1anraxs	{w} اعتذروا عن الاستلام هلّق	track
+474	ug5i8r	{w} ثبّت الوقت	track
+475	zzw8np	{w} ثبّتت الوقت	track
+476	89iw9a	{w} ثبّتوا الوقت	track
+477	uhkt3	{w} طلب نأجّل	track
+478	zq26p1	{w} طلب نأجّل {lwhen}	track
+479	ofpq5x	{w} طلب يوم تاني	track
+480	th3ufj	{w} طلبت نأجّل	track
+481	m6fwy5	{w} طلبت نأجّل {lwhen}	track
+482	16ffcel	{w} طلبت يوم تاني	track
+483	1h1hqy2	{w} طلبوا نأجّل	track
+484	ig4dk	{w} طلبوا نأجّل {lwhen}	track
+485	ou2t62	{w} طلبوا يوم تاني	track
+486	1jw07nj	{w} ما ردّ لسا	track
+487	1ot00tr	{w} ما ردّت لسا	track
+488	1xbucs2	{w} ما ردّوا لسا	track
+489	vytiwj	آخر تحديث {t}	track
+490	e3if4d	أول ما نخلص بتطلع صورة الفاتورة هون، ومنبعتلك ياها عالواتساب.	track
+491	14v4wcg	إذا كنت دافع، منرجّعلك حسب <a href="terms.html#refund">شروط الإلغاء</a>. وإذا عندك سؤال احكينا.	track
+492	1ouc58w	إذا لسا باعت الطلب، استنى دقيقة وجرّب كمان مرة. وإذا ضل هيك، ابعتلنا رقم طلبك عالواتساب.	track
+493	1s8c1ei	ابعتلنا رقم تاني عالواتساب لنتفق معه عالوقت.	track
+494	1inpcfv	ابعتلنا رقم تاني عالواتساب لنتفق معها عالوقت.	track
+495	38j1dg	ابعتلنا رقم تاني عالواتساب لنتفق معهن عالوقت.	track
+496	72fsxx	ابنك	track
+497	1m09hv7	اتفقنا مع {w}	track
+498	1kaso89	اتفقنا مع {w}: {when}	track
+499	12h8qrt	ادفع {amt}	track
+500	1jb8k56	ادفع {amt} بـ PayPal	track
+501	t5530i	ادفع ليتثبّت الطلب ونبلّش نتسوّق.	track
+502	3n3des	افتح الرابط كامل من رسالة الواتساب، أو اختار طلبك من تحت.	track
+503	1saf253	الرابط ناقص	track
+504	nj2hh7	الرقم ما عم يزبط	track
+505	iqet1t	انلغى	track
+506	cs7so9	انلغى الطلب	track
+507	195vyms	بالطريق	track
+508	k30wqe	بانتظار الدفع	track
+509	wnifh3	بتدفع بـ PayPal: بحسابك أو بالفيزا والماستركارد. اكتب رقم الطلب بالملاحظة إذا فيك.	track
+510	p9pkzc	بعتنا ل{w}	track
+511	v38aop	بعتنا ل{w} ومنستنى الردّ	track
+512	a56x5k	بنتك	track
+513	x4ra4t	بيضل رصيد إلك للطلب الجاي.	track
+514	bo3eq0	تأكد من الإنترنت وجرّب كمان مرة.	track
+515	ninfmp	جرّب كمان مرة	track
+516	7ntro6	جوزك	track
+517	1e77ld	خالتك	track
+518	1nfmair	خالك	track
+519	e0nm0v	رقم {w} ما عم يزبط	track
+520	16j1boz	زدنا فيه أغراض على ذوقنا، متل ما طلبت.	track
+521	1evoxc6	زوجتك	track
+522	1dsqxcm	زوجك	track
+523	5net0z	صرفنا {spent} من أصل {budget}، والباقي {left}: {text}	track
+524	hd76of	صرفنا {spent} من أصل {budget}، يعني {left} زيادة اتفقنا عليها معك.	track
+525	z3w7i7	صرفنا {spent} من أصل {budget}، يعني المبلغ كلّه.	track
+526	ll4uj4	صورة الفاتورة تحت	track
+527	eemxi1	طلب {code}	track
+528	1fjbacw	طلبك بالطريق	track
+529	19ln3ql	عم نتسوّق	track
+530	1b1mtt6	عم نتسوّق ل{w}	track
+531	enw6f5	عم نحدّث…	track
+532	h4q4j9	عمّتك	track
+533	m4dw33	عمّك	track
+534	1x5g9yb	فيك تحكيه، أو تخبّر حدا بالبيت يردّ علينا؟ ما منثبّت الطلب قبل ما نتفق عالوقت.	track
+535	15bsgj4	فيك تحكيها، أو تخبّر حدا بالبيت يردّ علينا؟ ما منثبّت الطلب قبل ما نتفق عالوقت.	track
+536	12te29x	فيك تحكيهن، أو تخبّر حدا بالبيت يردّ علينا؟ ما منثبّت الطلب قبل ما نتفق عالوقت.	track
+537	loojn2	كبّر {x}	track
+538	b1eg9a	لسا ما وصل الدفع.	track
+539	ukjzes	لسا ما وصل الدفع. منبعتلك رابطه عالواتساب.	track
+540	1jkglm6	لعند {w}.	track
+541	g2527o	لعند {w}، متل ما اتفقنا: {when}.	track
+542	17290fa	ما اشترينا شي ولا دفعت شي. احكينا إذا بتحب نأجّل، أو نوصّل لحدا تاني.	track
+543	1qphvko	ما بتدفع شي قبل ما نتفق مع {w} عالوقت.	track
+544	1o42cv7	ما قدرنا نجيب الصورة هلّق. حدّث الصفحة بعد شوي.	track
+545	uq2bmv	ما قدرنا نجيب حالة الطلب	track
+546	10lmva6	ما لقينا طلب بهالرابط	track
+547	15l9lwd	متل ما طلبت: «{l}»	track
+548	156rj94	مرتك	track
+549	7t5du0	مرحبا وصّل، بدي أعرف وين صار طلبي:	track
+550	ucvk9y	مرحبا وصّل، عندي سؤال عن طلبي {code}	track
+551	l6mdhd	منأجّل التوصيل {lwhen}، ومنخبرك قبلها.	track
+552	1e1m606	منبعتلك رابط الدفع عالواتساب، وأول ما تدفع منبلّش نتسوّق.	track
+553	ghfzu2	منتفق معه عالموعد ومنخبرك.	track
+554	wuqe09	منتفق معها عالموعد ومنخبرك.	track
+555	1waprx4	منتفق معهن عالموعد ومنخبرك.	track
+556	1iz9okk	منحكي مع {w} لنتفق عالوقت	track
+557	wm242h	منزيد فيه أغراض على ذوقنا، متل ما طلبت.	track
+558	dwxgeq	منستنى ردّه لنتفق عالوقت، ومنخبرك هون وعالواتساب.	track
+559	eonuhb	منستنى ردّها لنتفق عالوقت، ومنخبرك هون وعالواتساب.	track
+560	1960zio	منستنى ردّهن لنتفق عالوقت، ومنخبرك هون وعالواتساب.	track
+561	1rvpgv5	منوصل {when}.	track
+562	1aomzk8	نوصل لباب البيت	track
+563	bvdaz9	هلّق	track
+564	1pz69nn	هلّق منحكي مع {w} لنتفق معه عالوقت. ما بتدفع شي قبل ما نتفق.	track
+565	18toq5e	هلّق منحكي مع {w} لنتفق معها عالوقت. ما بتدفع شي قبل ما نتفق.	track
+566	3s03qn	هلّق منحكي مع {w} لنتفق معهن عالوقت. ما بتدفع شي قبل ما نتفق.	track
+567	vpobrc	وصل الدفع	track
+568	lvmy60	وصل طلبك	track
+569	tf9slh	وصلت الأمانة	track
+570	hq3ppa	وصلت لباب البيت	track
+571	10t4c8l	وصلنا طلبك	track
+572	1qzagsm	ووصل الدفع، فمنبلّش نتسوّق قريب.	track

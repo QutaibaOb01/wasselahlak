@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('wassel-theme');}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}r.setAttribute('data-theme',t);})();</script>
+<script src="country.js?v=1"></script>
 <style>
 :root{
   --bg:#FBF6EE;--paper:#FFFFFF;--ink:#2B1E1A;--ink-2:#6E5B55;--line:#EADDCB;
@@ -29,7 +30,13 @@ h1,h2,p{margin:0}
 a{color:var(--primary-deep)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:10px}
-.ribbon{position:fixed;inset-inline:0;top:0;height:6px;z-index:5;background:linear-gradient(to bottom,#007A3D 0 2px,#FFFFFF 2px 4px,#000000 4px 6px)}
+.ribbon{position:fixed;inset-inline:0;top:0;height:6px;z-index:5;background:var(--ribbon,linear-gradient(to bottom,#007A3D 0 33.4%,#FFFFFF 33.4% 66.7%,#000000 66.7%))}
+html.i18n-wait body{visibility:hidden}
+.top-act{display:flex;align-items:center;gap:10px}
+.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;line-height:1;cursor:pointer;flex:none}
+.cbtn img{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;flex:none}
+.cbtn:hover{border-color:var(--ink-2)}
+@media (max-width:420px){.cbtn .cname{display:none}.cbtn{padding:0 9px}}
 .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:100vh}
 
 /* the night side: where they are, right now */
@@ -51,6 +58,7 @@ a{color:var(--primary-deep)}
 .side{display:flex;align-items:center;justify-content:center;padding:56px 24px}
 .card{width:min(100%,440px);display:flex;flex-direction:column;gap:18px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mini-flag{width:20px;height:15px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .brand svg{width:34px;height:34px;color:var(--primary)}
 .brand span{font-family:var(--font-hand);font-weight:700;font-size:34px;line-height:1;padding-top:4px}
@@ -147,14 +155,14 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
 
 <main class="shell">
 <section class="night" aria-label="الشام هلّق">
-<p class="now"><span class="dot" aria-hidden="true"></span><span id="nowText">هلّق بالشام</span></p>
+<p class="now"><span class="dot" aria-hidden="true"></span><span id="nowText" data-no-i18n>هلّق بالشام</span></p>
 <blockquote><span>إنت بعيد،</span><span>بس فيك تكون حدّهم</span></blockquote>
 <p class="sub" id="nightSub">أهلك تحت نفس السما. ادخل، أو كمّل كضيف، وخلّي طلبهن يوصل لباب البيت.</p>
 </section>
 
 <section class="side">
 <div class="card">
-<div class="top"><a class="brand" href="index.html" aria-label="وصّل لأهلك، للرئيسية"><svg class="b-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#door"/></svg><svg class="b-word" viewBox="0 0 142.4 99.7" aria-hidden="true"><use href="#word"/></svg></a><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button></div>
+<div class="top"><a class="brand" href="index.html" aria-label="وصّل لأهلك، للرئيسية"><svg class="b-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#door"/></svg><svg class="b-word" viewBox="0 0 142.4 99.7" aria-hidden="true"><use href="#word"/></svg></a><span class="top-act"><button type="button" class="cbtn" data-country-btn data-no-i18n><img src="flags/sy.svg" alt="" width="24" height="18"><span class="cname" data-cname>سوريا</span></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button></span></div>
 
 <div id="guestView">
 <div class="card" style="width:100%">
@@ -196,16 +204,21 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
   'use strict';
   var PKEY = 'wassel-profile-v1';
   var REL = { mom: 'أمي', dad: 'أبوي', grandma: 'ستّي', grandpa: 'جدّي', sister: 'أختي', brother: 'أخوي', dear: 'حدا غالي' };
+  /* the country and its dialect (country.js): the Syrian wording is the key */
+  var I18 = window.WASSEL_I18N || null, CO = window.WASSEL_COUNTRY || { code: 'sy', tz: 'Asia/Damascus', locale: 'ar-SY' };
+  function T(s, v) { return I18 ? I18.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (a, k) { return v && v[k] != null ? v[k] : k === 'capIn' ? 'بالشام' : k === 'cap' ? 'الشام' : a; }); }
+  if (I18) { I18.dom(document.body); I18.mount(); }
+  var night = document.querySelector('.night'); if (night) night.setAttribute('aria-label', T('{cap} هلّق'));
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function get() { try { var p = JSON.parse(localStorage.getItem(PKEY) || 'null'); return p && p.name ? p : null; } catch (e) { return null; } }
   function set(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
   function digits(v) { return String(v || '').replace(/\D/g, ''); }
 
-  /* the time in Damascus, as on the home page */
+  /* the time at home, as on the home page */
   var tf = null, df = null;
-  try { tf = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit' }); df = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', weekday: 'long' }); } catch (e) { }
-  function tick() { if (tf) $('#nowText').textContent = 'هلّق بالشام ' + tf.format(new Date()) + '، ' + df.format(new Date()); }
+  try { tf = new Intl.DateTimeFormat(CO.locale, { timeZone: CO.tz, hour: 'numeric', minute: '2-digit' }); df = new Intl.DateTimeFormat(CO.locale, { timeZone: CO.tz, weekday: 'long' }); } catch (e) { }
+  function tick() { if (tf) $('#nowText').textContent = T('هلّق {capIn} {t}، {day}', { t: tf.format(new Date()), day: df.format(new Date()) }); }
   tick(); setInterval(tick, 30000);
 
   /* every sign-in lands in Wassel's list of customers (Firebase), one record per WhatsApp number */
@@ -251,18 +264,20 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
     $('#memberView').hidden = !p;
     if (!p) return;
     var first = p.name.trim().split(/\s+/)[0];
-    document.title = 'حسابك | وصّل لأهلك';
-    $('#hiTitle').textContent = 'أهلا ' + first;
+    document.title = T('حسابك') + ' | وصّل لأهلك';
+    $('#hiTitle').textContent = T('أهلا {name}', { name: first });
     $('#hiAv').textContent = first.charAt(0);
     $('#hiName').textContent = p.name;
     $('#hiPhone').textContent = p.phone;
-    var fam = p.family || [], orders = p.orders || [];
-    $('#famList').innerHTML = fam.map(function (m) { return '<li><div>' + esc(REL[m.rel] || '') + ' <span>' + esc(m.rName) + '</span></div><span>' + esc(m.rArea || '') + '</span></li>'; }).join('');
+    var fam = p.family || [], orders = p.orders || [], BYC = (I18 && I18.byCode) || {};
+    /* the family in every country, each with its flag when it isn't this one */
+    function flag(cc) { cc = BYC[cc] ? cc : 'sy'; return cc === CO.code ? '' : '<img class="mini-flag" src="flags/' + cc + '.svg" alt="' + esc(BYC[cc] ? BYC[cc].name : '') + '" width="20" height="15"> '; }
+    $('#famList').innerHTML = fam.map(function (m) { return '<li><div>' + flag(m.cc) + esc(REL[m.rel] ? T(REL[m.rel]) : '') + ' <span>' + esc(m.rName) + '</span></div><span>' + esc(m.rArea || '') + '</span></li>'; }).join('');
     $('#famEmpty').hidden = fam.length > 0;
-    var dfmt = null; try { dfmt = new Intl.DateTimeFormat('ar-SY', { day: 'numeric', month: 'long' }); } catch (e) { }
+    var dfmt = null; try { dfmt = new Intl.DateTimeFormat(CO.locale, { day: 'numeric', month: 'long' }); } catch (e) { }
     $('#orderList').innerHTML = orders.map(function (o) {
-      var tk = /^[A-Za-z0-9_-]{22}$/.test(o.tk || '') ? o.tk : '';
-      return '<li><div><b dir="ltr">' + esc(o.code) + '</b> <span>' + esc((REL[o.rel] ? 'ل' + REL[o.rel] : '')) + (dfmt ? '، ' + dfmt.format(new Date(o.at)) : '') + '</span></div><div class="ord-end"><b dir="ltr">$' + esc(o.total || o.amount) + '</b>' + (tk ? '<a href="track.html#' + tk + '">تابع</a>' : '') + '</div></li>';
+      var tk = /^[A-Za-z0-9_-]{22}$/.test(o.tk || '') ? o.tk : '', cc = BYC[o.cc] ? o.cc : 'sy';
+      return '<li><div>' + flag(o.cc) + '<b dir="ltr">' + esc(o.code) + '</b> <span>' + esc((REL[o.rel] ? T('ل' + REL[o.rel]) : '')) + (dfmt ? '، ' + dfmt.format(new Date(o.at)) : '') + '</span></div><div class="ord-end"><b dir="ltr">$' + esc(o.total || o.amount) + '</b>' + (tk ? '<a href="track.html?c=' + cc + '#' + tk + '">' + T('تابع') + '</a>' : '') + '</div></li>';
     }).join('');
     $('#orderEmpty').hidden = orders.length > 0;
   }
@@ -271,21 +286,21 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
     e.preventDefault();
     var name = $('#name').value.trim(), phone = $('#phone').value.trim(), ok = true;
     setErr('name', ''); setErr('phone', '');
-    if (name.length < 2) { setErr('name', 'اكتب اسمك، منستعمله بالطلب وبالكرت.'); ok = false; }
-    if (digits(phone).length < 8) { setErr('phone', 'اكتب رقم الواتساب مع رمز البلد، مثلاً ‎+49 151 2345678'); ok = false; }
+    if (name.length < 2) { setErr('name', T('اكتب اسمك، منستعمله بالطلب وبالكرت.')); ok = false; }
+    if (digits(phone).length < 8) { setErr('phone', T('اكتب رقم الواتساب مع رمز البلد، مثلاً {ex}', { ex: '‎+49 151 2345678' })); ok = false; }
     if (!ok) { (name.length < 2 ? $('#name') : $('#phone')).focus(); return; }
     var old = get(), p = old && digits(old.phone) === digits(phone) ? old : { family: [], orders: [] };
     p.name = name; p.phone = phone; p.since = p.since || Date.now();
-    if (!set(p)) { setErr('phone', 'ما قدرنا نحفظ معلوماتك على هالجهاز. فيك تكمّل كضيف.'); return; }
-    var btn = this.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'لحظة…';
+    if (!set(p)) { setErr('phone', T('ما قدرنا نحفظ معلوماتك على هالجهاز. فيك تكمّل كضيف.')); return; }
+    var btn = this.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = T('لحظة…');
     notifySignin(p).then(function () { location.href = 'index.html?welcome=1#build'; });
   });
 
   var armed = false, armTimer;
   $('#logout').addEventListener('click', function () {
-    if (!armed) { armed = true; this.textContent = 'متأكد؟ اكبس كمان مرة لنمسح معلوماتك'; var b = this; clearTimeout(armTimer); armTimer = setTimeout(function () { armed = false; b.textContent = 'اطلع وامسح معلوماتي من هالجهاز'; }, 5000); return; }
+    if (!armed) { armed = true; this.textContent = T('متأكد؟ اكبس كمان مرة لنمسح معلوماتك'); var b = this; clearTimeout(armTimer); armTimer = setTimeout(function () { armed = false; b.textContent = T('اطلع وامسح معلوماتي من هالجهاز'); }, 5000); return; }
     try { localStorage.removeItem(PKEY); localStorage.removeItem('wassel-tracks'); } catch (e) { }
-    armed = false; this.textContent = 'اطلع وامسح معلوماتي من هالجهاز';
+    armed = false; this.textContent = T('اطلع وامسح معلوماتي من هالجهاز');
     show(); $('#name').focus();
   });
 
@@ -307,6 +322,7 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
   }
   bindTheme();
   show();
+  if (I18) I18.ready();
 })();
 </script>
 </body>

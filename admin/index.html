@@ -86,6 +86,8 @@ button,input,select,textarea{font-family:inherit}
 .filter[aria-pressed="true"] b{background:rgba(251,246,238,.18);color:var(--stone)}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .search{position:relative}
+.ctry-filter{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+.cflag{width:20px;height:15px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);object-fit:cover}
 .search input{min-height:42px;width:260px;max-width:100%;padding:0 40px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;color:var(--coffee)}
 .search input:focus{outline:none;border-color:var(--pomegranate)}
 .search svg{position:absolute;top:11px;right:14px;width:18px;height:18px;color:var(--ink-2)}
@@ -318,6 +320,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 <div class="toolbar">
 <div class="filters" role="group" aria-label="فلتر حسب الحالة" id="filters"></div>
 <div class="tools">
+<label class="sr-only" for="ctryFilter">البلد</label><select id="ctryFilter" class="ctry-filter"><option value="">كل البلاد</option></select>
 <div class="search"><label class="sr-only" for="q">دوّر على طلب</label><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="دوّر بالرقم، الاسم، الموبايل أو المنطقة"></div>
 <button type="button" class="btn btn-line" id="copyTable"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نزّل Excel</button><button type="button" class="btn btn-line" id="peopleBtn">المسجّلين</button><button type="button" class="btn btn-line" id="alertBtn"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>تنبيه الطلبات</button><button type="button" class="btn btn-line" id="backupBtn" disabled><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نسخة احتياطية</button><label class="btn btn-ghost" id="restoreLbl">استرجع من نسخة<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
 </div>
@@ -361,6 +364,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 <div class="field"><label for="nRRel">القرابة</label><input id="nRRel" placeholder="أمي، أبوي…"></div>
 <div class="field"><label for="nRPhone">الموبايل</label><input id="nRPhone" type="tel" dir="ltr"></div>
 <div class="field"><label for="nRArea">المنطقة</label><input id="nRArea"></div>
+<div class="field"><label for="nCountry">البلد</label><select id="nCountry"><option value="sy">سوريا</option><option value="lb">لبنان</option><option value="jo">الأردن</option><option value="ps">فلسطين</option><option value="eg">مصر</option><option value="sd">السودان</option><option value="iq">العراق</option><option value="sa">السعودية</option><option value="kw">الكويت</option><option value="ae">الإمارات</option><option value="qa">قطر</option><option value="bh">البحرين</option><option value="om">عُمان</option><option value="ye">اليمن</option><option value="ly">ليبيا</option><option value="tn">تونس</option><option value="dz">الجزائر</option><option value="ma">المغرب</option><option value="mr">موريتانيا</option><option value="so">الصومال</option><option value="dj">جيبوتي</option><option value="km">جزر القمر</option></select></div>
 </div>
 <div class="field"><label for="nRAddr">العنوان</label><input id="nRAddr"></div>
 <div class="field"><label for="nRTime">أحسن وقت</label><input id="nRTime"></div>
@@ -670,7 +674,21 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   function newCode() { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '', r = new Uint32Array(4); try { crypto.getRandomValues(r); } catch (e) { for (var k = 0; k < 4; k++) r[k] = Math.floor(Math.random() * 4294967295); } for (var i = 0; i < 4; i++) s += A[r[i] % A.length]; return 'W-' + s; }
   /* 16 random bytes: the key to an order's tracking page */
   function newToken() { var b = new Uint8Array(16), s = ''; try { crypto.getRandomValues(b); } catch (e) { for (var k = 0; k < 16; k++) b[k] = Math.floor(Math.random() * 256); } for (var i = 0; i < 16; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-  function trackLink(o) { return o && /^[A-Za-z0-9_-]{22}$/.test(o.track || '') ? SITE_URL + 'track.html#' + o.track : ''; }
+  /* the 22 countries the site serves; an order without one is from before (Syria) */
+  var CTRY = {"sy": "سوريا", "lb": "لبنان", "jo": "الأردن", "ps": "فلسطين", "eg": "مصر", "sd": "السودان", "iq": "العراق", "sa": "السعودية", "kw": "الكويت", "ae": "الإمارات", "qa": "قطر", "bh": "البحرين", "om": "عُمان", "ye": "اليمن", "ly": "ليبيا", "tn": "تونس", "dz": "الجزائر", "ma": "المغرب", "mr": "موريتانيا", "so": "الصومال", "dj": "جيبوتي", "km": "جزر القمر"};
+  /* no country on the order (an old page, an edited message): the recipient's dialling code tells it */
+  var DIAL = {"963": "sy", "961": "lb", "962": "jo", "970": "ps", "20": "eg", "249": "sd", "964": "iq", "966": "sa", "965": "kw", "971": "ae", "974": "qa", "973": "bh", "968": "om", "967": "ye", "218": "ly", "216": "tn", "213": "dz", "212": "ma", "222": "mr", "252": "so", "253": "dj", "269": "km"};
+  function ccFromPhone(p) {
+    var d = String(p || '').replace(/[\u0660-\u0669]/g, function (x) { return x.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (x) { return x.charCodeAt(0) - 0x6F0; }).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+    var intl = /^\s*(\+|00)/.test(d); d = d.replace(/\D/g, '').replace(/^00/, '');
+    if (!intl) return '';
+    for (var n = 3; n >= 1; n--) { var c = DIAL[d.slice(0, n)]; if (c) return c; }
+    return '';
+  }
+  function ccOf(o) { return o && CTRY[o.country] ? o.country : (o && ccFromPhone((o.recipient || {}).phone)) || 'sy'; }
+  function flagImg(cc, w) { return '<img class="cflag" src="../flags/' + cc + '.svg" alt="' + CTRY[cc] + '" title="' + CTRY[cc] + '" width="' + (w || 20) + '" height="' + Math.round((w || 20) * .75) + '">'; }
+  /* the customer's tracking page, in the customer's own country and dialect */
+  function trackLink(o) { return o && /^[A-Za-z0-9_-]{22}$/.test(o.track || '') ? SITE_URL + 'track.html?c=' + ccOf(o) + '#' + o.track : ''; }
   function byId(id) { for (var i = 0; i < orders.length; i++) if (orders[i].id === id) return orders[i]; return null; }
 
 
@@ -693,6 +711,9 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     'امي': ['أمك', 'f'], 'ماما': ['ماما', 'f'], 'ستي': ['ستّك', 'f'], 'تيتا': ['تيتا', 'f'], 'اختي': ['أختك', 'f'], 'خالتي': ['خالتك', 'f'], 'عمتي': ['عمّتك', 'f'], 'بنتي': ['بنتك', 'f'], 'مرتي': ['مرتك', 'f'], 'زوجتي': ['زوجتك', 'f'],
     'ابوي': ['أبوك', 'm'], 'بابا': ['بابا', 'm'], 'جدي': ['جدّك', 'm'], 'اخوي': ['أخوك', 'm'], 'خالي': ['خالك', 'm'], 'عمي': ['عمّك', 'm'], 'ابني': ['ابنك', 'm'], 'جوزي': ['جوزك', 'm'], 'زوجي': ['زوجك', 'm']
   };
+  /* the same relations as written in every dialect the site speaks */
+  var REL_ALIAS = {"أبي": "ابوي", "أخويا": "اخوي", "أخي": "اخوي", "إختي": "اختي", "إمّي": "امي", "ابّاي": "ابوي", "بابا": "ابوي", "بوي": "ابوي", "بيّي": "ابوي", "تيتا": "ستي", "جدتي": "ستي", "جدو": "جدي", "جدّتي": "ستي", "جدّو": "جدي", "حبوبتي": "ستي", "حنّا": "ستي", "حنّي": "ستي", "ختي": "اختي", "خوي": "اخوي", "خويا": "اخوي", "خيّي": "اخوي", "سيدي": "جدي", "ماما": "امي"};
+  Object.keys(REL_ALIAS).forEach(function (a) { var k = relKey(a); if (!REL[k] && REL[REL_ALIAS[a]]) REL[k] = REL[REL_ALIAS[a]]; });
   function relOf(o) { return REL[relKey((o.recipient || {}).rel)] || null; }
   function genderOf(o) {
     var rr = relOf(o); if (rr) return rr[1];
@@ -704,8 +725,18 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   function g(o, f, m, p) { var x = genderOf(o); return x === 'f' ? f : x === 'm' ? m : p; }
   function yourRel(o) { var rr = relOf(o), r = o.recipient || {}; return rr ? rr[0] : (r.name || 'أهلك'); }
   function lam(w) { w = String(w || '').trim(); return /^ال/.test(w) ? 'ل' + w.slice(1) : 'ل' + w; }
-  function intlPhone(p) {
-    var d = digits(normDigits(p));
+  /* a number for wa.me and for calling: with + or 00 it is international already; a family's number written the local
+     way gets the code of the order's country (Syria as before: 09… and 9…) */
+  var DIALC = {}; Object.keys(DIAL).forEach(function (k) { DIALC[DIAL[k]] = k; });
+  function intlPhone(p, cc) {
+    var raw = normDigits(p).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ''), d = digits(raw);
+    if (!d || /^\s*(\+|00)/.test(raw)) return d;
+    var k = cc && cc !== 'sy' ? DIALC[cc] : '';
+    if (k) {
+      if (d.indexOf(k) === 0 && d.length >= k.length + 7) return d;
+      if (/^0[1-9]/.test(d)) return k + d.slice(1);
+      return d.length >= 6 && d.length <= 10 ? k + d : d;
+    }
     if (/^09\d{8}$/.test(d)) d = '963' + d.slice(1);
     else if (/^9\d{8}$/.test(d)) d = '963' + d;
     return d;
@@ -752,7 +783,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   }
   function famCard(o) {
     var f = famOf(o), r = o.recipient || {}, s = o.sender || {}, F = FAM[f.state], dis = canWrite ? '' : ' disabled';
-    var rp = intlPhone(r.phone), sp = intlPhone(s.phone), ask = askMsg(o), tell = tellMsg(o);
+    var rp = intlPhone(r.phone, ccOf(o)), sp = intlPhone(s.phone), ask = askMsg(o), tell = tellMsg(o);
     var answered = ANSWERS.indexOf(f.state) > -1;
     var told = f.toldAt && (!f.answeredAt || f.toldAt >= f.answeredAt);
     var sh = famShort(o);
@@ -839,12 +870,17 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   }
 
   /* ---------- parsing a WhatsApp order ---------- */
+  var LABELS = {"رقم الطلب": ["نمرة الطلب", "نومرو الطلب", "نيمرو الطلب"], "البلد": ["البلاد"], "المبلغ للتسوّق": ["الدراهم تاع القضيان", "الفلوس ديال التقدية", "الفلوس متاع القضية", "مبلغ التسوّق"], "رسوم الخدمة والتوصيل": [], "شو نشتري": ["آش نشريو", "إيش نشتري", "شن نشروا", "شنشتري", "شنهو نشريو", "ماذا نشتري", "نشتري إيه", "نشتري شنو", "واش نشريو"], "ملاحظات": [], "المحلات": [], "إذا ضل شي من المبلغ": ["إذا بقات حاجة من الدراهم", "إذا بقى شي من المبلغ", "إذا بقي شي من المبلغ", "إذا تبقّى شي من المبلغ", "إذا ضل إشي من المبلغ", "إلا بقا شي حاجة من الفلوس", "إلا بقى شي من المبلغ", "إن بقي شيء من المبلغ", "كان فضل شي من الفلوس", "لو فضل حاجة من المبلغ", "لو قعد شي من المبلغ"], "المستلم": [], "الموبايل": ["التلفون", "التليفون", "التيليفون", "الجوال", "الهاتف"], "المنطقة": [], "العنوان": [], "أحسن وقت": ["أحسن زمن", "أفضل وقت", "أنسب وقت"], "رسالة الكرت": ["الرسالة تاع الكارط", "الرسالة ديال الكارط", "الرسالة متاع الكارطة"], "من": ["من عند"]};
   function parseOrder(text) {
     var t = normDigits(text).replace(/\r/g, '').replace(/‏|‎/g, '');
     var lines = t.split('\n').map(function (l) { return l.trim(); });
+    /* the message is in the customer's dialect: each label also in the way every other dialect writes it */
     function get(label) {
-      var re = new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:：]\\s*(.*)$');
-      for (var i = 0; i < lines.length; i++) { var m = lines[i].match(re); if (m) return m[1].trim(); }
+      var names = [label].concat(LABELS[label] || []);
+      for (var k = 0; k < names.length; k++) {
+        var re = new RegExp('^' + names[k].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:：]\\s*(.*)$');
+        for (var i = 0; i < lines.length; i++) { var m = lines[i].match(re); if (m) return m[1].trim(); }
+      }
       return '';
     }
     var o = { split: [] };
@@ -852,7 +888,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     o.code = cm ? cm[0].toUpperCase() : '';
     o.budget = money(get('المبلغ للتسوّق'));
     o.fee = money(get('رسوم الخدمة والتوصيل'));
-    var si = -1; for (var i = 0; i < lines.length; i++) if (/^شو نشتري/.test(lines[i])) { si = i; break; }
+    var buys = ['شو نشتري'].concat(LABELS['شو نشتري'] || []);
+    var si = -1; for (var i = 0; i < lines.length; i++) if (buys.some(function (b) { return lines[i].indexOf(b) === 0; })) { si = i; break; }
     if (si > -1) for (var j = si + 1; j < lines.length && /^[-•]/.test(lines[j]); j++) {
       var mm = lines[j].replace(/^[-•]\s*/, '').match(/^(.+?)\s*[:：]\s*\$?\s*(\d+(?:\.\d+)?)/);
       if (mm) o.split.push({ cat: mm[1].trim(), amount: +mm[2] });
@@ -866,6 +903,10 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     if (!o.rRel) { var fm = (lines[0] || '').match(/طلب\s+ل(.+)$/); if (fm) o.rRel = fm[1].trim(); }
     o.rPhone = get('الموبايل'); o.rArea = get('المنطقة'); o.rAddr = get('العنوان'); o.rTime = get('أحسن وقت');
     o.card = get('رسالة الكرت'); o.sName = get('من');
+    var nm = function (x) { return String(x || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/^ال/, '').trim(); };
+    var cn = nm(get('البلد')); o.country = ''; Object.keys(CTRY).forEach(function (c) { if (cn && nm(CTRY[c]) === cn) o.country = c; });
+    if (!o.country) { var tc = (text.match(/track\.html\?c=([a-z]{2})#/) || [])[1]; if (tc && CTRY[tc]) o.country = tc; }
+    if (!o.country) o.country = ccFromPhone(o.rPhone);
     return o;
   }
 
@@ -888,6 +929,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     set('nSplit', o.split.map(function (s) { return s.cat + ': ' + s.amount; }).join('\n'));
     set('nNotes', o.notes); set('nShops', o.shops); set('nLeft', o.leftover); set('nRName', o.rName); set('nRRel', o.rRel); set('nRPhone', o.rPhone);
     set('nRArea', o.rArea); set('nRAddr', o.rAddr); set('nRTime', o.rTime); set('nCard', o.card); set('nSName', o.sName);
+    if (o.country) $('#nCountry').value = o.country;
     var got = [o.code, o.budget, o.rName, o.rPhone].filter(function (x) { return x != null && x !== ''; }).length;
     $('#newErr').textContent = '';
     $('#parseMsg').textContent = got >= 3 ? 'تعبّت التفاصيل. راجعها واحفظ.' : 'ما قدرنا نقرأ كل شي، كمّل الناقص بإيدك.';
@@ -907,7 +949,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       card: v('nCard'), sender: { name: v('nSName'), phone: v('nSPhone') },
       spent: null, internal: '', photos: { receipt: null, delivery: null },
       history: [{ status: 'new', at: now, by: meId || null }],
-      track: (($('#paste').value.match(/track\.html#([A-Za-z0-9_-]{22})/) || [])[1]) || newToken(),
+      track: (($('#paste').value.match(/track\.html(?:\?c=[a-z]{2})?#([A-Za-z0-9_-]{22})/) || [])[1]) || newToken(), country: $('#nCountry').value || 'sy',
       source: $('#paste').value.trim() ? 'whatsapp' : 'manual',
       demo: code === 'W-DEMO'
     };
@@ -951,12 +993,14 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   }
   function visible() {
     var q = query.trim().toLowerCase(), qd = digits(q);
+    var cf = ($('#ctryFilter') || {}).value || '';
     return orders.filter(function (o) {
+      if (cf && ccOf(o) !== cf) return false;
       if (filter === 'archived') { if (!o.archived) return false; }
       else if (o.archived || (filter !== 'all' && o.status !== filter)) return false;
       if (!q) return true;
       var r = o.recipient || {}, s = o.sender || {};
-      var hay = [o.code, r.name, r.area, r.rel, s.name].join(' ').toLowerCase();
+      var hay = [o.code, r.name, r.area, r.rel, s.name, CTRY[ccOf(o)]].join(' ').toLowerCase();
       return hay.indexOf(q) > -1 || (qd.length >= 3 && (digits(r.phone).indexOf(qd) > -1 || digits(s.phone).indexOf(qd) > -1));
     });
   }
@@ -965,7 +1009,15 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     var cls = +o.spent > +o.budget ? 'spent-over' : 'spent-ok';
     return '<span class="r-spent num ' + cls + '">' + usd(o.spent) + '</span>';
   }
+  function renderCtry() {
+    var sel = $('#ctryFilter'); if (!sel) return;
+    var have = {}; orders.forEach(function (o) { have[ccOf(o)] = (have[ccOf(o)] || 0) + 1; });
+    var cur = sel.value, opts = '<option value="">كل البلاد</option>' + Object.keys(CTRY).filter(function (c) { return have[c]; }).map(function (c) { return '<option value="' + c + '">' + CTRY[c] + ' (' + have[c] + ')</option>'; }).join('');
+    if (sel.getAttribute('data-o') !== opts) { sel.innerHTML = opts; sel.setAttribute('data-o', opts); sel.value = have[cur] ? cur : ''; }
+    sel.hidden = Object.keys(have).length < 2 && !cur;
+  }
   function renderList() {
+    renderCtry();
     var list = visible();
     var empty = live().length === 0 && filter === 'all' && !query.trim();
     $('#empty').hidden = !empty && list.length > 0;
@@ -977,7 +1029,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       return '<li class="row"><button type="button" class="row-btn" data-open="' + esc(o.id) + '">' +
         '<span class="r-code"><bdi>' + esc(o.id) + '</bdi></span>' +
         '<span class="r-main"><b>' + esc(r.name || 'بلا اسم') + (o.demo ? '<span class="demo">مثال</span>' : '') + '</b><span>' + esc(r.rel || '') + (o.sender && o.sender.name ? '، من ' + esc(o.sender.name) : '') + '</span>' + famTag(o) + payTag(o) + '</span>' +
-        '<span class="r-area">' + esc(r.area || '—') + '</span>' +
+        '<span class="r-area">' + flagImg(ccOf(o)) + ' ' + esc(r.area || '—') + '</span>' +
         '<span class="r-amt num">' + usd(o.budget) + '</span>' + spentCell(o) +
         '<span class="pill st-' + st.id + '">' + st.label + '</span>' +
         '<span class="r-date">' + esc(when(o.createdAt)) + '</span></button>' +
@@ -1056,7 +1108,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       '<div class="card"><h3>الصور</h3><div class="photos">' + photoBox(o, 'receipt', 'صورة الفاتورة') + photoBox(o, 'delivery', 'صورة التسليم') + '</div>' + (!assets ? '<p class="note">رفع الصور بيشتغل لصاحب اللوحة وللمحرّرين.</p>' : '') + '</div>' +
       '<div class="card"><h3>التوصيل</h3><dl class="kv"><dt>المستلم</dt><dd>' + esc(r.name || '—') + (r.rel ? ' (' + esc(r.rel) + ')' : '') + '</dd>' +
       '<dt>الموبايل</dt><dd><span class="inline"><bdi>' + esc(r.phone || '—') + '</bdi>' + (r.phone ? '<button type="button" class="btn btn-ghost" style="min-height:36px;padding:0 12px" data-copy="' + esc(r.phone) + '">انسخ</button>' : '') + '</span></dd>' +
-      '<dt>المنطقة</dt><dd>' + esc(r.area || '—') + '</dd><dt>العنوان</dt><dd>' + esc(r.addr || '—') + '</dd><dt>أحسن وقت</dt><dd>' + esc(r.time || '—') + '</dd></dl></div>' +
+      '<dt>البلد</dt><dd>' + flagImg(ccOf(o), 22) + ' ' + esc(CTRY[ccOf(o)]) + '</dd><dt>المنطقة</dt><dd>' + esc(r.area || '—') + '</dd><dt>العنوان</dt><dd>' + esc(r.addr || '—') + '</dd><dt>أحسن وقت</dt><dd>' + esc(r.time || '—') + '</dd></dl></div>' +
       (o.card ? '<div class="card"><h3>الكرت</h3><p class="cardmsg">' + esc(o.card) + '</p><button type="button" class="btn btn-ghost" style="align-self:flex-start" data-copy="' + esc(o.card) + '"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>انسخ نص الكرت</button></div>' : '') +
       '<div class="card"><h3>الزبون</h3><dl class="kv"><dt>الاسم</dt><dd>' + esc(s.name || '—') + '</dd></dl>' +
       '<div class="field"><label for="oSPhone">واتساب الزبون</label><input id="oSPhone" type="tel" dir="ltr" placeholder="مثلاً +49 151 …" value="' + esc(s.phone || '') + '"' + (canWrite ? '' : ' disabled') + '></div></div>' +
@@ -1206,7 +1258,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       code: o.id, status: st, fam: FAM[f.state] ? f.state : '', when: f.state === 'ok' || f.state === 'later' ? String(f.when || '') : '',
       paid: !!p.paid, pay: p.paid ? '' : payLinkOf(o),
       budget: n(o.budget), fee: n(o.fee), total: n(o.total), spent: n(o.spent),
-      left: String(o.leftover || ''), rel: String(r.rel || ''), steps: steps,
+      left: String(o.leftover || ''), rel: String(r.rel || ''), steps: steps, cc: ccOf(o),
       photos: { receipt: (o.photos && o.photos.receipt) || null, delivery: (o.photos && o.photos.delivery) || null },
       createdAt: o.createdAt || ''
     };
@@ -1293,15 +1345,15 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       });
     }).catch(function () { toast('ما قدرنا نجهّز النسخة. جرّب كمان مرة.'); }).then(function () { btn.disabled = false; });
   }
-  var XL_HEAD = ['رقم الطلب', 'التاريخ', 'الحالة', 'الأهل', 'الدفع', 'الزبون', 'واتساب الزبون', 'المستلم', 'القرابة', 'موبايل المستلم', 'المنطقة', 'العنوان', 'أحسن وقت',
+  var XL_HEAD = ['رقم الطلب', 'التاريخ', 'الحالة', 'الأهل', 'الدفع', 'الزبون', 'واتساب الزبون', 'المستلم', 'القرابة', 'موبايل المستلم', 'البلد', 'المنطقة', 'العنوان', 'أحسن وقت',
     'المبلغ $', 'الرسوم $', 'المجموع $', 'المصروف $', 'شو نشتري', 'المحلات', 'ملاحظات الزبون', 'إذا ضل شي', 'رسالة الكرت', 'ملاحظات داخلية', 'المصدر', 'الأرشيف', 'آخر تعديل', 'رابط التتبّع'];
-  var XL_W = [11, 17, 12, 22, 9, 16, 18, 16, 10, 18, 14, 28, 12, 10, 10, 11, 11, 30, 22, 30, 20, 30, 26, 13, 10, 17, 44];
+  var XL_W = [11, 17, 12, 22, 9, 16, 18, 16, 10, 18, 11, 14, 28, 12, 10, 10, 11, 11, 30, 22, 30, 20, 30, 26, 13, 10, 17, 44];
   var SRC = { site: 'الموقع', whatsapp: 'رسالة واتساب', manual: 'باليد' };
   function xd(iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d.getTime()) ? '' : d; }
   function xn(v) { return v == null || v === '' || isNaN(v) ? '' : +v; }
   function xlRow(o) {
     var r = o.recipient || {}, s = o.sender || {};
-    return [o.id, xd(o.createdAt), stOf(o.status).label, famText(o), payOf(o).paid ? 'مدفوع' : '', s.name, s.phone, r.name, r.rel, r.phone, r.area, r.addr, r.time,
+    return [o.id, xd(o.createdAt), stOf(o.status).label, famText(o), payOf(o).paid ? 'مدفوع' : '', s.name, s.phone, r.name, r.rel, r.phone, CTRY[ccOf(o)], r.area, r.addr, r.time,
       xn(o.budget), xn(o.fee), xn(o.total), xn(o.spent), (o.split || []).map(function (x) { return x.cat + ' $' + x.amount; }).join('، '),
       o.shops, o.notes, o.leftover, o.card, o.internal, SRC[o.source] || '', o.archived ? 'بالأرشيف' : '', xd(o.updatedAt), trackLink(o)];
   }
@@ -1388,6 +1440,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     $('#parseBtn').addEventListener('click', fillFromPaste);
     $('#newForm').addEventListener('submit', saveNew);
     $('#q').addEventListener('input', function () { query = this.value; renderList(); });
+    $('#ctryFilter').addEventListener('change', function () { renderList(); });
     $('#copyTable').addEventListener('click', exportTable);
     $('#backupBtn').addEventListener('click', backup);
     $('#restoreFile').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; restoreFrom(f); });
