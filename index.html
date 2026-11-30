@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('wassel-theme');}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}r.setAttribute('data-theme',t);})();</script>
-<script>(function(){var r=document.documentElement;try{if(!sessionStorage.getItem('wassel-door')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('door-on');setTimeout(function(){r.classList.remove('door-on');},7000);}}catch(e){}})();</script>
+<script>(function(){var r=document.documentElement;try{if(!sessionStorage.getItem('wassel-door')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('door-on');setTimeout(function(){r.classList.remove('door-on');},8000);}}catch(e){}})();</script>
 <style>
 :root{
   /* Layout idea: the page opens on the sky over Damascus as it is this minute, painted from the real sun and moon; then the Friday call; then the shop counter.
@@ -512,17 +512,19 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
 html.door-on{overflow:hidden}
 html.door-on .door-intro{display:flex}
 .door-intro{position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:24px;
-  background:radial-gradient(130% 95% at 50% 38%,#F7F0E2 0%,#ECDFC8 55%,#DCCAAC 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .75s ease .35s}
-html[data-theme="dark"] .door-intro{background:radial-gradient(130% 95% at 50% 38%,#3A2C24 0%,#241A15 60%,#15100D 100%)}
-.door-scene{position:relative;width:min(80vw,46vh,420px);aspect-ratio:100/110;perspective:1100px;perspective-origin:50% 62%;transform-origin:50% 63%;transition:transform 1.15s cubic-bezier(.55,0,.35,1)}
+  background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .7s ease .5s}
+.door-wall .w0{stop-color:#F7F0E2}.door-wall .w1{stop-color:#ECDFC8}.door-wall .w2{stop-color:#D6C3A4}
+html[data-theme="dark"] .door-wall .w0{stop-color:#3A2C24}html[data-theme="dark"] .door-wall .w1{stop-color:#241A15}html[data-theme="dark"] .door-wall .w2{stop-color:#120D0B}
+.door-hi,.door-tip{position:relative;z-index:1}
+.door-scene{position:relative;width:min(80vw,46vh,420px);aspect-ratio:100/110;perspective:1100px;perspective-origin:50% 62%;transform-origin:50% 64%;transition:transform 1.3s cubic-bezier(.6,0,.3,1)}
 .door-scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.leaf{position:absolute;top:15.4545%;height:75.4545%;width:29%;transition:transform 1.3s cubic-bezier(.5,.05,.25,1);will-change:transform}
+.leaf{position:absolute;top:15.4545%;height:75.4545%;width:29%;transition:transform 1.45s cubic-bezier(.5,.05,.25,1);will-change:transform}
 .leaf svg{display:block;width:100%;height:100%}
 .leaf-l{left:21%;transform-origin:0 50%}
 .leaf-r{left:50%;transform-origin:100% 50%}
 .door-intro.open .leaf-l{transform:rotateY(104deg)}
 .door-intro.open .leaf-r{transform:rotateY(-104deg)}
-.door-intro.enter .door-scene{transform:scale(7.5)}
+.door-intro.enter .door-scene{transform:scale(9)}
 .door-intro.enter{opacity:0;pointer-events:none}
 .door-hi{margin:0;font-family:var(--font-hand);font-size:clamp(26px,4.6vh,40px);line-height:1.2;color:#2B1E1A;text-align:center;transition:opacity .4s}
 .door-tip{margin:-6px 0 0;font-size:14px;color:#6B5A4C;text-align:center;transition:opacity .4s}
@@ -544,11 +546,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <a class="skip" href="#main">تخطّى للمحتوى</a>
 <div class="door-intro" id="doorIntro" aria-hidden="true">
 <div class="door-scene" id="doorScene">
-<svg viewBox="10 8 100 110" aria-hidden="true"><defs><radialGradient id="dlight" cx="50%" cy="78%" r="75%"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#F4CF7E"/><stop offset="1" stop-color="#C99A4E"/></radialGradient></defs>
-<path d="M31,108 V54 A29,29 0 0,1 89,54 V108 Z" fill="url(#dlight)"/>
-<g fill="#0F5C3C" opacity=".55"><ellipse cx="60" cy="104" rx="15" ry="3.4"/><rect x="58.6" y="92" width="2.8" height="11"/><ellipse cx="60" cy="92" rx="6" ry="1.6"/></g>
-<g fill="#3E7A4C" opacity=".45"><circle cx="40" cy="70" r="7"/><circle cx="46" cy="64" r="6"/><circle cx="80" cy="72" r="7.5"/><circle cx="74" cy="65" r="5.5"/></g>
-<g fill="#E9B44C" opacity=".8"><circle cx="41" cy="71" r="1.2"/><circle cx="45" cy="66" r="1.1"/><circle cx="79" cy="70" r="1.2"/><circle cx="76" cy="66" r="1.1"/></g>
+<svg class="door-wall" viewBox="10 8 100 110" aria-hidden="true"><defs><radialGradient id="wallg" gradientUnits="userSpaceOnUse" cx="60" cy="50" r="190"><stop offset="0" class="w0"/><stop offset=".4" class="w1"/><stop offset="1" class="w2"/></radialGradient></defs>
+<path fill="url(#wallg)" fill-rule="evenodd" d="M-4000,-4000 H4000 V4000 H-4000 Z M31.5,107.5 V54 A28.5,28.5 0 0,1 88.5,54 V107.5 Z"/>
 </svg>
 <div class="leaf leaf-r"><svg viewBox="60 25 29 83" preserveAspectRatio="none" aria-hidden="true"><path d="M60,108 V25 A29,29 0 0,1 89,54 V108 Z" fill="#0F5C3C"/><path d="M63.5,104 V30.8 A25.5,25.5 0 0,1 85.5,56 V104 Z" fill="none" stroke="#0A4430" stroke-width="1.1"/><path d="M63.5,104 V30.8 A25.5,25.5 0 0,1 85.5,56 V104 Z" fill="none" stroke="#2E7D52" stroke-width=".5" transform="translate(.6 .6)"/><circle cx="67.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="74.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="81.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="67.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="74.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="81.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="67.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="74.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="81.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="67.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="74.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="81.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="66.5" cy="82" r="3.1" fill="none" stroke="#D8A84A" stroke-width="1.7"/><circle cx="66.5" cy="78.6" r="1" fill="#D8A84A"/></svg></div>
 <div class="leaf leaf-l"><svg viewBox="31 25 29 83" preserveAspectRatio="none" aria-hidden="true"><path d="M31,108 V54 A29,29 0 0,1 60,25 V108 Z" fill="#0F5C3C"/><path d="M34.5,104 V56 A25.5,25.5 0 0,1 56.5,30.8 V104 Z" fill="none" stroke="#0A4430" stroke-width="1.1"/><path d="M34.5,104 V56 A25.5,25.5 0 0,1 56.5,30.8 V104 Z" fill="none" stroke="#2E7D52" stroke-width=".5" transform="translate(.6 .6)"/><circle cx="38.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="45.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="52.5" cy="62" r=".9" fill="#D8A84A"/><circle cx="38.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="45.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="52.5" cy="70" r=".9" fill="#D8A84A"/><circle cx="38.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="45.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="52.5" cy="94" r=".9" fill="#D8A84A"/><circle cx="38.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="45.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="52.5" cy="100" r=".9" fill="#D8A84A"/><circle cx="53.5" cy="82" r="3.1" fill="none" stroke="#D8A84A" stroke-width="1.7"/><circle cx="53.5" cy="78.6" r="1" fill="#D8A84A"/></svg></div>
@@ -558,7 +557,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <rect x="12" y="108" width="96" height="7" rx="1.5" fill="#2C2825"/><g transform="translate(20,16) scale(0.16) rotate(-12)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(26,9.5) scale(0.12) rotate(20)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(97,13) scale(0.15) rotate(8)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g></svg>
 </div>
 <p class="door-hi">أهلا وسهلا، تفضّل</p>
-<p class="door-tip">المس الباب لتفوت مع صوت الشام</p>
+<p class="door-tip">المس الباب لتسمع نافورة أرض الديار</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -602,7 +601,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <a href="#ideas">أفكار جاهزة</a>
 <a href="#faq">أسئلة</a>
 </nav>
-<div class="head-actions"><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت الشام" title="صوت الشام"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
+<div class="head-actions"><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت النافورة" title="صوت النافورة"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
 </div>
 </header>
 
@@ -2509,14 +2508,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 })();
 </script>
 <script>
-/* the way in, and the sound of a Damascene courtyard: a fountain, sparrows, and an oud now and then */
+/* the way in through the logo's door, and the sound of the courtyard fountain */
 (function () {
   'use strict';
   var root = document.documentElement;
 
   /* ---------- the courtyard, made here with Web Audio (no recordings) ---------- */
   var Sound = (function () {
-    var ctx = null, master = null, verb = null, playing = false, timers = [], cache = {}, nodes = [];
+    var ctx = null, master = null, tone = null, verb = null, playing = false, built = false;
     function pref() { try { return localStorage.getItem('wassel-sound') !== 'off'; } catch (e) { return true; } }
     function setPref(v) { try { localStorage.setItem('wassel-sound', v ? 'on' : 'off'); } catch (e) { } }
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -2526,110 +2525,100 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       if (!AC) return null;
       try { ctx = new AC(); } catch (e) { return null; }
       var comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -20; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.3;
+      comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.25;
+      /* the door: closed, it lets only the low part of the water through */
+      tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 16000; tone.Q.value = 0.5;
       master = ctx.createGain(); master.gain.value = 0;
-      master.connect(comp); comp.connect(ctx.destination);
-      /* the courtyard's stone walls */
-      var sr = ctx.sampleRate, n = Math.floor(sr * 2.4), ir = ctx.createBuffer(2, n, sr);
-      for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+      /* the stone walls of the courtyard */
+      var sr = ctx.sampleRate, n = Math.floor(sr * 1.6), ir = ctx.createBuffer(2, n, sr);
+      for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); }
       verb = ctx.createConvolver(); verb.buffer = ir;
-      var wet = ctx.createGain(); wet.gain.value = 0.3; verb.connect(wet); wet.connect(master);
+      var wet = ctx.createGain(); wet.gain.value = 0.22;
+      tone.connect(master); tone.connect(verb); verb.connect(wet); wet.connect(master);
+      master.connect(comp); comp.connect(ctx.destination);
       return ctx;
     }
-    function out(node, pan, send) {
-      var p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-      if (p) { p.pan.value = pan || 0; node.connect(p); node = p; }
-      node.connect(master);
-      if (send) { var s = ctx.createGain(); s.gain.value = send; node.connect(s); s.connect(verb); }
+    /* a loop made of many small sounds written straight into a buffer; each one wraps round the end, so the loop has no seam */
+    function layer(seconds, perSecond, draw) {
+      var sr = ctx.sampleRate, n = Math.floor(sr * seconds), buf = ctx.createBuffer(2, n, sr), L = buf.getChannelData(0), R = buf.getChannelData(1);
+      for (var e = Math.floor(seconds * perSecond); e > 0; e--) draw(Math.floor(Math.random() * n), n, sr, L, R);
+      var peak = 0;
+      for (var i = 0; i < n; i++) { var a = L[i] < 0 ? -L[i] : L[i], b = R[i] < 0 ? -R[i] : R[i]; if (a > peak) peak = a; if (b > peak) peak = b; }
+      if (peak > 0) { var k = 0.9 / peak; for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; } }
+      return buf;
     }
-    function fountain() {
-      var sr = ctx.sampleRate, n = sr * 3, buf = ctx.createBuffer(2, n, sr);
-      for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }
-      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 450;
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.6;
-      var g = ctx.createGain(); g.gain.value = 0.045;
-      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.11; lg.gain.value = 0.012; lfo.connect(lg); lg.connect(g.gain);
-      var lfo2 = ctx.createOscillator(), lg2 = ctx.createGain(); lfo2.frequency.value = 0.07; lg2.gain.value = 220; lfo2.connect(lg2); lg2.connect(bp.frequency);
-      src.connect(hp); hp.connect(bp); bp.connect(g); out(g, 0, 0.5);
-      src.start(); lfo.start(); lfo2.start();
-      nodes.push(src, lfo, lfo2);
+    /* the jet coming down: a drop hitting the water is a tiny burst of noise; most are small, a few splash */
+    function drop(at, n, sr, L, R) {
+      var len = Math.floor(sr * rnd(0.003, 0.014)), amp = 0.05 + 0.9 * Math.pow(Math.random(), 3), pan = Math.random(), fall = 4 / len;
+      for (var i = 0; i < len; i++) { var v = (Math.random() * 2 - 1) * amp * Math.exp(-i * fall), p = (at + i) % n; L[p] += v * (1 - pan * 0.7); R[p] += v * (0.3 + pan * 0.7); }
     }
-    function drop() {
-      var t = ctx.currentTime + 0.02, o = ctx.createOscillator(), g = ctx.createGain(), f = rnd(700, 1900);
-      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * rnd(1.4, 2), t + 0.06);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(rnd(0.012, 0.03), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
-      o.connect(g); out(g, rnd(-0.4, 0.4), 0.8); o.start(t); o.stop(t + 0.12);
-    }
-    function bird() {
-      var t = ctx.currentTime + 0.05, notes = 2 + Math.floor(rnd(0, 4)), base = rnd(2800, 4400), pan = rnd(-0.85, 0.85);
-      for (var k = 0; k < notes; k++) {
-        var o = ctx.createOscillator(), g = ctx.createGain(), st = t + k * rnd(0.08, 0.15), dur = rnd(0.045, 0.1), f0 = base * rnd(0.88, 1.15);
-        o.frequency.setValueAtTime(f0, st); o.frequency.exponentialRampToValueAtTime(f0 * rnd(1.2, 1.6), st + dur * 0.55); o.frequency.exponentialRampToValueAtTime(f0 * rnd(0.8, 0.95), st + dur);
-        g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(rnd(0.008, 0.02), st + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
-        o.connect(g); out(g, pan, 0.6); o.start(st); o.stop(st + dur + 0.02);
+    /* air caught in the basin: a short tone whose pitch rises as the bubble closes */
+    function bubble(at, n, sr, L, R) {
+      var f0 = 450 * Math.pow(7, Math.random()), dur = Math.min(0.09, Math.max(0.012, 0.032 * Math.pow(1500 / f0, 0.8))), len = Math.floor(sr * dur);
+      var amp = rnd(0.15, 0.6) * Math.pow(1500 / f0, 0.4), rise = rnd(0.2, 0.9), pan = Math.random(), ph = 0, att = sr * 0.0015;
+      for (var i = 0; i < len; i++) {
+        var t = i / len, v;
+        ph += 2 * Math.PI * f0 * (1 + rise * t) / sr;
+        v = Math.sin(ph) * amp * (i < att ? i / att : 1) * Math.exp(-5 * t);
+        var p = (at + i) % n; L[p] += v * (1 - pan * 0.7); R[p] += v * (0.3 + pan * 0.7);
       }
     }
-    /* a plucked string (Karplus-Strong), darkened toward an oud */
-    function string(freq) {
-      var key = Math.round(freq * 10);
-      if (cache[key]) return cache[key];
-      var sr = ctx.sampleRate, len = Math.floor(sr * 2.4), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-      var N = Math.max(2, Math.round(sr / freq)), ring = new Float32Array(N), idx = 0;
-      for (var i = 0; i < N; i++) ring[i] = (Math.random() * 2 - 1) * (i < N / 2 ? 1 : 0.6);
-      for (var j = 0; j < len; j++) { var a = ring[idx], b = ring[(idx + 1) % N]; d[j] = a; ring[idx] = 0.4985 * (a + b); idx = (idx + 1) % N; }
-      return (cache[key] = buf);
+    function loop(buf) { var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src; }
+    function build() {
+      if (built) return; built = true;
+      var drops = loop(layer(7.3, 380, drop));
+      var dhp = ctx.createBiquadFilter(); dhp.type = 'highpass'; dhp.frequency.value = 650;
+      var dlp = ctx.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 6000;
+      var dg = ctx.createGain(); dg.gain.value = 0.42;
+      drops.connect(dhp); dhp.connect(dlp); dlp.connect(dg); dg.connect(tone);
+      var bubbles = loop(layer(9.7, 46, bubble));
+      var bg = ctx.createGain(); bg.gain.value = 0.38;
+      bubbles.connect(bg); bg.connect(tone);
+      /* the body of the water against the stone */
+      var sr = ctx.sampleRate, nb = ctx.createBuffer(1, sr * 3, sr), d = nb.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      var body = loop(nb), blp = ctx.createBiquadFilter(); blp.type = 'lowpass'; blp.frequency.value = 400;
+      var bodyg = ctx.createGain(); bodyg.gain.value = 0.09;
+      body.connect(blp); blp.connect(bodyg); bodyg.connect(tone);
+      /* a jet is never quite steady */
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.08; lfo.connect(lg); lg.connect(dg.gain);
+      var lfo2 = ctx.createOscillator(), lg2 = ctx.createGain(); lfo2.frequency.value = 0.031; lg2.gain.value = 0.012; lfo2.connect(lg2); lg2.connect(drops.playbackRate);
+      [drops, bubbles, body, lfo, lfo2].forEach(function (x) { x.start(); });
     }
-    function pluck(freq, when, vel) {
-      var src = ctx.createBufferSource(); src.buffer = string(freq);
-      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300; lp.Q.value = 0.5;
-      var body = ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 210; body.gain.value = 6; body.Q.value = 1.1;
-      var g = ctx.createGain(); g.gain.value = vel;
-      src.connect(lp); lp.connect(body); body.connect(g); out(g, 0.15, 0.55);
-      src.start(when); src.stop(when + 2.4);
+    function ramp(param, to, sec, exp) {
+      var t = ctx.currentTime;
+      param.cancelScheduledValues(t); param.setValueAtTime(param.value, t);
+      if (exp) param.exponentialRampToValueAtTime(to, t + sec); else param.linearRampToValueAtTime(to, t + sec);
     }
-    /* maqam Bayati on D: the second degree three quarters of a tone up, as an oud player tunes it */
-    var D = 146.83, BAYATI = [0, 150, 300, 500, 700, 800, 1000, 1200, 1350, 1500];
-    function note(i) { return D * Math.pow(2, BAYATI[i] / 1200); }
-    var PHRASES = [[4, 3, 2, 1, 0], [0, 1, 2, 3, 2, 1, 0], [3, 4, 5, 4, 3, 2, 1, 2, 1, 0], [7, 6, 5, 4, 3, 4, 3, 2, 1, 0], [2, 3, 4, 3, 2, 1, 1, 0], [4, 5, 7, 6, 5, 4, 3, 2, 1, 0]];
-    function phrase() {
-      var p = PHRASES[Math.floor(rnd(0, PHRASES.length))], t = ctx.currentTime + 0.1;
-      p.forEach(function (i, k) {
-        var last = k === p.length - 1, d = last ? 1.3 : [0.26, 0.36, 0.5][Math.floor(rnd(0, 3))], v = rnd(0.22, 0.34);
-        pluck(note(i), t, v);
-        if (!last && Math.random() < 0.18) pluck(note(i), t + d / 2, v * 0.7);
-        t += d;
-      });
-    }
-    function welcome() { if (!ctx || !playing) return; var t = ctx.currentTime + 0.05; [0, 4, 7].forEach(function (i, k) { pluck(note(i), t + k * 0.07, 0.3); }); }
-    function every(fn, lo, hi) {
-      (function next() { timers.push(setTimeout(function () { if (playing && !document.hidden) fn(); next(); }, rnd(lo, hi))); })();
-    }
-    function start() {
+    /* muffled: the door is still shut */
+    function start(muffled) {
       if (playing) return true;
       if (!make()) return false;
       try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) { }
       playing = true;
-      if (!nodes.length) fountain();
-      var t = ctx.currentTime;
-      master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.7, t + 3);
-      every(drop, 350, 1600); every(bird, 2500, 8000); every(phrase, 7000, 15000);
-      timers.push(setTimeout(function () { if (playing) phrase(); }, 1800));
+      tone.frequency.setValueAtTime(muffled ? 600 : 16000, ctx.currentTime);
+      ramp(master.gain, muffled ? 0.5 : 1, muffled ? 0.5 : 2.5);
+      /* writing the loops takes a moment: after the tap has been answered */
+      setTimeout(build, 30);
       return true;
+    }
+    /* the door swings open and the courtyard comes in */
+    function reveal() {
+      if (!playing || !ctx) return;
+      ramp(tone.frequency, 16000, 1.6, true);
+      ramp(master.gain, 1, 1.6);
     }
     function stop() {
       if (!playing) return;
       playing = false;
-      timers.forEach(clearTimeout); timers = [];
-      var t = ctx.currentTime;
-      master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 0.6);
+      ramp(master.gain, 0, 0.6);
       setTimeout(function () { if (!playing && ctx) ctx.suspend().catch(function () { }); }, 700);
     }
     document.addEventListener('visibilitychange', function () {
       if (!ctx) return;
       if (document.hidden) ctx.suspend().catch(function () { }); else if (playing) ctx.resume().catch(function () { });
     });
-    return { start: start, stop: stop, welcome: welcome, pref: pref, setPref: setPref, playing: function () { return playing; } };
+    return { start: start, stop: stop, reveal: reveal, pref: pref, setPref: setPref, playing: function () { return playing; } };
   })();
 
   var btn = document.getElementById('soundBtn');
@@ -2639,39 +2628,46 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     if (Sound.playing()) { Sound.stop(); Sound.setPref(false); } else { Sound.setPref(true); Sound.start(); }
     paint();
   });
-  /* browsers let a page make sound only after a touch or a key: the first one starts the courtyard */
-  function firstTouch(e) {
-    if (e && btn && btn.contains(e.target)) return;
-    ['click', 'touchend', 'keydown'].forEach(function (t) { document.removeEventListener(t, firstTouch, true); });
-    if (Sound.pref()) { Sound.start(); paint(); }
+  /* browsers let a page make sound only after a touch or a key: the first one starts the fountain */
+  var EV = ['click', 'touchend', 'keydown'];
+  function unlock(muffled) {
+    EV.forEach(function (t) { document.removeEventListener(t, firstTouch, true); });
+    if (Sound.pref() && Sound.start(muffled)) paint();
   }
-  ['click', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, firstTouch, true); });
+  function firstTouch(e) {
+    var t = e && e.target, door = document.getElementById('doorIntro');
+    if (t && ((btn && btn.contains(t)) || (door && door.contains(t)))) return;
+    unlock(false);
+  }
+  EV.forEach(function (t) { document.addEventListener(t, firstTouch, true); });
 
-  /* ---------- the door ---------- */
+  /* ---------- the door: closed, it swings open onto the site itself, a breath, then we walk in ---------- */
   var intro = document.getElementById('doorIntro');
   if (!intro || !root.classList.contains('door-on')) return;
   try { sessionStorage.setItem('wassel-door', '1'); } catch (e) { }
   var stage = 0, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function open() {
     if (stage >= 1) return; stage = 1;
     intro.classList.add('open');
-    timers.push(setTimeout(enter, 1050));
+    Sound.reveal();
+    later(enter, 2300);
   }
   function enter() {
     if (stage >= 2) return; stage = 2;
     intro.classList.add('enter');
-    timers.push(setTimeout(done, 1200));
+    later(done, 1350);
   }
   function done() {
     stage = 3; timers.forEach(clearTimeout);
     root.classList.remove('door-on');
-    intro.parentNode && intro.parentNode.removeChild(intro);
+    if (intro.parentNode) intro.parentNode.removeChild(intro);
   }
   intro.addEventListener('click', function () {
-    if (Sound.pref() && Sound.start()) { paint(); setTimeout(Sound.welcome, 150); }
-    if (stage === 0) open(); else if (stage === 1) { timers.forEach(clearTimeout); timers = []; enter(); }
+    if (stage === 0) { unlock(true); open(); }
+    else { unlock(false); if (stage === 1) { timers.forEach(clearTimeout); timers = []; enter(); } }
   });
-  timers.push(setTimeout(open, 1300));
+  later(open, 1300);
 })();
 </script>
 </body>
