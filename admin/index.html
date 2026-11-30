@@ -943,10 +943,10 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   }
   function renderList() {
     var list = visible();
-    var empty = orders.length === 0;
+    var empty = live().length === 0 && filter === 'all' && !query.trim();
     $('#empty').hidden = !empty && list.length > 0;
     if (!empty && !list.length) { $('#emptyTitle').textContent = 'ما في طلبات بهالفلتر'; $('#emptyText').textContent = 'جرّب فلتر تاني أو امسح البحث.'; $$('#empty .row-actions')[0].hidden = true; }
-    else if (empty) { $('#emptyTitle').textContent = 'لسا ما في طلبات'; $('#emptyText').textContent = 'طلبات الموقع بتوصل لهون لحالها أول ما الزبون يكبس «ابعت الطلب». والطلب اللي بيجيك عالواتساب بس، الصقه من «طلب جديد».'; $$('#empty .row-actions')[0].hidden = !canWrite; }
+    else if (empty) { $('#emptyTitle').textContent = orders.length ? 'ما في طلبات شغّالة هلّق' : 'لسا ما في طلبات'; $('#emptyText').textContent = 'طلبات الموقع بتوصل لهون لحالها أول ما الزبون يكبس «ابعت الطلب». والطلب اللي بيجيك عالواتساب بس، الصقه من «طلب جديد».'; $$('#empty .row-actions')[0].hidden = !canWrite; }
     $('.head-row').hidden = !list.length;
     $('#list').innerHTML = list.map(function (o) {
       var r = o.recipient || {}, st = stOf(o.status), idx = FLOW.indexOf(o.status), nxt = idx > -1 && idx < FLOW.length - 1 ? stOf(FLOW[idx + 1]) : null;
