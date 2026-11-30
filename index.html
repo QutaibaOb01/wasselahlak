@@ -589,7 +589,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
 <canvas class="day-sky" id="dayA" aria-hidden="true"></canvas>
 <canvas class="day-sky" id="dayB" aria-hidden="true"></canvas>
 <div class="wrap day-art" aria-hidden="true">
-<div class="art on" data-step="0"><div class="art-bubble me"><span id="art0">مرحبا وصّل، بدي وصّل طلب لأمي</span><time>٩:١٠ ص</time></div></div>
+<div class="art on" data-step="0"><div class="art-bubble me"><span id="art0">مرحبا وصّل، بدي وصّل طلب لأمي</span><time>٩:١٠ ص</time></div><div class="art-bubble"><span id="art0b">حكينا مع أمك، واتفقنا معها نوصل العصر.</span><time>٩:٤٠ ص</time></div></div>
 <div class="art" data-step="1"><div class="art-list"><span class="tape"></span><p class="art-list-title" id="art1t">طلب لأمي</p><ul id="art1"></ul></div></div>
 <div class="art" data-step="2"><div class="art-bubble"><span class="attach"><svg class="i"><use href="#i-receipt"/></svg>صورة الفاتورة</span>هي الفاتورة: شو انشترى وبقديش.<time>١:١٥ م</time></div></div>
 <div class="art" data-step="3"><div class="art-card"><svg viewBox="0 0 100 100"><use href="#jas"/></svg><p id="art3"></p><span id="art3f"></span></div></div>
@@ -598,8 +598,8 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
 <div class="wrap day-text">
 <div class="day-head"><h2 class="day-title" id="howTitle">كيف منشتغل؟ يوم واحد بحياة طلبك</h2><ol class="day-ticks" id="dayTicks" aria-hidden="true"></ol></div>
 <ol class="day-steps" id="daySteps">
-<li class="day-step on"><p class="day-time" data-i="0">٩:١٠ الصبح بالشام</p><h3>بتبعتلنا الطلب، من وين ما كنت.</h3><p>بتحدّد المبلغ وشو بيلزمهن، والطلب بيوصلنا عالواتساب. منأكّد معك التفاصيل قبل ما نشتري شي.</p></li>
-<li class="day-step"><p class="day-time" data-i="1">١١:٣٠ قبل الضهر</p><h3>منتسوّق من دكاكين حارتهن.</h3><p>الخضرجي، اللحّام، الفرن والصيدلية. منقّي متل ما كنت إنت بتنقّي، وإذا احترنا منسألك.</p></li>
+<li class="day-step on"><p class="day-time" data-i="0">٩:١٠ الصبح بالشام</p><h3>بتبعتلنا الطلب، من وين ما كنت.</h3><p>بتحدّد المبلغ وشو بيلزمهن، والطلب بيوصلنا عالواتساب. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا.</p></li>
+<li class="day-step"><p class="day-time" data-i="1">١١:٣٠ قبل الضهر</p><h3>منتسوّق من دكاكين حارتهن.</h3><p>الخضرجي، اللحّام، الفرن والصيدلية، أو المحلات اللي بتسمّيلنا ياها. منقّي متل ما كنت إنت بتنقّي، وإذا احترنا منسألك.</p></li>
 <li class="day-step"><p class="day-time" data-i="2">١:١٥ الضهر</p><h3>بتوصلك صورة الفاتورة.</h3><p>شو انشترى وبقديش، لآخر قرش. وإذا ضل شي من المبلغ، إنت بتقرر شو منعمل فيه.</p></li>
 <li class="day-step"><p class="day-time" data-i="3">٤:٤٠ العصر</p><h3>دقّة عالباب: «مين؟»</h3><p>«من عند حبايبك اللي برّا.» ومع الأغراض كرت، مكتوب عليه كلمتك بخط الإيد.</p></li>
 <li class="day-step"><p class="day-time" data-i="4">٤:٤٥ العصر</p><h3 id="day4h">بتشوفها وهي عم تستلم.</h3><p id="day4p">صورة لحظة التسليم بتوصلك عالواتساب، ومعها رسالة صوتية إذا حبّت تقلّك شي.</p></li>
@@ -657,6 +657,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
 </div>
 <div class="field"><label for="notes">أهلك بيحبوا شي معين؟ أو في شي ما لازم نجيبه؟</label><textarea id="notes" name="notes" rows="3" maxlength="400" placeholder="مثلاً: أمي بتحب الشاي الخمير، وأبوي ما بياكل سكر"></textarea>
 <div class="note-chips" id="noteChips"></div></div>
+<div class="field"><label for="shops">في محلات معيّنة بتحب نجيب منها؟ (اختياري)</label><input id="shops" name="shops" maxlength="200" autocomplete="off" placeholder="مثلاً: الحلو من محل معروف بالميدان، والخبز من فرن الحارة"><p class="hint">منجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.</p></div>
 <fieldset class="field"><legend id="leftLbl">إذا ضل شي من المبلغ</legend><div class="chips" role="radiogroup" aria-labelledby="leftLbl" id="leftChips"></div></fieldset>
 </div>
 
@@ -699,7 +700,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
 <div class="sum-rec" id="sumRec"></div>
 <p class="err" id="sendErr"></p>
 <a class="btn btn-primary btn-block" id="sendBtn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>ابعت الطلب عالواتساب</a>
-<p class="hint">رح ينفتح الواتساب برسالة فيها طلبك ورقمه. منأكّد معك التفاصيل ومنبعتلك رابط دفع آمن.</p>
+<p class="hint">رح ينفتح الواتساب برسالة فيها طلبك ورقمه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط دفع آمن.</p>
 <div class="after" id="afterSend" hidden>
 <p>انفتح الواتساب برسالة طلبك <b id="afterCode"></b>؟ إذا ما انفتح، انسخ الطلب وابعته إلنا.</p>
 <div class="row">
@@ -867,7 +868,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
   var state = {
     code: '', amount: 50, rel: 'mom', cats: ['pantry', 'produce', 'meat'], split: {}, step: 1,
     notes: '', leftover: LEFTOVER[0],
-    form: { rName: '', rPhone: '', rArea: '', rAddr: '', time: TIMES[0], msg: '', sName: '' }
+    form: { rName: '', rPhone: '', rArea: '', rAddr: '', time: TIMES[0], msg: '', sName: '', shops: '' }
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -954,9 +955,10 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
       ['كيف بعرف إنو المبلغ انصرف كله؟', 'منبعتلك صورة الفاتورة مع صورة التسليم، وبتشوف شو انشترى وبقديش.'],
       ['شو بصير إذا ضل شي من المبلغ؟', 'إنت بتختار وقت الطلب: يا منزيد شي على ذوقنا، يا منخلّيه رصيد إلك للطلب الجاي.'],
       ['قديش الرسوم؟', 'رسوم الخدمة والتوصيل ' + FEE_PERCENT + '٪ من المبلغ، وأقل شي ' + FEE_MIN + ' دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.'],
-      ['كيف بدفع؟', 'بعد ما يوصلنا طلبك، منأكّد معك التفاصيل ومنبعتلك رابط دفع آمن بالبطاقة. فيك تدفع من أي بلد.'],
-      ['أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟', 'أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نتصل فيه قبل ما نوصل.'],
-      ['شو إذا ما كان حدا بالبيت؟', 'منتصل بالمستلم قبل ما نطلع. وإذا ما ردّ، منرتّب معك موعد تاني.']
+      ['كيف بدفع؟', 'بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع آمن بالبطاقة. فيك تدفع من أي بلد.'],
+      ['أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟', 'أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نحكي معهن عليه لنتفق عالوقت.'],
+      ['شو إذا ما كان حدا بالبيت؟', 'قبل ما نثبّت الطلب منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا. إذا اليوم ما بيناسبهن منأجّل لليوم اللي بيختاروه، وإذا ما ردّوا منحكيك لنلاقي حدا يستلم.'],
+      ['فيني اختار المحلات اللي بتجيبوا منها؟', 'أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.']
     ];
     $('#faqList').innerHTML = faq.map(function (q) {
       return '<details><summary>' + q[0] + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>' + q[1] + '</p></details>';
@@ -982,7 +984,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     $$('input[name="leftover"]').forEach(function (i) { i.checked = i.value === state.leftover; });
     $$('input[name="time"]').forEach(function (i) { i.checked = i.value === state.form.time; });
     $('#notes').value = state.notes;
-    ['rName', 'rPhone', 'rArea', 'rAddr', 'msg', 'sName'].forEach(function (k) { $('#' + k).value = state.form[k]; });
+    ['rName', 'rPhone', 'rArea', 'rAddr', 'msg', 'sName', 'shops'].forEach(function (k) { $('#' + k).value = state.form[k]; });
   }
 
   function renderCats() {
@@ -1087,6 +1089,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     state.cats.forEach(function (id) { var v = state.split[id] || 0; if (v > 0) L.push('- ' + catOf(id).name + ': $' + v); });
     if (unallocated() > 0) L.push('- على ذوقكن: $' + unallocated());
     if (state.notes.trim()) L.push('ملاحظات: ' + line(state.notes));
+    if (f.shops.trim()) L.push('المحلات: ' + line(f.shops));
     L.push('إذا ضل شي من المبلغ: ' + state.leftover);
     L.push('');
     L.push('المستلم: ' + (line(f.rName) || '-') + ' (' + r.label + ')');
@@ -2096,6 +2099,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     $('#art0').textContent = 'مرحبا وصّل، بدي وصّل طلب ' + r.to + '\nرقم الطلب: ' + state.code + '\nالمبلغ للتسوّق: $' + state.amount;
     var names = state.cats.map(catOf).filter(Boolean).map(function (c) { return c.name; });
     if (!names.length) names = ['على ذوقكن'];
+    $('#art0b').textContent = 'حكينا مع ' + V.who + '، واتفقنا ' + g3(r, 'معها', 'معه', 'معهن') + ' نوصل العصر.';
     $('#art1t').textContent = 'طلب ' + r.to;
     $('#art1').innerHTML = names.slice(0, 4).map(function (nm, i) { return '<li' + (i < 2 ? ' class="done"' : '') + '>' + esc(nm) + '</li>'; }).join('');
     var msg = f.msg.trim() || cardDefault();
