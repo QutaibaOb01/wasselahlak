@@ -1263,9 +1263,29 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   function beacon(url, obj) {
     try { return !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([JSON.stringify(obj)], { type: 'text/plain;charset=UTF-8' }))); } catch (e) { return false; }
   }
-  function sentBefore(code) { try { return (JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []).indexOf(code) > -1; } catch (e) { return false; } }
+  /* when an order number was first sent from this device (0: never) */
+  function sentAt(code) {
+    var lists = [];
+    try { lists.push((JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []).map(function (x) { return typeof x === 'string' ? { code: x, at: 1 } : x; })); } catch (e) { }
+    try { lists.push(JSON.parse(localStorage.getItem('wassel-tracks') || '[]') || []); } catch (e) { }
+    var p = getProfile(); if (p && p.orders) lists.push(p.orders);
+    for (var i = 0; i < lists.length; i++) for (var j = 0; j < lists[i].length; j++) { var x = lists[i][j]; if (x && x.code === code) return x.at || 1; }
+    return 0;
+  }
+  function sentBefore(code) { return !!sentAt(code); }
   function markSent(code) {
-    try { var l = JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []; if (l.indexOf(code) < 0) l.unshift(code); localStorage.setItem('wassel-sent', JSON.stringify(l.slice(0, 40))); } catch (e) { }
+    try {
+      var l = (JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []).filter(function (x) { return x && (x.code || x) !== code; });
+      l.unshift({ code: code, at: Date.now() }); localStorage.setItem('wassel-sent', JSON.stringify(l.slice(0, 40)));
+    } catch (e) { }
+  }
+  /* an order sent in an earlier visit, or long enough ago for Wassel to have taken it up, is not edited again: the next send is a new order */
+  var sentHere = {};
+  function freshCode() {
+    var at = sentAt(state.code);
+    if (!at || (sentHere[state.code] && Date.now() - at < 30 * 60 * 1000)) return false;
+    state.code = newCode(); state.track = newToken(); save();
+    return true;
   }
   function saveOrder() {
     var o = orderDoc(), body = { fields: fsFields(o) }, t = { fields: fsFields(trackDoc()) }, tk = state.track;
@@ -2500,8 +2520,10 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       var e3 = errorsFor(3), e4 = errorsFor(4);
       if (e3.length) { e.preventDefault(); goStep(3); showErrors(e3); $('#sendErr').textContent = 'كمّل معلومات المستلم بالخطوة الثالثة.'; return; }
       if (e4.length) { e.preventDefault(); goStep(4); showErrors(e4); $('#sendErr').textContent = 'اكتب اسمك بالخطوة الرابعة.'; return; }
+      if (freshCode()) renderAll();
       this.href = waLink(orderText());
       saveOrder();
+      sentHere[state.code] = true;
       rememberOrder();
       rememberTrack();
       $('#trackLink').href = 'track.html#' + state.track;
@@ -2550,6 +2572,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 
   function start(data) {
     load(data);
+    freshCode();
     renderStatic();
     syncInputs();
     renderAll();
