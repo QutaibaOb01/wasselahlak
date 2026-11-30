@@ -882,6 +882,28 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
   var numFmt = (function () { try { return new Intl.NumberFormat('ar-SY'); } catch (e) { return { format: String }; } })();
   function n(x) { return numFmt.format(x); }
   function fee(a) { return Math.max(FEE_MIN, Math.round(a * FEE_PERCENT / 100)); }
+  function feeFaqText() { return 'رسوم الخدمة والتوصيل ' + n(FEE_PERCENT) + '٪ من المبلغ، وأقل شي ' + n(FEE_MIN) + ' دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.'; }
+  /* the price lives in prices.json on GitHub: whoever runs Wassel changes it there, no code */
+  var PRICE_URLS = ['https://raw.githubusercontent.com/QutaibaOb01/wasselahlak/main/prices.json', 'prices.json'];
+  function applyPrices(c) {
+    if (!c || typeof c !== 'object') return false;
+    var p = Number(c.fee_percent), m = Number(c.fee_min), changed = false;
+    if (isFinite(p) && p >= 0 && p <= 50 && p !== FEE_PERCENT) { FEE_PERCENT = p; changed = true; }
+    if (isFinite(m) && m >= 0 && m <= 100 && m !== FEE_MIN) { FEE_MIN = m; changed = true; }
+    if (changed) { var fq = document.getElementById('faqFee'); if (fq) fq.textContent = feeFaqText(); renderSummary(); }
+    return isFinite(p) || isFinite(m);
+  }
+  function loadPrices() {
+    if (!window.fetch) return;
+    var v = Math.floor(Date.now() / 60000);
+    (function next(i) {
+      if (i >= PRICE_URLS.length) return;
+      var done = false, t = setTimeout(function () { if (!done) { done = true; next(i + 1); } }, 4000);
+      fetch(PRICE_URLS[i] + '?v=' + v, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (c) { if (done) return; done = true; clearTimeout(t); if (!applyPrices(c)) next(i + 1); })
+        .catch(function () { if (done) return; done = true; clearTimeout(t); next(i + 1); });
+    })(0);
+  }
   function allocated() { var s = 0; state.cats.forEach(function (id) { s += state.split[id] || 0; }); return s; }
   function unallocated() { return Math.max(0, state.amount - allocated()); }
   function newCode() {
@@ -954,14 +976,14 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
       ['كيف بتعرفوا شو تشتروا؟', 'من التصنيفات اللي بتختارها والملاحظات اللي بتكتبها. وإذا في شي مو واضح، منسألك عالواتساب قبل ما نشتري.'],
       ['كيف بعرف إنو المبلغ انصرف كله؟', 'منبعتلك صورة الفاتورة مع صورة التسليم، وبتشوف شو انشترى وبقديش.'],
       ['شو بصير إذا ضل شي من المبلغ؟', 'إنت بتختار وقت الطلب: يا منزيد شي على ذوقنا، يا منخلّيه رصيد إلك للطلب الجاي.'],
-      ['قديش الرسوم؟', 'رسوم الخدمة والتوصيل ' + FEE_PERCENT + '٪ من المبلغ، وأقل شي ' + FEE_MIN + ' دولار. بتشوفها واضحة بالملخّص قبل ما تبعت الطلب.'],
+      ['قديش الرسوم؟', feeFaqText(), 'faqFee'],
       ['كيف بدفع؟', 'بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع آمن بالبطاقة. فيك تدفع من أي بلد.'],
       ['أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟', 'أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نحكي معهن عليه لنتفق عالوقت.'],
       ['شو إذا ما كان حدا بالبيت؟', 'قبل ما نثبّت الطلب منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا. إذا اليوم ما بيناسبهن منأجّل لليوم اللي بيختاروه، وإذا ما ردّوا منحكيك لنلاقي حدا يستلم.'],
       ['فيني اختار المحلات اللي بتجيبوا منها؟', 'أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.']
     ];
     $('#faqList').innerHTML = faq.map(function (q) {
-      return '<details><summary>' + q[0] + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>' + q[1] + '</p></details>';
+      return '<details><summary>' + q[0] + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p' + (q[2] ? ' id="' + q[2] + '"' : '') + '>' + q[1] + '</p></details>';
     }).join('');
     $('#waNumText').innerHTML = WHATSAPP_NUMBER ? '<bdi dir="ltr">+' + WHATSAPP_NUMBER.replace(/\D/g, '') + '</bdi>' : '';
   }
@@ -2353,6 +2375,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     renderAll();
     bind();
     bindTheme();
+    loadPrices();
     renderAccount();
     welcome();
     window.addEventListener('storage', function (e) { if (e.key === PKEY) renderAccount(); });
