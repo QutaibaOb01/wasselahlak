@@ -557,7 +557,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <rect x="12" y="108" width="96" height="7" rx="1.5" fill="#2C2825"/><g transform="translate(20,16) scale(0.16) rotate(-12)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(26,9.5) scale(0.12) rotate(20)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g><g transform="translate(97,13) scale(0.15) rotate(8)"><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(72)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(144)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(216)"/><path d="M0,-4 C8,-10 14,-24 7,-36 C3,-40 -5,-37 -8,-29 C-11,-20 -6,-9 0,-4 Z" fill="#FFFDF6" transform="rotate(288)"/><circle r="5.4" fill="#E9B44C"/></g></svg>
 </div>
 <p class="door-hi">أهلا وسهلا، تفضّل</p>
-<p class="door-tip">المس الباب لتسمع نافورة أرض الديار</p>
+<p class="door-tip" id="doorTip">المس الباب لتسمع صوت الشام</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -601,7 +601,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <a href="#ideas">أفكار جاهزة</a>
 <a href="#faq">أسئلة</a>
 </nav>
-<div class="head-actions"><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت النافورة" title="صوت النافورة"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
+<div class="head-actions"><button type="button" class="sound" id="soundBtn" aria-pressed="false" aria-label="صوت الشام" title="صوت الشام"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></g></svg></button><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><a class="acct" id="acctLink" href="login.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span id="acctText">دخول</span></a><a class="btn btn-primary btn-sm head-cta" href="#build">اطلب هلّق</a></div>
 </div>
 </header>
 
@@ -2508,17 +2508,32 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 })();
 </script>
 <script>
-/* the way in through the logo's door, and the sound of the courtyard fountain */
+/* the way in through the logo's door, and the sound of Damascus: birds by day, crickets by night */
 (function () {
   'use strict';
   var root = document.documentElement;
 
   /* ---------- the courtyard, made here with Web Audio (no recordings) ---------- */
   var Sound = (function () {
-    var ctx = null, master = null, tone = null, verb = null, playing = false, built = false;
+    var ctx = null, master = null, tone = null, verb = null, playing = false, mode = null, group = null, plan = null, planned = 0, clock = null;
     function pref() { try { return localStorage.getItem('wassel-sound') !== 'off'; } catch (e) { return true; } }
     function setPref(v) { try { localStorage.setItem('wassel-sound', v ? 'on' : 'off'); } catch (e) { } }
     function rnd(a, b) { return a + Math.random() * (b - a); }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+    /* day or night in Damascus, by the same sun the sky at the top of the page follows */
+    function nightInDamascus(now) {
+      try {
+        var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+        var rad = Math.PI / 180, base = Date.UTC(+p.year, +p.month - 1, +p.day), doy = Math.round((base - Date.UTC(+p.year, 0, 0)) / 86400000), g = 2 * Math.PI / 365 * (doy - 1);
+        var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+        var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+        var lat = 33.5138 * rad, lon = 36.2765, H = Math.acos(Math.max(-1, Math.min(1, Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl)))) / rad;
+        var rise = base + (720 - 4 * (lon + H) - eq) * 60000, set = base + (720 - 4 * (lon - H) - eq) * 60000, t = now.getTime();
+        return t < rise || t > set;
+      } catch (e) { var h = now.getUTCHours() + 3; h %= 24; return h < 6 || h >= 18; }
+    }
+
     function make() {
       if (ctx) return ctx;
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -2526,80 +2541,173 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       try { ctx = new AC(); } catch (e) { return null; }
       var comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.25;
-      /* the door: closed, it lets only the low part of the water through */
+      /* the door: shut, it lets only the low part through */
       tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 16000; tone.Q.value = 0.5;
       master = ctx.createGain(); master.gain.value = 0;
-      /* the stone walls of the courtyard */
-      var sr = ctx.sampleRate, n = Math.floor(sr * 1.6), ir = ctx.createBuffer(2, n, sr);
+      /* the courtyard walls */
+      var sr = ctx.sampleRate, n = Math.floor(sr * 1.8), ir = ctx.createBuffer(2, n, sr);
       for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); }
       verb = ctx.createConvolver(); verb.buffer = ir;
-      var wet = ctx.createGain(); wet.gain.value = 0.22;
-      tone.connect(master); tone.connect(verb); verb.connect(wet); wet.connect(master);
+      var wet = ctx.createGain(); wet.gain.value = 0.3;
+      tone.connect(master); verb.connect(wet); wet.connect(master);
       master.connect(comp); comp.connect(ctx.destination);
       return ctx;
     }
-    /* a loop made of many small sounds written straight into a buffer; each one wraps round the end, so the loop has no seam */
-    function layer(seconds, perSecond, draw) {
-      var sr = ctx.sampleRate, n = Math.floor(sr * seconds), buf = ctx.createBuffer(2, n, sr), L = buf.getChannelData(0), R = buf.getChannelData(1);
-      for (var e = Math.floor(seconds * perSecond); e > 0; e--) draw(Math.floor(Math.random() * n), n, sr, L, R);
-      var peak = 0;
-      for (var i = 0; i < n; i++) { var a = L[i] < 0 ? -L[i] : L[i], b = R[i] < 0 ? -R[i] : R[i]; if (a > peak) peak = a; if (b > peak) peak = b; }
-      if (peak > 0) { var k = 0.9 / peak; for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; } }
-      return buf;
+    /* each sound goes to its place left or right, and a little of it to the walls */
+    function place(node, pan, send, g) {
+      var p = ctx.createStereoPanner ? ctx.createStereoPanner() : null, out = node;
+      if (p) { p.pan.value = pan; node.connect(p); out = p; }
+      out.connect(g.dry);
+      if (send) { var sg = ctx.createGain(); sg.gain.value = send; out.connect(sg); sg.connect(g.wet); }
     }
-    /* the jet coming down: a drop hitting the water is a tiny burst of noise; most are small, a few splash */
-    function drop(at, n, sr, L, R) {
-      var len = Math.floor(sr * rnd(0.003, 0.014)), amp = 0.05 + 0.9 * Math.pow(Math.random(), 3), pan = Math.random(), fall = 4 / len;
-      for (var i = 0; i < len; i++) { var v = (Math.random() * 2 - 1) * amp * Math.exp(-i * fall), p = (at + i) % n; L[p] += v * (1 - pan * 0.7); R[p] += v * (0.3 + pan * 0.7); }
+    function newGroup() {
+      var dry = ctx.createGain(), wet = ctx.createGain();
+      dry.gain.value = 0; wet.gain.value = 0;
+      dry.connect(tone); wet.connect(verb);
+      return { dry: dry, wet: wet, stops: [], at: 0 };
     }
-    /* air caught in the basin: a short tone whose pitch rises as the bubble closes */
-    function bubble(at, n, sr, L, R) {
-      var f0 = 450 * Math.pow(7, Math.random()), dur = Math.min(0.09, Math.max(0.012, 0.032 * Math.pow(1500 / f0, 0.8))), len = Math.floor(sr * dur);
-      var amp = rnd(0.15, 0.6) * Math.pow(1500 / f0, 0.4), rise = rnd(0.2, 0.9), pan = Math.random(), ph = 0, att = sr * 0.0015;
-      for (var i = 0; i < len; i++) {
-        var t = i / len, v;
-        ph += 2 * Math.PI * f0 * (1 + rise * t) / sr;
-        v = Math.sin(ph) * amp * (i < att ? i / att : 1) * Math.exp(-5 * t);
-        var p = (at + i) % n; L[p] += v * (1 - pan * 0.7); R[p] += v * (0.3 + pan * 0.7);
+    /* a quiet bed of open air, so the silence between sounds isn't dead */
+    function air(g, cutoff, level) {
+      var sr = ctx.sampleRate, buf = ctx.createBuffer(1, sr * 3, sr), d = buf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0;
+      for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2; }
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cutoff;
+      var lg = ctx.createGain(); lg.gain.value = level;
+      src.connect(lp); lp.connect(lg); lg.connect(g.dry); src.start();
+      g.stops.push(src);
+    }
+
+    /* ---------- day: sparrows, a finch's quick song, the dove of Damascus ---------- */
+    function note(g, t, f0, f1, f2, dur, amp, pan, send, h2) {
+      var o = ctx.createOscillator(), e = ctx.createGain();
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.45); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(amp, t + Math.min(0.012, dur * 0.3)); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(e);
+      if (h2) {
+        var o2 = ctx.createOscillator(), e2 = ctx.createGain();
+        o2.frequency.setValueAtTime(f0 * 2, t); o2.frequency.exponentialRampToValueAtTime(f1 * 2, t + dur * 0.45); o2.frequency.exponentialRampToValueAtTime(f2 * 2, t + dur);
+        e2.gain.value = h2; o2.connect(e2); e2.connect(e); o2.start(t); o2.stop(t + dur + 0.02);
+      }
+      place(e, pan, send, g); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function sparrow(g, t) {
+      var n = 1 + Math.floor(rnd(0, 4)), pan = rnd(-0.85, 0.85), base = rnd(2900, 4100), amp = rnd(0.12, 0.26), far = Math.random() < 0.4;
+      for (var k = 0; k < n; k++) {
+        var f = base * rnd(0.92, 1.1), d = rnd(0.055, 0.1);
+        note(g, t, f * 0.85, f * rnd(1.15, 1.35), f * rnd(0.8, 0.95), d, far ? amp * 0.45 : amp, pan, far ? 0.9 : 0.35, 0.25);
+        t += d + rnd(0.07, 0.16);
       }
     }
-    function loop(buf) { var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src; }
-    function build() {
-      if (built) return; built = true;
-      var drops = loop(layer(7.3, 380, drop));
-      var dhp = ctx.createBiquadFilter(); dhp.type = 'highpass'; dhp.frequency.value = 650;
-      var dlp = ctx.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 6000;
-      var dg = ctx.createGain(); dg.gain.value = 0.42;
-      drops.connect(dhp); dhp.connect(dlp); dlp.connect(dg); dg.connect(tone);
-      var bubbles = loop(layer(9.7, 46, bubble));
-      var bg = ctx.createGain(); bg.gain.value = 0.38;
-      bubbles.connect(bg); bg.connect(tone);
-      /* the body of the water against the stone */
-      var sr = ctx.sampleRate, nb = ctx.createBuffer(1, sr * 3, sr), d = nb.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      var body = loop(nb), blp = ctx.createBiquadFilter(); blp.type = 'lowpass'; blp.frequency.value = 400;
-      var bodyg = ctx.createGain(); bodyg.gain.value = 0.09;
-      body.connect(blp); blp.connect(bodyg); bodyg.connect(tone);
-      /* a jet is never quite steady */
-      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.08; lfo.connect(lg); lg.connect(dg.gain);
-      var lfo2 = ctx.createOscillator(), lg2 = ctx.createGain(); lfo2.frequency.value = 0.031; lg2.gain.value = 0.012; lfo2.connect(lg2); lg2.connect(drops.playbackRate);
-      [drops, bubbles, body, lfo, lfo2].forEach(function (x) { x.start(); });
+    function finch(g, t) {
+      var n = 8 + Math.floor(rnd(0, 12)), pan = rnd(-0.6, 0.6), amp = rnd(0.06, 0.12);
+      for (var k = 0; k < n; k++) {
+        var f = rnd(4200, 7000), d = rnd(0.02, 0.04);
+        note(g, t, f, f * rnd(0.9, 1.25), f * rnd(0.85, 1.1), d, amp, pan, 0.4, 0);
+        t += d + rnd(0.012, 0.035);
+      }
     }
+    /* the laughing dove: a soft, bubbling coo, rising in the middle */
+    function dove(g, t) {
+      var pan = rnd(-0.7, 0.7), amp = rnd(0.14, 0.22), base = rnd(430, 500), shape = [1, 1.03, 1.17, 1.06, 1, 0.98];
+      var len = 5 + Math.floor(rnd(0, 2));
+      for (var k = 0; k < len; k++) {
+        var f = base * shape[k], d = k === 2 ? 0.24 : rnd(0.13, 0.17), o = ctx.createOscillator(), e = ctx.createGain(), lp = ctx.createBiquadFilter();
+        var vib = ctx.createOscillator(), vg = ctx.createGain(); vib.frequency.value = rnd(16, 22); vg.gain.value = f * 0.02; vib.connect(vg); vg.connect(o.frequency);
+        o.frequency.setValueAtTime(f * 0.96, t); o.frequency.linearRampToValueAtTime(f, t + d * 0.4); o.frequency.linearRampToValueAtTime(f * 0.94, t + d);
+        lp.type = 'lowpass'; lp.frequency.value = 900;
+        var a = k === 2 ? amp * 1.3 : amp;
+        e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(a, t + 0.04); e.gain.setValueAtTime(a, t + d * 0.6); e.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(lp); lp.connect(e); place(e, pan, 0.6, g);
+        o.start(t); o.stop(t + d + 0.03); vib.start(t); vib.stop(t + d + 0.03);
+        t += d + rnd(0.05, 0.08);
+      }
+    }
+    function planDay(g, from, to) {
+      var t;
+      for (t = from + rnd(0, 0.6); t < to; t += rnd(0.35, 1.6)) sparrow(g, t);
+      if (Math.random() < (to - from) / 12) finch(g, from + rnd(0, to - from));
+      if (Math.random() < (to - from) / 12) dove(g, from + rnd(0, to - from));
+    }
+
+    /* ---------- night: crickets, each with its own pitch, pace and place, and one far trill ---------- */
+    function cricketBuffer(f, seconds, period, pulses, rest) {
+      var sr = ctx.sampleRate, n = Math.floor(sr * seconds), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      var plen = Math.floor(sr * 0.017), gap = Math.floor(sr * 0.034), t = Math.floor(rnd(0, period) * sr);
+      while (t < n) {
+        if (Math.random() > rest) {
+          for (var k = 0; k < pulses; k++) {
+            var st = t + k * (plen + gap), ff = f * rnd(0.995, 1.005);
+            for (var i = 0; i < plen; i++) {
+              var pos = (st + i) % n, env = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / plen), ph = 2 * Math.PI * ff * (1 - 0.02 * i / plen) * i / sr;
+              d[pos] += env * (Math.sin(ph) + 0.06 * Math.sin(2 * ph));
+            }
+          }
+        }
+        t += Math.floor(sr * period * rnd(0.92, 1.08));
+      }
+      return buf;
+    }
+    function trillBuffer(f, seconds, rate) {
+      var sr = ctx.sampleRate, n = Math.floor(sr * seconds), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), step = sr / rate, plen = Math.floor(step * 0.55);
+      for (var s0 = 0; s0 < n; s0 += step) {
+        for (var i = 0; i < plen; i++) { var pos = Math.floor(s0 + i) % n, env = Math.sin(Math.PI * i / plen); d[pos] += env * Math.sin(2 * Math.PI * f * i / sr); }
+      }
+      return buf;
+    }
+    function night(g) {
+      var crickets = [
+        { f: rnd(4500, 4800), sec: 5.3, per: rnd(0.36, 0.46), pulses: 4, rest: 0.08, amp: 0.14, pan: rnd(-0.7, -0.3), send: 0.35 },
+        { f: rnd(4850, 5150), sec: 6.7, per: rnd(0.42, 0.55), pulses: 3, rest: 0.15, amp: 0.1, pan: rnd(0.3, 0.75), send: 0.45 },
+        { f: rnd(4200, 4500), sec: 7.9, per: rnd(0.5, 0.62), pulses: 5, rest: 0.25, amp: 0.05, pan: rnd(-0.2, 0.2), send: 0.9 }
+      ];
+      crickets.forEach(function (c) {
+        var src = ctx.createBufferSource(); src.buffer = cricketBuffer(c.f, c.sec, c.per, c.pulses, c.rest); src.loop = true;
+        var gg = ctx.createGain(); gg.gain.value = c.amp; src.connect(gg); place(gg, c.pan, c.send, g); src.start(ctx.currentTime + rnd(0, 0.6));
+        g.stops.push(src);
+      });
+      /* a tree cricket far off, rising and falling */
+      var tr = ctx.createBufferSource(); tr.buffer = trillBuffer(rnd(2900, 3200), 2, rnd(38, 46)); tr.loop = true;
+      var tg = ctx.createGain(); tg.gain.value = 0.02;
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 0.012; lfo.connect(lg); lg.connect(tg.gain);
+      tr.connect(tg); place(tg, rnd(-0.4, 0.4), 1.2, g); tr.start(); lfo.start();
+      g.stops.push(tr, lfo);
+      air(g, 500, 0.004);
+    }
+
     function ramp(param, to, sec, exp) {
       var t = ctx.currentTime;
       param.cancelScheduledValues(t); param.setValueAtTime(param.value, t);
       if (exp) param.exponentialRampToValueAtTime(to, t + sec); else param.linearRampToValueAtTime(to, t + sec);
     }
-    /* muffled: the door is still shut */
+    /* switch between day and night: the new one fades in while the old one fades out */
+    function become(m) {
+      if (m === mode && group) return;
+      var old = group, now = ctx.currentTime;
+      mode = m; group = newGroup();
+      if (m === 'night') night(group); else air(group, 1400, 0.01);
+      ramp(group.dry.gain, 1, 2.5); ramp(group.wet.gain, 1, 2.5);
+      planned = now;
+      if (old) {
+        ramp(old.dry.gain, 0, 2.5); ramp(old.wet.gain, 0, 2.5);
+        setTimeout(function () { old.stops.forEach(function (x) { try { x.stop(); } catch (e) { } }); old.dry.disconnect(); old.wet.disconnect(); }, 2800);
+      }
+      tick();
+    }
+    /* birds are planned a few seconds ahead, so their timing doesn't depend on the page's timers */
+    function tick() {
+      if (!playing || !group) return;
+      if (mode === 'day' && planned < ctx.currentTime + 6) { var from = Math.max(planned, ctx.currentTime + 0.05); planDay(group, from, from + 6); planned = from + 6; }
+    }
     function start(muffled) {
       if (playing) return true;
       if (!make()) return false;
       try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) { }
       playing = true;
-      tone.frequency.setValueAtTime(muffled ? 600 : 16000, ctx.currentTime);
-      ramp(master.gain, muffled ? 0.5 : 1, muffled ? 0.5 : 2.5);
-      /* writing the loops takes a moment: after the tap has been answered */
-      setTimeout(build, 30);
+      tone.frequency.setValueAtTime(muffled ? 1500 : 16000, ctx.currentTime);
+      ramp(master.gain, muffled ? 0.5 : 1, muffled ? 0.5 : 2);
+      become(nightInDamascus(new Date()) ? 'night' : 'day');
+      plan = setInterval(tick, 2000);
+      clock = setInterval(function () { if (playing) become(nightInDamascus(new Date()) ? 'night' : 'day'); }, 60000);
       return true;
     }
     /* the door swings open and the courtyard comes in */
@@ -2611,14 +2719,19 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     function stop() {
       if (!playing) return;
       playing = false;
+      clearInterval(plan); clearInterval(clock);
       ramp(master.gain, 0, 0.6);
-      setTimeout(function () { if (!playing && ctx) ctx.suspend().catch(function () { }); }, 700);
+      var g = group; group = null; mode = null;
+      setTimeout(function () {
+        if (g) { g.stops.forEach(function (x) { try { x.stop(); } catch (e) { } }); g.dry.disconnect(); g.wet.disconnect(); }
+        if (!playing && ctx) ctx.suspend().catch(function () { });
+      }, 700);
     }
     document.addEventListener('visibilitychange', function () {
       if (!ctx) return;
-      if (document.hidden) ctx.suspend().catch(function () { }); else if (playing) ctx.resume().catch(function () { });
+      if (document.hidden) ctx.suspend().catch(function () { }); else if (playing) { ctx.resume().catch(function () { }); planned = Math.max(planned, ctx.currentTime); }
     });
-    return { start: start, stop: stop, reveal: reveal, pref: pref, setPref: setPref, playing: function () { return playing; } };
+    return { start: start, stop: stop, reveal: reveal, pref: pref, setPref: setPref, playing: function () { return playing; }, isNight: function () { return nightInDamascus(new Date()); } };
   })();
 
   var btn = document.getElementById('soundBtn');
@@ -2628,7 +2741,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     if (Sound.playing()) { Sound.stop(); Sound.setPref(false); } else { Sound.setPref(true); Sound.start(); }
     paint();
   });
-  /* browsers let a page make sound only after a touch or a key: the first one starts the fountain */
+  /* browsers let a page make sound only after a touch or a key: the first one starts it */
   var EV = ['click', 'touchend', 'keydown'];
   function unlock(muffled) {
     EV.forEach(function (t) { document.removeEventListener(t, firstTouch, true); });
@@ -2645,6 +2758,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   var intro = document.getElementById('doorIntro');
   if (!intro || !root.classList.contains('door-on')) return;
   try { sessionStorage.setItem('wassel-door', '1'); } catch (e) { }
+  var tip = document.getElementById('doorTip');
+  if (tip) tip.textContent = Sound.isNight() ? 'المس الباب لتسمع ليل الشام' : 'المس الباب لتسمع عصافير الشام';
   var stage = 0, timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function open() {
