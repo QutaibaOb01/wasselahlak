@@ -87,6 +87,8 @@ form{display:flex;flex-direction:column;gap:14px}
 .list li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
 .list li span{color:var(--ink-2);font-size:14px}
 .list li b{font-variant-numeric:tabular-nums}
+.ord-end{display:flex;align-items:center;gap:12px}
+.ord-end a{font-weight:700;font-size:14px}
 .empty{font-size:14px;color:var(--ink-2)}
 .out{align-self:flex-start;background:none;border:0;padding:6px 0;font:600 14px var(--font-body);color:var(--error);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
@@ -166,7 +168,7 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
 <p class="or">أو</p>
 <a class="btn btn-line btn-block" href="index.html#build">كمّل كضيف</a>
 <p class="guest-why">الطلب كلو بيمشي عالواتساب، فما في داعي تسجّل إذا ما بدك.</p>
-<p class="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyNote">ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز وبسجلّ زبائن وصّل، لنتواصل معك عالواتساب بخصوص طلباتك. وما منشاركهن مع حدا.</span></p>
+<p class="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyNote">ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز وبسجلّ زبائن وصّل، لنتواصل معك عالواتساب بخصوص طلباتك. وما منشاركهن مع حدا. <a href="privacy.html">سياسة الخصوصية</a></span></p>
 </div>
 </div>
 
@@ -259,7 +261,8 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
     $('#famEmpty').hidden = fam.length > 0;
     var dfmt = null; try { dfmt = new Intl.DateTimeFormat('ar-SY', { day: 'numeric', month: 'long' }); } catch (e) { }
     $('#orderList').innerHTML = orders.map(function (o) {
-      return '<li><div><b dir="ltr">' + esc(o.code) + '</b> <span>' + esc((REL[o.rel] ? 'ل' + REL[o.rel] : '')) + (dfmt ? '، ' + dfmt.format(new Date(o.at)) : '') + '</span></div><b dir="ltr">$' + esc(o.total || o.amount) + '</b></li>';
+      var tk = /^[A-Za-z0-9_-]{22}$/.test(o.tk || '') ? o.tk : '';
+      return '<li><div><b dir="ltr">' + esc(o.code) + '</b> <span>' + esc((REL[o.rel] ? 'ل' + REL[o.rel] : '')) + (dfmt ? '، ' + dfmt.format(new Date(o.at)) : '') + '</span></div><div class="ord-end"><b dir="ltr">$' + esc(o.total || o.amount) + '</b>' + (tk ? '<a href="track.html#' + tk + '">تابع</a>' : '') + '</div></li>';
     }).join('');
     $('#orderEmpty').hidden = orders.length > 0;
   }
@@ -281,7 +284,7 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
   var armed = false, armTimer;
   $('#logout').addEventListener('click', function () {
     if (!armed) { armed = true; this.textContent = 'متأكد؟ اكبس كمان مرة لنمسح معلوماتك'; var b = this; clearTimeout(armTimer); armTimer = setTimeout(function () { armed = false; b.textContent = 'اطلع وامسح معلوماتي من هالجهاز'; }, 5000); return; }
-    try { localStorage.removeItem(PKEY); } catch (e) { }
+    try { localStorage.removeItem(PKEY); localStorage.removeItem('wassel-tracks'); } catch (e) { }
     armed = false; this.textContent = 'اطلع وامسح معلوماتي من هالجهاز';
     show(); $('#name').focus();
   });

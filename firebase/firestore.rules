@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // the dashboard: only Wassel's Google account (the real address is in the rules published on Firebase, not here)
+    // the dashboard: only Wassel's Google account
     function owner() {
       return request.auth != null
         && request.auth.token.email == 'WASSEL_GOOGLE_EMAIL'
@@ -15,7 +15,8 @@ service cloud.firestore {
     function siteOrder(d, id) {
       return d.keys().hasOnly(['code', 'status', 'createdAt', 'updatedAt', 'createdBy', 'budget', 'fee', 'total', 'currency',
                                'split', 'notes', 'shops', 'leftover', 'recipient', 'card', 'sender', 'spent', 'internal',
-                               'photos', 'history', 'source', 'demo'])
+                               'photos', 'history', 'source', 'demo', 'track'])
+        && (!('track' in d) || (d.track is string && d.track.matches('^[A-Za-z0-9_-]{22}$')))
         && d.code == id && d.status == 'new' && d.source == 'site' && d.demo == false && d.createdBy == null
         && num(d.budget, 1, 10000) && num(d.fee, 0, 2000) && num(d.total, 1, 12000) && d.currency == 'USD'
         && str(d.createdAt, 40) && str(d.updatedAt, 40)
@@ -39,7 +40,9 @@ service cloud.firestore {
     match /orders/{id} {
       allow read: if owner();
       allow create: if owner() || (id.matches('^W-[A-Z0-9]{4}$') && id != 'W-DEMO' && siteOrder(request.resource.data, id));
-      allow update: if owner() || (untouched(resource.data) && siteOrder(request.resource.data, id));
+      // a re-send has to carry the order's own tracking key, which only the customer's device knows
+      allow update: if owner() || (untouched(resource.data) && siteOrder(request.resource.data, id)
+                                   && request.resource.data.get('track', '') == resource.data.get('track', ''));
       allow delete: if false;
     }
 
@@ -60,9 +63,31 @@ service cloud.firestore {
         && (resource == null || request.resource.data.first == resource.data.first);
     }
 
-    // receipt and delivery photos
+    // receipt and delivery photos: opened one at a time by their random id, from the order's tracking page
     match /photos/{id} {
-      allow read, write: if owner();
+      allow get: if true;
+      allow list, write: if owner();
+    }
+
+    // the customer's tracking page: one small record per order, found only by its secret key
+    function siteTrack(d) {
+      return d.keys().hasOnly(['code', 'status', 'fam', 'when', 'paid', 'pay', 'budget', 'fee', 'total', 'spent',
+                               'left', 'rel', 'steps', 'photos', 'createdAt', 'updatedAt', 'by'])
+        && d.by == 'site' && d.code is string && d.code.matches('^W-[A-Z0-9]{4}$') && d.code != 'W-DEMO'
+        && d.status == 'new' && d.fam == '' && d.when == '' && d.paid == false && d.pay == '' && d.spent == null
+        && num(d.budget, 1, 10000) && num(d.fee, 0, 2000) && num(d.total, 1, 12000)
+        && str(d.left, 120) && str(d.rel, 40)
+        && d.steps is map && d.steps.keys().hasOnly(['new']) && str(d.steps.new, 40)
+        && d.photos == {'receipt': null, 'delivery': null}
+        && str(d.createdAt, 40) && str(d.updatedAt, 40);
+    }
+    match /track/{tk} {
+      allow get: if tk.matches('^[A-Za-z0-9_-]{22}$');
+      allow list: if false;
+      allow create: if owner() || (tk.matches('^[A-Za-z0-9_-]{22}$') && siteTrack(request.resource.data));
+      allow update: if owner() || (resource.data.by == 'site' && siteTrack(request.resource.data)
+                                   && request.resource.data.code == resource.data.code);
+      allow delete: if owner();
     }
 
     match /{document=**} {

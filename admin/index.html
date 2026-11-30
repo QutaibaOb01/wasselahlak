@@ -290,13 +290,13 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></g></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 18v2h16v-2"/></g></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></g></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></g></symbol>
 </defs></svg>
 
 <header class="top">
 <div class="wrap top-row">
 <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#door"/></svg><div><h1>لوحة وصّل</h1><span>دفتر الطلبات</span></div></div>
-<div class="top-actions"><span class="who" id="who"></span><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><button type="button" class="btn btn-top" id="feeBtn" disabled aria-label="الأسعار"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl">الأسعار</span></button><button type="button" class="btn btn-gold" id="newBtn" disabled><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>طلب جديد</button></div>
+<div class="top-actions"><span class="who" id="who"></span><button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="tt" dir="ltr"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></span></button><button type="button" class="btn btn-top" id="feeBtn" disabled aria-label="الأسعار والدفع"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl">الأسعار</span></button><button type="button" class="btn btn-gold" id="newBtn" disabled><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>طلب جديد</button></div>
 </div>
 </header>
 
@@ -319,7 +319,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 <div class="filters" role="group" aria-label="فلتر حسب الحالة" id="filters"></div>
 <div class="tools">
 <div class="search"><label class="sr-only" for="q">دوّر على طلب</label><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="دوّر بالرقم، الاسم، الموبايل أو المنطقة"></div>
-<button type="button" class="btn btn-line" id="copyTable"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نزّل Excel</button><button type="button" class="btn btn-line" id="peopleBtn">المسجّلين</button><button type="button" class="btn btn-line" id="backupBtn" disabled><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نسخة احتياطية</button><label class="btn btn-ghost" id="restoreLbl">استرجع من نسخة<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
+<button type="button" class="btn btn-line" id="copyTable"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نزّل Excel</button><button type="button" class="btn btn-line" id="peopleBtn">المسجّلين</button><button type="button" class="btn btn-line" id="alertBtn"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>تنبيه الطلبات</button><button type="button" class="btn btn-line" id="backupBtn" disabled><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>نسخة احتياطية</button><label class="btn btn-ghost" id="restoreLbl">استرجع من نسخة<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
 </div>
 </div>
 <p class="safety" id="safety" role="status"></p>
@@ -388,7 +388,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 
 <dialog class="modal" id="feeDlg" aria-labelledby="feeTitle">
 <form id="feeForm" novalidate style="display:flex;flex-direction:column;gap:12px">
-<h2 id="feeTitle" style="font-size:19px">سعر الخدمة والتوصيل</h2>
+<h2 id="feeTitle" style="font-size:19px">الأسعار والدفع</h2>
 <p class="note">بيتحسب على كل طلب: نسبة من مبلغ التسوّق، ومش أقل من الحد الأدنى.</p>
 <div class="grid2">
 <div class="field"><label for="feePct">النسبة ٪</label><input id="feePct" type="number" inputmode="decimal" min="0" max="50" step="0.5" dir="ltr"></div>
@@ -396,7 +396,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 </div>
 <p class="msg" id="feeEx"></p>
 <p class="err" id="feeErr"></p>
-<div class="inline" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" data-close>سكّر</button><button type="submit" class="btn btn-primary" id="feeSave">احفظ السعر</button></div>
+<div class="field"><label for="ppName">حسابك على PayPal.Me</label><input id="ppName" dir="ltr" autocomplete="off" spellcheck="false" placeholder="paypal.me/اسمك" aria-describedby="ppHelp ppErr"><p class="note" id="ppHelp">منه منعمل لكل طلب رابط دفع بمجموعه، بيروح للزبون عالواتساب وبيطلع زر «ادفع» بصفحة التتبّع. الزبون بيدفع بحسابه على PayPal، أو بالفيزا والماستركارد من جوّا PayPal.</p><p class="err" id="ppErr"></p></div>
+<div class="inline" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" data-close>سكّر</button><button type="submit" class="btn btn-primary" id="feeSave">احفظ</button></div>
 <div id="feeSite" class="card" hidden style="background:var(--stone)">
 <h3>انحفظ وصار عالموقع</h3>
 <p style="font-size:14px">الموقع والتطبيق بياخدوا السعر الجديد لحالهن خلال دقيقة. الطلبات اللي انبعتت قبل بتضل بسعرها.</p>
@@ -417,6 +418,23 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 </div>
 </dialog>
 
+<dialog class="sheet" id="alertDlg" aria-labelledby="alertTitle">
+<div class="sheet-in">
+<div class="sheet-head"><h2 id="alertTitle">تنبيه على موبايلك لكل طلب جديد</h2><button type="button" class="icon-btn" data-close aria-label="سكّر"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div class="sheet-body">
+<div class="card">
+<p style="font-size:15px">أول ما زبون يبعت طلب من الموقع، بيوصلك تنبيه على الموبايل فيه رقم الطلب والمجموع، ولما تكبسه بيفتح الطلب هون. مجاني، وبيضبط مرة وحدة.</p>
+<ol class="fsteps">
+<li><span class="n" aria-hidden="true">١</span><span class="t">نزّل تطبيق ntfy المجاني</span><div class="inline"><a class="btn btn-line btn-sm" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">من Google Play</a><a class="btn btn-ghost btn-sm" href="https://apps.apple.com/app/id1625396347" target="_blank" rel="noopener">من App Store</a></div></li>
+<li><span class="n" aria-hidden="true">٢</span><span class="t">اشترك بقناة وصّل</span><p class="note">من الموبايل نفسه اكبس «اشترك»، بيفتح التطبيق على القناة. وإذا ما فتح: افتح ntfy، اكبس +، والصق اسم القناة.</p><div class="inline"><a class="btn btn-primary btn-sm" href="ntfy://ntfy.sh/wassel-v2cdbg9arrgbghdqnaww?display=%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%B5%D9%91%D9%84">اشترك</a><button type="button" class="btn btn-ghost btn-sm" data-copy="wassel-v2cdbg9arrgbghdqnaww"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>انسخ اسم القناة</button></div><p class="msg" dir="ltr" style="text-align:left">wassel-v2cdbg9arrgbghdqnaww</p></li>
+<li><span class="n" aria-hidden="true">٣</span><span class="t">جرّب</span><div class="inline"><button type="button" class="btn btn-line btn-sm" id="alertTest"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>ابعت تنبيه تجربة</button><span class="saved" id="alertMsg" role="status"></span></div></li>
+</ol>
+<p class="note">خلّي اسم القناة إلك وبس: أي حدا بيعرفه بيقدر يشترك فيها ويشوف أرقام الطلبات ومجاميعها. وبالتطبيق، طفّي «توفير البطارية» لـ ntfy لتوصلك التنبيهات على طول.</p>
+</div>
+</div>
+</div>
+</dialog>
+
 <footer class="foot" id="foot" hidden><span id="syncNote">الطلبات بتتحدّث لحالها كل شوي.</span><button type="button" class="linkish" id="logoutBtn">اطلع من اللوحة على هالجهاز</button></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -427,6 +445,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 
   /* ===== إعدادات: خلّيها متل إعدادات الموقع ===== */
   var FEE_PERCENT = 10, FEE_MIN = 3;
+  var SITE_URL = 'https://qutaibaob01.github.io/wasselahlak/';
+  var ALERT_TOPIC = 'wassel-v2cdbg9arrgbghdqnaww';   // نفس الاسم اللي بالموقع
   /* ============================================ */
 
   var STATUSES = [
@@ -648,6 +668,9 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   var dtFmt = (function () { try { return new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); } catch (e) { return null; } })();
   function when(iso) { if (!iso) return '—'; var d = new Date(iso); if (isNaN(d)) return '—'; return dtFmt ? dtFmt.format(d) : d.toLocaleString(); }
   function newCode() { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '', r = new Uint32Array(4); try { crypto.getRandomValues(r); } catch (e) { for (var k = 0; k < 4; k++) r[k] = Math.floor(Math.random() * 4294967295); } for (var i = 0; i < 4; i++) s += A[r[i] % A.length]; return 'W-' + s; }
+  /* 16 random bytes: the key to an order's tracking page */
+  function newToken() { var b = new Uint8Array(16), s = ''; try { crypto.getRandomValues(b); } catch (e) { for (var k = 0; k < 16; k++) b[k] = Math.floor(Math.random() * 256); } for (var i = 0; i < 16; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function trackLink(o) { return o && /^[A-Za-z0-9_-]{22}$/.test(o.track || '') ? SITE_URL + 'track.html#' + o.track : ''; }
   function byId(id) { for (var i = 0; i < orders.length; i++) if (orders[i].id === id) return orders[i]; return null; }
 
 
@@ -715,7 +738,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     switch (f.state) {
       case 'asked': return hi + 'بعتنا ' + lam(Y) + ' لنتفق ' + w + ' عالوقت، ومنخبرك أول ما ' + g(o, 'تردّ', 'يردّ', 'يردّوا') + '.';
       case 'ok': return hi + 'حكينا مع ' + Y + ' و' + (f.when ? g(o, 'ثبّتت', 'ثبّت', 'ثبّتوا') + ' معنا التوصيل ' + f.when + '.' : 'اتفقنا ' + w + ' عالوقت.') + said +
-        (safeLink(payOf(o).link) ? '\nهيك منثبّت طلبك ' + code + '. هي رابط الدفع:\n' + safeLink(payOf(o).link) + '\nبالبطاقة أو Apple Pay أو Google Pay، وأول ما تدفع منبلّش نتسوّق.' : '\nهيك منثبّت طلبك ' + code + '. منبعتلك رابط الدفع هلّق، وأول ما تدفع منبلّش نتسوّق.');
+        (payLinkOf(o) ? '\nهيك منثبّت طلبك ' + code + '. هي رابط الدفع:\n' + payLinkOf(o) + '\n' + payHow(payLinkOf(o)) + '، وأول ما تدفع منبلّش نتسوّق.' : '\nهيك منثبّت طلبك ' + code + '. منبعتلك رابط الدفع هلّق، وأول ما تدفع منبلّش نتسوّق.');
       case 'later': return hi + 'حكينا مع ' + Y + '، و' + g(o, 'طلبت', 'طلب', 'طلبوا') + ' نأجّل التوصيل ' + (f.when ? lam(f.when) : 'ليوم تاني') + ' لأنو اليوم ما ' + g(o, 'بيناسبها', 'بيناسبه', 'بيناسبهن') + '.' + said +
         (f.when ? '\nمنثبّت طلبك ' + code + ' على هالموعد؟' : '\nرح نتفق ' + w + ' عالموعد ومنخبرك.');
       case 'noanswer': return hi + 'بعتنا ' + lam(Y) + (r.phone ? ' على ' + r.phone : '') + ' لنتفق ' + w + ' عالوقت، ولسا ما ' + g(o, 'ردّت', 'ردّ', 'ردّوا') + '.' +
@@ -884,6 +907,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       card: v('nCard'), sender: { name: v('nSName'), phone: v('nSPhone') },
       spent: null, internal: '', photos: { receipt: null, delivery: null },
       history: [{ status: 'new', at: now, by: meId || null }],
+      track: (($('#paste').value.match(/track\.html#([A-Za-z0-9_-]{22})/) || [])[1]) || newToken(),
       source: $('#paste').value.trim() ? 'whatsapp' : 'manual',
       demo: code === 'W-DEMO'
     };
@@ -974,7 +998,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   }
 
   /* ---------- order sheet ---------- */
-  function statusMsg(o) {
+  function statusMsg(o) { var t = statusText(o), l = trackLink(o); return l && o.status !== 'cancelled' ? t + '\nتابع طلبك من هون: ' + l : t; }
+  function statusText(o) {
     var r = o.recipient || {}, s = o.sender || {}, hi = 'مرحبا' + (s.name ? ' ' + s.name : '') + '، ';
     var spent = o.spent != null && o.spent !== '' ? '، وصرفنا $' + o.spent + ' من أصل $' + o.budget : '';
     switch (o.status) {
@@ -1017,7 +1042,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
         return '<button type="button"' + cls + ' data-status="' + id + '" aria-pressed="' + (o.status === id) + '"' + (canWrite ? '' : ' disabled') + '>' + (i < cur ? '<svg class="i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-check"/></svg>' : '') + stOf(id).label + '</button>';
       }).join('') + '</div>' +
       (o.status !== 'cancelled' ? '<button type="button" class="btn btn-ghost" data-status="cancelled" style="align-self:flex-start"' + (canWrite ? '' : ' disabled') + '>إلغاء الطلب</button>' : '<button type="button" class="btn btn-ghost" data-status="new" style="align-self:flex-start"' + (canWrite ? '' : ' disabled') + '>رجّعه لجديد</button>') +
-      (o.status === 'new' && famOf(o).state !== 'ok' ? '<p class="st-hint">قبل «عم نتسوّق»: ثبّت الوقت مع الأهل تحت، وخبّر الزبون.</p>' : '') + '</div>' +
+      (o.status === 'new' && famOf(o).state !== 'ok' ? '<p class="st-hint">قبل «عم نتسوّق»: ثبّت الوقت مع الأهل تحت، وخبّر الزبون.</p>' : '') +
+      (trackLink(o) ? '<div class="inline"><span class="note">صفحة التتبّع للزبون بتتحدّث لحالها مع كل تغيير:</span><a class="btn btn-ghost btn-sm" href="' + esc(trackLink(o)) + '" target="_blank" rel="noopener">افتحها</a><button type="button" class="btn btn-ghost btn-sm" data-copy="' + esc(trackLink(o)) + '"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>انسخ الرابط</button></div>' : '') + '</div>' +
       famCard(o) +
       payCard(o) +
       '<div class="card"><h3>التسوّق</h3><div class="money"><div><span>المبلغ</span><strong class="num">' + usd(o.budget) + '</strong></div><div><span>الرسوم</span><strong class="num">' + usd(o.fee) + '</strong></div><div><span>المجموع</span><strong class="num">' + usd(o.total) + '</strong></div></div>' +
@@ -1102,7 +1128,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     $('#feeEx').textContent = [25, 50, 100, 200].map(function (a) { return 'طلب بـ ' + u(a) + ': الرسوم ' + u(f(a)); }).join('\n');
   }
   function openFees() {
-    $('#feePct').value = FEE_PERCENT; $('#feeMin').value = FEE_MIN;
+    $('#feePct').value = FEE_PERCENT; $('#feeMin').value = FEE_MIN; $('#ppName').value = PAYPAL ? 'paypal.me/' + PAYPAL : ''; $('#ppErr').textContent = '';
     $('#feeErr').textContent = ''; $('#feeSite').hidden = true;
     feeExample();
     $('#feeDlg').showModal();
@@ -1113,6 +1139,11 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     if (p == null || p < 0 || p > 50) { $('#feeErr').textContent = 'النسبة لازم تكون بين 0 و50.'; $('#feePct').focus(); return; }
     if (m == null || m < 0 || m > 100) { $('#feeErr').textContent = 'الحد الأدنى لازم يكون بين 0 و100 دولار.'; $('#feeMin').focus(); return; }
     $('#feeErr').textContent = '';
+    var ppRaw = $('#ppName').value.trim(), pp = ppName(ppRaw);
+    if (ppRaw && !pp) { $('#ppErr').textContent = 'اكتب رابط PayPal.Me متل paypal.me/اسمك، أو الاسم لحاله.'; $('#ppName').focus(); return; }
+    $('#ppErr').textContent = '';
+    if (pp !== PAYPAL) enqueue('settings-pay', function () { return db.doc('settings/pay').set({ paypal: pp, updatedAt: new Date().toISOString(), by: meId || null }); })
+      .then(function () { toast(pp ? 'كل طلب صار إلو رابط دفع PayPal بمجموعه.' : 'وقفنا روابط PayPal التلقائية.'); }).catch(function () { $('#ppErr').textContent = 'ما انحفظ حساب PayPal. جرّب كمان مرة.'; });
     var btn = $('#feeSave'); btn.disabled = true;
     enqueue('settings', function () { return db.doc('settings/fees').set({ percent: p, min: m, updatedAt: new Date().toISOString(), by: meId || null }); })
       .then(function () { FEE_PERCENT = p; FEE_MIN = m; $('#feeSite').hidden = false; toast('انحفظ السعر، وبيوصل للموقع خلال دقيقة.'); })
@@ -1124,19 +1155,32 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
 
   /* ---------- payment: a link from the payment gateway, sent on WhatsApp ---------- */
   function payOf(o) { return o.payment || {}; }
-  function safeLink(u) { u = String(u || '').trim(); return /^https:\/\/\S+$/.test(u) ? u : ''; }
+  function safeLink(u) { u = String(u || '').trim(); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ''; }
+  /* PayPal.Me: Wassel's name there, set once from «الأسعار والدفع» */
+  var PAYPAL = '', payReady = false;
+  function ppName(v) { var m = String(v || '').trim().replace(/^@/, '').match(/^(?:https?:\/\/)?(?:www\.)?(?:paypal\.me\/|paypal\.com\/paypalme\/)?([A-Za-z0-9._-]{1,40})\/?$/i); return m ? m[1] : ''; }
+  function paypalLink(o) {
+    var t = o.total != null && o.total !== '' ? +o.total : +o.budget;
+    if (!PAYPAL || !(t > 0)) return '';
+    t = Math.round(t * 100) / 100;
+    return 'https://paypal.me/' + PAYPAL + '/' + (t % 1 ? t.toFixed(2) : String(t)) + 'USD';
+  }
+  function payLinkOf(o) { return safeLink(payOf(o).link) || paypalLink(o); }
+  function isPayPal(u) { return /^https:\/\/(www\.)?(paypal\.me|paypal\.com)\//i.test(u || ''); }
+  function payHow(u) { return isPayPal(u) ? 'بتدفع بـ PayPal: بحسابك، أو بالفيزا والماستركارد من جوّا PayPal' : 'بالبطاقة (فيزا أو ماستركارد)، أو Apple Pay وGoogle Pay إذا موبايلك بيدعمهن'; }
   function payMsg(o) {
-    var s = o.sender || {}, link = safeLink(payOf(o).link), total = o.total != null ? o.total : o.budget;
+    var s = o.sender || {}, link = payLinkOf(o), total = o.total != null ? o.total : o.budget;
     if (!link) return '';
     return 'مرحبا' + (s.name ? ' ' + s.name : '') + '، هي رابط الدفع لطلبك ' + o.id + (total != null ? '، المجموع $' + total : '') + ':\n' + link +
-      '\nفيك تدفع بالبطاقة (فيزا أو ماستركارد)، أو Apple Pay وGoogle Pay إذا موبايلك بيدعمهن. أول ما يوصل الدفع منبلّش نتسوّق.';
+      '\n' + payHow(link) + '.' + (isPayPal(link) ? ' اكتب رقم الطلب ' + o.id + ' بالملاحظة إذا فيك.' : '') + ' أول ما يوصل الدفع منبلّش نتسوّق.' +
+      (trackLink(o) ? '\nوبتتابع طلبك من هون: ' + trackLink(o) : '');
   }
   function payCard(o) {
-    var p = payOf(o), link = safeLink(p.link), sp = intlPhone((o.sender || {}).phone), msg = payMsg(o), dis = canWrite ? '' : ' disabled';
+    var p = payOf(o), link = payLinkOf(o), auto = !safeLink(p.link) && !!link, sp = intlPhone((o.sender || {}).phone), msg = payMsg(o), dis = canWrite ? '' : ' disabled';
     return '<div class="card" id="payCard"><div class="fam-head"><h3>الدفع</h3><span class="fpill ' + (p.paid ? 'f-ok' : 'f-none') + '">' + (p.paid ? 'انقبض المبلغ' : 'لسا ما انقبض') + '</span></div>' +
-      '<div class="field"><label for="payLink">رابط الدفع</label><input id="payLink" type="url" inputmode="url" dir="ltr" placeholder="https://… من بوابة الدفع" value="' + esc(p.link || '') + '"' + dis + '></div>' +
-      (p.link && !link ? '<p class="err">الرابط لازم يبلّش بـ https://</p>' : '') +
-      (msg ? '<p class="msg">' + esc(msg) + '</p>' : '<p class="note">اعمل رابط دفع بقيمة المجموع ' + usd(o.total) + ' من بوابة الدفع (متل PayTabs أو HyperPay)، والصقه هون. الزبون بيدفع بالفيزا أو Apple Pay أو Google Pay من صفحتهن.</p>') +
+      '<div class="field"><label for="payLink">رابط الدفع' + (auto ? ' <span class="note">(تلقائي من PayPal بالمجموع، والصق رابط تاني إذا بدك تبدّله)</span>' : '') + '</label><input id="payLink" type="url" inputmode="url" dir="ltr" placeholder="' + (PAYPAL ? esc(paypalLink(o) || 'https://paypal.me/' + PAYPAL) : 'https://… رابط دفع') + '" value="' + esc(p.link || '') + '"' + dis + '></div>' +
+      (p.link && !safeLink(p.link) ? '<p class="err">الرابط لازم يبلّش بـ https://</p>' : '') +
+      (msg ? '<p class="msg">' + esc(msg) + '</p>' : '<p class="note">حطّ حسابك على PayPal.Me من «الأسعار والدفع» فوق، ومنعمل رابط دفع لكل طلب بمجموعه ' + usd(o.total) + ' لحاله. أو الصق هون رابط دفع من أي بوابة.</p>') +
       '<div class="inline">' +
       (msg ? '<a class="btn btn-primary btn-sm" data-pay-send href="' + (sp ? 'https://wa.me/' + sp + '?text=' + encodeURIComponent(msg) : '#') + '" target="_blank" rel="noopener" aria-disabled="' + (!sp || !canWrite) + '"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>' + (sp ? 'ابعت الرابط للزبون' : 'ضيف واتساب الزبون تحت') + '</a>' : '') +
       '<button type="button" class="btn btn-ghost btn-sm" data-paid' + dis + '>' + (p.paid ? 'رجّعها «لسا ما انقبض»' : 'انقبض المبلغ') + '</button></div>' +
@@ -1148,6 +1192,49 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     var paid = !payOf(o).paid, now = new Date().toISOString();
     patch(id, { payment: { paid: paid, paidAt: paid ? now : null }, history: (o.history || []).concat([{ kind: paid ? 'paid' : 'unpaid', at: now, by: meId || null }]).slice(-40) })
       .then(function () { toast(paid ? id + ': انقبض المبلغ' : id + ': رجع «لسا ما انقبض»'); }).catch(function () { });
+  }
+
+  /* ---------- the customer's tracking page: a small public copy of where the order stands ---------- */
+  var syncing = {};
+  function pubOf(o) {
+    var f = famOf(o), p = payOf(o), r = o.recipient || {}, steps = {}, st = STATUSES.some(function (x) { return x.id === o.status; }) ? o.status : 'new', cur = FLOW.indexOf(st);
+    (o.history || []).forEach(function (h) { if (!h.kind && h.status && (FLOW.indexOf(h.status) > -1 || h.status === 'cancelled') && h.at) steps[h.status] = h.at; });
+    if (!steps.new) steps.new = o.createdAt || '';
+    if (st !== 'cancelled') { FLOW.forEach(function (id, i) { if (i > cur) delete steps[id]; }); delete steps.cancelled; }
+    var n = function (v) { return v == null || v === '' || isNaN(v) ? null : +v; };
+    return {
+      code: o.id, status: st, fam: FAM[f.state] ? f.state : '', when: f.state === 'ok' || f.state === 'later' ? String(f.when || '') : '',
+      paid: !!p.paid, pay: p.paid ? '' : payLinkOf(o),
+      budget: n(o.budget), fee: n(o.fee), total: n(o.total), spent: n(o.spent),
+      left: String(o.leftover || ''), rel: String(r.rel || ''), steps: steps,
+      photos: { receipt: (o.photos && o.photos.receipt) || null, delivery: (o.photos && o.photos.delivery) || null },
+      createdAt: o.createdAt || ''
+    };
+  }
+  function syncTracks() {
+    if (!db || !canWrite || !payReady) return;
+    orders.forEach(function (o) {
+      if (o.demo || o.archived) return;
+      var tk = /^[A-Za-z0-9_-]{22}$/.test(o.track || '') ? o.track : null, sig = JSON.stringify(pubOf(o));
+      if ((tk && o.trackSig === sig) || syncing[o.id] === sig) return;
+      syncing[o.id] = sig;
+      var key = tk || newToken(), doc = JSON.parse(sig);
+      doc.updatedAt = new Date().toISOString(); doc.by = 'wassel';
+      var prev = queues[o.id] || Promise.resolve();
+      var next = prev.catch(function () { }).then(function () { return withRetry(function () { return db.doc('track/' + key).set(doc); }); })
+        .then(function () { var d = { trackSig: sig }; if (!tk) d.track = key; return withRetry(function () { return db.doc('orders/' + o.id).update(d); }); });
+      queues[o.id] = next.catch(function () { });
+      next.catch(function () { if (syncing[o.id] === sig) delete syncing[o.id]; });
+    });
+  }
+
+  /* ---------- a push on the phone for every new order: the free ntfy app ---------- */
+  function alertTest() {
+    var m = $('#alertMsg');
+    try {
+      fetch('https://ntfy.sh/', { method: 'POST', mode: 'no-cors', credentials: 'omit', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'تجربة من لوحة وصّل', message: 'إذا وصلك هالتنبيه، فكل طلب جديد رح يوصلك متله.', priority: 4, tags: ['bell'], click: SITE_URL + 'admin/' }) })
+        .then(function () { m.textContent = 'انبعت. لازم يوصلك خلال ثواني.'; }, function () { m.textContent = 'ما قدرنا نبعته. تأكد من الإنترنت.'; });
+    } catch (e) { m.textContent = 'هالمتصفح ما بيقدر يبعت التنبيه.'; }
   }
 
   /* ---------- keeping every order: archive, backups, restore ---------- */
@@ -1207,8 +1294,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     }).catch(function () { toast('ما قدرنا نجهّز النسخة. جرّب كمان مرة.'); }).then(function () { btn.disabled = false; });
   }
   var XL_HEAD = ['رقم الطلب', 'التاريخ', 'الحالة', 'الأهل', 'الدفع', 'الزبون', 'واتساب الزبون', 'المستلم', 'القرابة', 'موبايل المستلم', 'المنطقة', 'العنوان', 'أحسن وقت',
-    'المبلغ $', 'الرسوم $', 'المجموع $', 'المصروف $', 'شو نشتري', 'المحلات', 'ملاحظات الزبون', 'إذا ضل شي', 'رسالة الكرت', 'ملاحظات داخلية', 'المصدر', 'الأرشيف', 'آخر تعديل'];
-  var XL_W = [11, 17, 12, 22, 9, 16, 18, 16, 10, 18, 14, 28, 12, 10, 10, 11, 11, 30, 22, 30, 20, 30, 26, 13, 10, 17];
+    'المبلغ $', 'الرسوم $', 'المجموع $', 'المصروف $', 'شو نشتري', 'المحلات', 'ملاحظات الزبون', 'إذا ضل شي', 'رسالة الكرت', 'ملاحظات داخلية', 'المصدر', 'الأرشيف', 'آخر تعديل', 'رابط التتبّع'];
+  var XL_W = [11, 17, 12, 22, 9, 16, 18, 16, 10, 18, 14, 28, 12, 10, 10, 11, 11, 30, 22, 30, 20, 30, 26, 13, 10, 17, 44];
   var SRC = { site: 'الموقع', whatsapp: 'رسالة واتساب', manual: 'باليد' };
   function xd(iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d.getTime()) ? '' : d; }
   function xn(v) { return v == null || v === '' || isNaN(v) ? '' : +v; }
@@ -1216,7 +1303,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     var r = o.recipient || {}, s = o.sender || {};
     return [o.id, xd(o.createdAt), stOf(o.status).label, famText(o), payOf(o).paid ? 'مدفوع' : '', s.name, s.phone, r.name, r.rel, r.phone, r.area, r.addr, r.time,
       xn(o.budget), xn(o.fee), xn(o.total), xn(o.spent), (o.split || []).map(function (x) { return x.cat + ' $' + x.amount; }).join('، '),
-      o.shops, o.notes, o.leftover, o.card, o.internal, SRC[o.source] || '', o.archived ? 'بالأرشيف' : '', xd(o.updatedAt)];
+      o.shops, o.notes, o.leftover, o.card, o.internal, SRC[o.source] || '', o.archived ? 'بالأرشيف' : '', xd(o.updatedAt), trackLink(o)];
   }
   function exportTable() {
     var btn = $('#copyTable'); btn.disabled = true; toast('عم نجهّز ملف الإكسل…');
@@ -1294,6 +1381,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   function bind() {
     $('#newBtn').addEventListener('click', function () { openNew('paste'); });
     $('#feeBtn').addEventListener('click', openFees);
+    $('#alertBtn').addEventListener('click', function () { $('#alertMsg').textContent = ''; $('#alertDlg').showModal(); });
+    $('#alertTest').addEventListener('click', alertTest);
     $('#feeForm').addEventListener('submit', saveFees);
     $('#feeForm').addEventListener('input', feeExample);
     $('#parseBtn').addEventListener('click', fillFromPaste);
@@ -1410,10 +1499,17 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
       $('#newBtn').disabled = false; $('#feeBtn').disabled = false; $('#newBtn').hidden = false; $('#feeBtn').hidden = false; $('#backupBtn').disabled = false; $('#restoreLbl').hidden = false;
       noticeNew();
       render();
+      syncTracks();
       openFromHash();
       if (!pricesWatched) {
         pricesWatched = true;
         db.doc('settings/backup').onSnapshot(function (s3) { backupInfo = s3 && s3.exists ? s3.data() : null; renderSafety(); });
+        db.doc('settings/pay').onSnapshot(function (s4) {
+          var d = s4 && s4.exists ? s4.data() : null;
+          PAYPAL = ppName(d && d.paypal); payReady = true;
+          if (openId && $('#ordDlg').open) renderOrder(true);
+          syncTracks();
+        }, function () { payReady = true; syncTracks(); });
         db.doc('settings/fees').onSnapshot(function (s2) {
           var d = s2 && s2.exists ? s2.data() : null;
           if (d && isFinite(d.percent) && isFinite(d.min)) { FEE_PERCENT = +d.percent; FEE_MIN = +d.min; }

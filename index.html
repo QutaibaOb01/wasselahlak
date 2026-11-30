@@ -333,6 +333,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .hint{font-size:13px;color:var(--ink-2);line-height:1.7}
 .after{background:var(--primary-tint);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.7}
 .after .row{display:flex;flex-wrap:wrap;gap:8px}
+a.small-btn{text-decoration:none}
 .small-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--primary);background:var(--paper);color:var(--primary-text);font-weight:700;font-size:14px;cursor:pointer}
 .copy-out{width:100%;min-height:120px;font:14px/1.6 var(--font-body);border:1px solid var(--line);border-radius:10px;padding:10px}
 
@@ -764,11 +765,12 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <div class="sum-rec" id="sumRec"></div>
 <p class="err" id="sendErr"></p>
 <a class="btn btn-primary btn-block" id="sendBtn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>ابعت الطلب عالواتساب</a>
-<p class="hint">رح ينفتح الواتساب برسالة فيها طلبك ورقمه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط دفع آمن.</p>
+<p class="hint">رح ينفتح الواتساب برسالة فيها طلبك ورقمه ورابط تتبّعه. قبل ما نثبّته منحكي مع أهلك ومنتفق معهن عالوقت، وبعدها منبعتلك ردّهن ورابط الدفع بـ PayPal. لما تبعت الطلب، بتكون موافق على <a href="terms.html">الشروط</a> و<a href="privacy.html">سياسة الخصوصية</a>.</p>
 <div class="after" id="afterSend" hidden>
 <p>انفتح الواتساب برسالة طلبك <b id="afterCode"></b>؟ إذا ما انفتح، انسخ الطلب وابعته إلنا.</p>
 <div class="row">
 <button type="button" class="small-btn" id="copyBtn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>انسخ الطلب</span></button>
+<a class="small-btn" id="trackLink" href="track.html"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>تابع طلبك</a>
 <button type="button" class="small-btn" id="newOrder"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>طلب جديد</button>
 </div>
 <textarea class="copy-out" id="copyOut" readonly hidden aria-label="نص الطلب"></textarea>
@@ -851,7 +853,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 <p>من قلبك لباب بيتهم. منتسوّق لأهلك بسوريا على قد ميزانيتك، ومنوصّل مع صورة الفاتورة والتسليم.</p>
 </div>
 <nav class="foot-col" aria-label="الموقع"><h3>الموقع</h3><ul><li><a href="#how">كيف منشتغل</a></li><li><a href="#build">جهّز طلبك</a></li><li><a href="#ideas">أفكار جاهزة</a></li></ul></nav>
-<nav class="foot-col" aria-label="مساعدة"><h3>مساعدة</h3><ul><li><a href="#faq">أسئلة</a></li><li><a href="#areas">وين منوصّل</a></li></ul></nav>
+<nav class="foot-col" aria-label="مساعدة"><h3>مساعدة</h3><ul><li><a href="track.html">تتبّع طلبك</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#areas">وين منوصّل</a></li><li><a href="terms.html">الشروط والاسترجاع</a></li><li><a href="privacy.html">الخصوصية</a></li></ul></nav>
 <div class="foot-col"><h3>تواصل معنا</h3><ul><li><a id="waFoot" href="https://wa.me/" target="_blank" rel="noopener">واتساب</a></li><li id="waNumText"></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© ٢٠٢٦ وصّل لأهلك</span><span>دمشق وريفها</span></div>
@@ -894,6 +896,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
   var WHATSAPP_NUMBER = '962798313778';      // رقم واتساب وصّل بالصيغة الدولية بلا + ولا مسافات، مثلاً 962790000000
   var FEE_PERCENT = 10;          // رسوم الخدمة والتوصيل كنسبة من المبلغ
   var FEE_MIN = 3;               // أقل رسوم بالدولار
+  var SITE_URL = 'https://qutaibaob01.github.io/wasselahlak/';   // عنوان الموقع، لرابط «تابع طلبك» بالواتساب
+  var ALERT_TOPIC = 'wassel-v2cdbg9arrgbghdqnaww';             // تنبيه «طلب جديد» على موبايلك بتطبيق ntfy (خلّيه سرّي)
   var AMOUNTS = [25, 50, 75, 100, 150, 200];
   var MIN_AMOUNT = 10, MAX_AMOUNT = 2000;
   var CATS = [
@@ -952,7 +956,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
 
   var KEY = 'wassel-order-v2';
   var state = {
-    code: '', amount: 50, rel: 'mom', cats: ['pantry', 'produce', 'meat'], split: {}, step: 1,
+    code: '', track: '', amount: 50, rel: 'mom', cats: ['pantry', 'produce', 'meat'], split: {}, step: 1,
     notes: '', leftover: LEFTOVER[0],
     form: { rName: '', rPhone: '', rArea: '', rAddr: '', time: TIMES[0], msg: '', sName: '', shops: '' }
   };
@@ -1003,6 +1007,14 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     for (var i = 0; i < 4; i++) s += A[r[i] % A.length];
     return 'W-' + s;
   }
+  /* 16 random bytes: the order's tracking page opens with this and nothing else */
+  function newToken() {
+    var b = new Uint8Array(16), s = '';
+    try { crypto.getRandomValues(b); } catch (e) { for (var k = 0; k < 16; k++) b[k] = Math.floor(Math.random() * 256); }
+    for (var i = 0; i < 16; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function trackUrl() { return SITE_URL + 'track.html#' + state.track; }
 
   function autoSplit() {
     var sel = state.cats.filter(catOf), total = state.amount, split = {};
@@ -1021,7 +1033,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     var src = data && data.code ? data : null;
     if (!src) { try { src = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { src = null; } }
     if (src) {
-      if (typeof src.code === 'string' && /^W-[A-Z0-9]{4}$/.test(src.code)) state.code = src.code;
+      if (typeof src.code === 'string' && /^W-[A-Z0-9]{4}$/.test(src.code)) { state.code = src.code; if (typeof src.track === 'string' && /^[A-Za-z0-9_-]{22}$/.test(src.track)) state.track = src.track; }
       var a = parseInt(src.amount, 10); if (a >= MIN_AMOUNT && a <= MAX_AMOUNT) state.amount = a;
       if (src.rel) state.rel = relOf(src.rel).id;
       if (Array.isArray(src.cats)) state.cats = src.cats.filter(catOf);
@@ -1032,6 +1044,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       if (src.form) Object.keys(state.form).forEach(function (k) { if (typeof src.form[k] === 'string') state.form[k] = src.form[k]; });
     }
     if (!state.code) state.code = newCode();
+    if (!/^[A-Za-z0-9_-]{22}$/.test(state.track || '')) state.track = newToken();
     if (allocated() > state.amount || !Object.keys(state.split).length) autoSplit();
   }
 
@@ -1068,7 +1081,9 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       ['كيف بعرف إنو المبلغ انصرف كله؟', 'منبعتلك صورة الفاتورة مع صورة التسليم، وبتشوف شو انشترى وبقديش.'],
       ['شو بصير إذا ضل شي من المبلغ؟', 'إنت بتختار وقت الطلب: يا منزيد شي على ذوقنا، يا منخلّيه رصيد إلك للطلب الجاي.'],
       ['قديش الرسوم؟', feeFaqText(), 'faqFee'],
-      ['كيف بدفع؟', 'بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع آمن بالبطاقة. فيك تدفع من أي بلد.'],
+      ['كيف بدفع؟', 'بعد ما نتفق مع أهلك عالوقت، منبعتلك رابط دفع PayPal بالمبلغ. بتدفع فيه بحسابك، أو بالفيزا والماستركارد من جوّا PayPal. ورقم بطاقتك ما منشوفه أبداً.'],
+      ['كيف بعرف وين صار طلبي؟', 'مع كل طلب بيوصلك رابط «تابع طلبك». بتشوف فيه إذا أهلك ثبّتوا الوقت، والدفع، والتسوّق، والتوصيل، وصور الفاتورة والتسليم. ولقيت كل طلباتك من هالجهاز بصفحة <a href="track.html">تتبّع الطلب</a>.'],
+      ['فيني ألغي الطلب؟', 'أكيد. قبل ما تدفع بتلغيه بكلمة عالواتساب. وبعد الدفع وقبل ما نبلّش نتسوّق، بترجعلك مصاريك كاملة. التفاصيل بـ<a href="terms.html#refund">شروط الإلغاء والاسترجاع</a>.'],
       ['أهلي كبار وما بيعرفوا بالتكنولوجيا، بيلزمهن شي؟', 'أبداً. ما بيلزمهن تطبيق ولا موبايل ذكي، بس رقم تلفون نحكي معهن عليه لنتفق عالوقت.'],
       ['شو إذا ما كان حدا بالبيت؟', 'قبل ما نثبّت الطلب منحكي مع أهلك ومنتفق معهن عالوقت، ومنخبرك شو ردّوا. إذا اليوم ما بيناسبهن منأجّل لليوم اللي بيختاروه، وإذا ما ردّوا منحكيك لنلاقي حدا يستلم.'],
       ['فيني اختار المحلات اللي بتجيبوا منها؟', 'أكيد. اكتب أسماء المحلات بخانة «المحلات» وإنت عم تجهّز الطلب، ومنجيب منها إذا كانت بدمشق أو ريفها. وإذا محل مسكّر أو بعيد، منسألك قبل ما نبدّل.']
@@ -1213,6 +1228,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     if (f.msg.trim()) { L.push(''); L.push('رسالة الكرت: ' + line(f.msg)); }
     L.push('');
     L.push('من: ' + (line(f.sName) || '-'));
+    L.push('');
+    L.push('تابع طلبك: ' + trackUrl());
     return L.join('\n');
   }
   /* the same order as a database record, shaped the way the dashboard keeps it */
@@ -1228,16 +1245,42 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       recipient: { name: cut(f.rName, 80), rel: cut(r.label, 40), phone: cut(f.rPhone, 40), area: cut(f.rArea, 80), addr: cut(f.rAddr, 300), time: cut(f.time, 40) },
       card: cut(f.msg, 300), sender: { name: cut(f.sName, 80), phone: cut(p && p.phone, 40) },
       spent: null, internal: '', photos: { receipt: null, delivery: null },
-      history: [{ status: 'new', at: now, by: null }], source: 'site', demo: false
+      history: [{ status: 'new', at: now, by: null }], source: 'site', demo: false, track: state.track
+    };
+  }
+  /* what the customer's tracking page shows: no names, numbers or addresses */
+  function trackDoc() {
+    var r = relOf(state.rel), now = new Date().toISOString(), fe = fee(state.amount);
+    return {
+      code: state.code, status: 'new', fam: '', when: '', paid: false, pay: '',
+      budget: state.amount, fee: fe, total: state.amount + fe, spent: null,
+      left: cut(state.leftover, 120), rel: cut(r.label, 40), steps: { new: now },
+      photos: { receipt: null, delivery: null }, createdAt: now, updatedAt: now, by: 'site'
     };
   }
   /* sent twice before Wassel touches it: the database keeps the latest copy */
   function saveOrder() {
-    var o = orderDoc(), body = { fields: fsFields(o) };
+    var o = orderDoc(), body = { fields: fsFields(o) }, t = { fields: fsFields(trackDoc()) }, tk = state.track;
+    fsSend('POST', 'track?documentId=' + tk, t).then(function (r) {
+      if (r && r.status === 409) return fsSend('PATCH', 'track/' + tk + '?currentDocument.exists=true', t);
+    });
     return fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), body).then(function (r) {
       if (r && r.status === 409) return fsSend('PATCH', 'orders/' + encodeURIComponent(o.code) + '?currentDocument.exists=true', body);
+      /* a database that does not know tracking keys yet still gets the order */
+      if (r && r.status === 403) { var o2 = JSON.parse(JSON.stringify(o)); delete o2.track; fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), { fields: fsFields(o2) }); }
+      alertNew(o);
       return r;
     });
+  }
+  /* a push on Wassel's phone (the free ntfy app): the order number and the total, nothing about the family */
+  function alertNew(o) {
+    if (!ALERT_TOPIC || !window.fetch) return;
+    try {
+      fetch('https://ntfy.sh/', {
+        method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+        body: JSON.stringify({ topic: ALERT_TOPIC, title: 'طلب جديد ' + o.code, message: 'المجموع $' + o.total + '، ' + relOf(state.rel).to, priority: 4, tags: ['shopping_cart'], click: SITE_URL + 'admin/#' + o.code })
+      }).catch(function () { });
+    } catch (e) { }
   }
   function waLink(text) { return (WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/') + '?text=' + encodeURIComponent(text); }
   function updateLinks() {
@@ -2318,10 +2361,18 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     fam.unshift({ rel: state.rel, rName: f.rName.trim(), rPhone: f.rPhone.trim(), rArea: f.rArea, rAddr: f.rAddr.trim() });
     p.family = fam.slice(0, 8);
     var orders = (p.orders || []).filter(function (o) { return o.code !== state.code; });
-    orders.unshift({ code: state.code, at: Date.now(), amount: state.amount, total: state.amount + fee(state.amount), rel: state.rel, rName: f.rName.trim() });
+    orders.unshift({ code: state.code, at: Date.now(), amount: state.amount, total: state.amount + fee(state.amount), rel: state.rel, relLabel: relOf(state.rel).label, rName: f.rName.trim(), tk: state.track });
     p.orders = orders.slice(0, 20);
     setProfile(p);
     renderAccount();
+  }
+  /* every order sent from this device, signed in or not, so the tracking page can list them */
+  function rememberTrack() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('wassel-tracks') || '[]') || []; } catch (e) { list = []; }
+    list = list.filter(function (o) { return o && o.code !== state.code; });
+    list.unshift({ code: state.code, tk: state.track, at: Date.now(), total: state.amount + fee(state.amount), rel: relOf(state.rel).label });
+    try { localStorage.setItem('wassel-tracks', JSON.stringify(list.slice(0, 20))); } catch (e) { }
   }
   function welcome() {
     var p = getProfile();
@@ -2441,6 +2492,8 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       this.href = waLink(orderText());
       saveOrder();
       rememberOrder();
+      rememberTrack();
+      $('#trackLink').href = 'track.html#' + state.track;
       $('#afterSend').hidden = false;
       $('#copyOut').hidden = true;
     });
@@ -2451,7 +2504,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       try { navigator.clipboard.writeText(text).then(function () { label.textContent = 'انتسخ الطلب'; }, fallback); } catch (err) { fallback(); }
     });
     $('#newOrder').addEventListener('click', function () {
-      state.code = newCode(); state.form.msg = ''; state.step = 1;
+      state.code = newCode(); state.track = newToken(); state.form.msg = ''; state.step = 1;
       save(); syncInputs(); renderAll();
       $('#afterSend').hidden = true;
       showToast('بلّشنا طلب جديد برقم ' + state.code);
