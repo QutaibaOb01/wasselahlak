@@ -226,7 +226,7 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
     if (!window.fetch) return Promise.resolve(null);
     try {
       return fetch(FS_DOCS + path + (path.indexOf('?') > -1 ? '&' : '?') + 'key=' + FS_KEY, {
-        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
+        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body ? JSON.stringify(body) : undefined
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }

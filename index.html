@@ -889,7 +889,7 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     if (!window.fetch) return Promise.resolve(null);
     try {
       return fetch(FS_DOCS + path + (path.indexOf('?') > -1 ? '&' : '?') + 'key=' + FS_KEY, {
-        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
+        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body ? JSON.stringify(body) : undefined
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
@@ -1259,8 +1259,23 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
     };
   }
   /* sent twice before Wassel touches it: the database keeps the latest copy */
+  /* a beacon: the phone finishes sending it even after it has switched over to WhatsApp */
+  function beacon(url, obj) {
+    try { return !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([JSON.stringify(obj)], { type: 'text/plain;charset=UTF-8' }))); } catch (e) { return false; }
+  }
+  function sentBefore(code) { try { return (JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []).indexOf(code) > -1; } catch (e) { return false; } }
+  function markSent(code) {
+    try { var l = JSON.parse(localStorage.getItem('wassel-sent') || '[]') || []; if (l.indexOf(code) < 0) l.unshift(code); localStorage.setItem('wassel-sent', JSON.stringify(l.slice(0, 40))); } catch (e) { }
+  }
   function saveOrder() {
     var o = orderDoc(), body = { fields: fsFields(o) }, t = { fields: fsFields(trackDoc()) }, tk = state.track;
+    if (!sentBefore(o.code)) {
+      beacon(FS_DOCS + 'orders?documentId=' + encodeURIComponent(o.code) + '&key=' + FS_KEY, body);
+      beacon(FS_DOCS + 'track?documentId=' + tk + '&key=' + FS_KEY, t);
+      alertNew(o);
+      markSent(o.code);
+    }
+    /* then the full exchange, which also replaces an earlier copy when the customer sends again */
     fsSend('POST', 'track?documentId=' + tk, t).then(function (r) {
       if (r && r.status === 409) return fsSend('PATCH', 'track/' + tk + '?currentDocument.exists=true', t);
     });
@@ -1268,19 +1283,15 @@ html[data-theme="dark"] .door-tip{color:#CDBBA5}
       if (r && r.status === 409) return fsSend('PATCH', 'orders/' + encodeURIComponent(o.code) + '?currentDocument.exists=true', body);
       /* a database that does not know tracking keys yet still gets the order */
       if (r && r.status === 403) { var o2 = JSON.parse(JSON.stringify(o)); delete o2.track; fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), { fields: fsFields(o2) }); }
-      alertNew(o);
       return r;
     });
   }
   /* a push on Wassel's phone (the free ntfy app): the order number and the total, nothing about the family */
   function alertNew(o) {
-    if (!ALERT_TOPIC || !window.fetch) return;
-    try {
-      fetch('https://ntfy.sh/', {
-        method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
-        body: JSON.stringify({ topic: ALERT_TOPIC, title: 'طلب جديد ' + o.code, message: 'المجموع $' + o.total + '، ' + relOf(state.rel).to, priority: 4, tags: ['shopping_cart'], click: SITE_URL + 'admin/#' + o.code })
-      }).catch(function () { });
-    } catch (e) { }
+    if (!ALERT_TOPIC) return;
+    var msg = { topic: ALERT_TOPIC, title: 'طلب جديد ' + o.code, message: 'المجموع $' + o.total + '، ' + relOf(state.rel).to, priority: 4, tags: ['shopping_cart'], click: SITE_URL + 'admin/#' + o.code };
+    if (beacon('https://ntfy.sh/', msg)) return;
+    try { fetch('https://ntfy.sh/', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify(msg) }).catch(function () { }); } catch (e) { }
   }
   function waLink(text) { return (WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/') + '?text=' + encodeURIComponent(text); }
   function updateLinks() {
