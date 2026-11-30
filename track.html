@@ -360,7 +360,8 @@ html[data-theme="dark"] .btn-line{border-color:rgba(255,248,238,.26)}
     $('#tSteps').innerHTML = steps(t, w);
     $('#tMoney').innerHTML = '<dt>المبلغ للتسوّق</dt><dd>' + money(t.budget) + '</dd><dt>رسوم الخدمة والتوصيل</dt><dd>' + money(t.fee) + '</dd><dt class="total">المجموع</dt><dd class="total">' + money(t.total) + '</dd>';
     $('#tPaid').innerHTML = t.paid ? '<p class="paid"><svg aria-hidden="true"><use href="#i-check"/></svg>وصل الدفع</p>'
-      : t.status === 'cancelled' ? '' : '<p class="unpaid">' + (pay ? 'لسا ما وصل الدفع.' + (isPayPal(pay) ? ' بتدفع بـ PayPal: بحسابك أو بالفيزا والماستركارد. اكتب رقم الطلب بالملاحظة إذا فيك.' : '') : 'ما بتدفع شي قبل ما نتفق مع ' + esc(w.n) + ' عالوقت.') + '</p>';
+      : t.status === 'cancelled' ? '' : '<p class="unpaid">' + (pay ? 'لسا ما وصل الدفع.' + (isPayPal(pay) ? ' بتدفع بـ PayPal: بحسابك أو بالفيزا والماستركارد. اكتب رقم الطلب بالملاحظة إذا فيك.' : '')
+        : t.fam === 'ok' || t.fam === 'later' ? 'لسا ما وصل الدفع. منبعتلك رابطه عالواتساب.' : 'ما بتدفع شي قبل ما نتفق مع ' + esc(w.n) + ' عالوقت.') + '</p>';
     var sp = $('#tSpent');
     if (t.spent != null && t.spent !== '' && t.budget != null) {
       var left = Math.round((+t.budget - +t.spent) * 100) / 100, done = t.status === 'delivered';
