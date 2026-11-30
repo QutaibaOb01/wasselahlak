@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول | وصّل لأهلك</title>
+<meta name="description" content="ادخل برقم الواتساب لنعبّيلك طلبك أسرع ولتلاقي عناوين أهلك محفوظة، أو كمّل كضيف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EE;--paper:#FFFFFF;--ink:#2B1E1A;--ink-2:#6E5B55;--line:#EADDCB;
+  --primary:#007A3D;--primary-hover:#00692F;--primary-deep:#0B5E33;--primary-tint:#E6EFDF;
+  --red:#C8283A;--error:#B3261E;
+  --font-hand:'Aref Ruqaa','Amiri','Traditional Arabic',serif;
+  --font-body:'IBM Plex Sans Arabic','Segoe UI','Noto Sans Arabic',Tahoma,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75}
+h1,h2,p{margin:0}
+a{color:var(--primary-deep)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:10px}
+.ribbon{position:fixed;inset-inline:0;top:0;height:6px;z-index:5;background:linear-gradient(to bottom,#007A3D 0 2px,#FFFFFF 2px 4px,#000000 4px 6px)}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:100vh}
+
+/* the night side: where they are, right now */
+.night{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:56px 56px 48px;color:#FFF8EE;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.9),transparent 60%),radial-gradient(1px 1px at 28% 9%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1.4px 1.4px at 46% 22%,rgba(255,255,255,.85),transparent 60%),radial-gradient(1px 1px at 63% 12%,rgba(255,255,255,.6),transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 26%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1px 1px at 88% 8%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1px 1px at 35% 34%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.3px 1.3px at 58% 38%,rgba(255,255,255,.65),transparent 60%),
+    radial-gradient(130% 60% at 50% 100%,rgba(255,176,110,.26),transparent 62%),
+    linear-gradient(to bottom,#0B1028 0%,#18142A 55%,#1C1411 100%)}
+.now{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:rgba(255,248,238,.82)}
+.now .dot{width:8px;height:8px;border-radius:50%;background:#7FD1A0;box-shadow:0 0 0 4px rgba(127,209,160,.22);flex:none}
+.night blockquote{position:relative;z-index:1;margin:0;font-family:var(--font-hand);font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1.35}
+.night blockquote span{display:block}
+.night .sub{position:relative;z-index:1;font-size:17px;color:rgba(255,248,238,.8);max-width:26em}
+
+/* the form side */
+.side{display:flex;align-items:center;justify-content:center;padding:56px 24px}
+.card{width:min(100%,440px);display:flex;flex-direction:column;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px;color:var(--primary)}
+.brand span{font-family:var(--font-hand);font-weight:700;font-size:34px;line-height:1;padding-top:4px}
+.card h1{font-family:var(--font-hand);font-weight:700;font-size:clamp(38px,4vw,52px);line-height:1.35}
+.lead{color:var(--ink-2);font-size:17px}
+form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:15px}
+.field input{min-height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);font:500 17px var(--font-body);color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,122,61,.16)}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.field input[dir="ltr"]{text-align:left}
+.err{min-height:0;font-size:14px;color:var(--error)}
+.err:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 16px var(--font-body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-line{background:var(--paper);color:var(--ink);border-color:rgba(43,30,26,.28)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-block{width:100%}
+.or{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-size:14px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.guest-why{font-size:14px;color:var(--ink-2);text-align:center;margin-top:-6px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--primary-tint);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--primary-deep)}
+.note svg{width:20px;height:20px;flex:none;margin-top:2px}
+
+/* signed in */
+.who{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.who .av{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.who strong{display:block;font-size:17px;line-height:1.4}
+.who bdi{font-size:14px;color:var(--ink-2)}
+.card h2{font-size:17px;font-weight:700;margin-top:6px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.list li span{color:var(--ink-2);font-size:14px}
+.list li b{font-variant-numeric:tabular-nums}
+.empty{font-size:14px;color:var(--ink-2)}
+.out{align-self:flex-start;background:none;border:0;padding:6px 0;font:600 14px var(--font-body);color:var(--error);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .night{padding:34px 24px 30px;gap:14px;min-height:0}
+  .night blockquote{font-size:36px}
+  .night .sub{font-size:15px}
+  .side{padding:28px 20px 48px;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="ribbon" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="jas" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 50C38 41 37 19 52 8c12 10 10 32-2 42z"/><path d="M50 50C38 41 37 19 52 8c12 10 10 32-2 42z" transform="rotate(72 50 50)"/><path d="M50 50C38 41 37 19 52 8c12 10 10 32-2 42z" transform="rotate(144 50 50)"/><path d="M50 50C38 41 37 19 52 8c12 10 10 32-2 42z" transform="rotate(216 50 50)"/><path d="M50 50C38 41 37 19 52 8c12 10 10 32-2 42z" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#E9B44C"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></symbol>
+</defs>
+</svg>
+
+<main class="shell">
+<section class="night" aria-label="الشام هلّق">
+<p class="now"><span class="dot" aria-hidden="true"></span><span id="nowText">هلّق بالشام</span></p>
+<blockquote><span>إنت بعيد،</span><span>بس فيك تكون حدّهم</span></blockquote>
+<p class="sub" id="nightSub">أهلك تحت نفس السما. ادخل، أو كمّل كضيف، وخلّي طلبهن يوصل لباب البيت.</p>
+</section>
+
+<section class="side">
+<div class="card">
+<a class="brand" href="index.html" aria-label="وصّل لأهلك، للرئيسية"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#jas"/></svg><span>وصّل</span></a>
+
+<div id="guestView">
+<div class="card" style="width:100%">
+<h1>أهلا فيك</h1>
+<p class="lead">ادخل برقم الواتساب لنعبّيلك طلبك أسرع، ولتلاقي عناوين أهلك محفوظة.</p>
+<form id="loginForm" novalidate>
+<div class="field"><label for="name">اسمك</label><input id="name" name="name" autocomplete="name" placeholder="مثلاً: أحمد" aria-describedby="nameErr"><p class="err" id="nameErr"></p></div>
+<div class="field"><label for="phone">رقم الواتساب</label><input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="+49 151 2345678" aria-describedby="phoneErr"><p class="err" id="phoneErr"></p></div>
+<button class="btn btn-primary btn-block" type="submit">ادخل</button>
+</form>
+<p class="or">أو</p>
+<a class="btn btn-line btn-block" href="index.html#build">كمّل كضيف</a>
+<p class="guest-why">الطلب كلو بيمشي عالواتساب، فما في داعي تسجّل إذا ما بدك.</p>
+<p class="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز بس، وما منبعتهن لحدا.</span></p>
+</div>
+</div>
+
+<div id="memberView" hidden>
+<div class="card" style="width:100%">
+<h1 id="hiTitle">أهلا</h1>
+<div class="who"><span class="av" id="hiAv" aria-hidden="true"></span><div><strong id="hiName"></strong><bdi dir="ltr" id="hiPhone"></bdi></div></div>
+<a class="btn btn-primary btn-block" href="index.html#build">جهّز طلب جديد</a>
+<h2>أهلك المحفوظين</h2>
+<ul class="list" id="famList"></ul>
+<p class="empty" id="famEmpty">بعد أول طلب بتبعته من هالجهاز، بتلاقي أهلك هون وبتعبّي معلوماتهن بكبسة.</p>
+<h2>طلباتك</h2>
+<ul class="list" id="orderList"></ul>
+<p class="empty" id="orderEmpty">لسا ما بعتت طلبات من هالجهاز.</p>
+<button type="button" class="out" id="logout">اطلع وامسح معلوماتي من هالجهاز</button>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PKEY = 'wassel-profile-v1';
+  var REL = { mom: 'أمي', dad: 'أبوي', grandma: 'ستّي', grandpa: 'جدّي', sister: 'أختي', brother: 'أخوي', dear: 'حدا غالي' };
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function get() { try { var p = JSON.parse(localStorage.getItem(PKEY) || 'null'); return p && p.name ? p : null; } catch (e) { return null; } }
+  function set(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+
+  /* the time in Damascus, as on the home page */
+  var tf = null, df = null;
+  try { tf = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit' }); df = new Intl.DateTimeFormat('ar-SY', { timeZone: 'Asia/Damascus', weekday: 'long' }); } catch (e) { }
+  function tick() { if (tf) $('#nowText').textContent = 'هلّق بالشام ' + tf.format(new Date()) + '، ' + df.format(new Date()); }
+  tick(); setInterval(tick, 30000);
+
+  function setErr(id, msg) { var i = document.getElementById(id); $('#' + id + 'Err').textContent = msg; if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
+
+  function show() {
+    var p = get();
+    $('#guestView').hidden = !!p;
+    $('#memberView').hidden = !p;
+    if (!p) return;
+    var first = p.name.trim().split(/\s+/)[0];
+    document.title = 'حسابك | وصّل لأهلك';
+    $('#hiTitle').textContent = 'أهلا ' + first;
+    $('#hiAv').textContent = first.charAt(0);
+    $('#hiName').textContent = p.name;
+    $('#hiPhone').textContent = p.phone;
+    var fam = p.family || [], orders = p.orders || [];
+    $('#famList').innerHTML = fam.map(function (m) { return '<li><div>' + esc(REL[m.rel] || '') + ' <span>' + esc(m.rName) + '</span></div><span>' + esc(m.rArea || '') + '</span></li>'; }).join('');
+    $('#famEmpty').hidden = fam.length > 0;
+    var dfmt = null; try { dfmt = new Intl.DateTimeFormat('ar-SY', { day: 'numeric', month: 'long' }); } catch (e) { }
+    $('#orderList').innerHTML = orders.map(function (o) {
+      return '<li><div><b dir="ltr">' + esc(o.code) + '</b> <span>' + esc((REL[o.rel] ? 'ل' + REL[o.rel] : '')) + (dfmt ? '، ' + dfmt.format(new Date(o.at)) : '') + '</span></div><b dir="ltr">$' + esc(o.total || o.amount) + '</b></li>';
+    }).join('');
+    $('#orderEmpty').hidden = orders.length > 0;
+  }
+
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#name').value.trim(), phone = $('#phone').value.trim(), ok = true;
+    setErr('name', ''); setErr('phone', '');
+    if (name.length < 2) { setErr('name', 'اكتب اسمك، منستعمله بالطلب وبالكرت.'); ok = false; }
+    if (digits(phone).length < 8) { setErr('phone', 'اكتب رقم الواتساب مع رمز البلد، مثلاً ‎+49 151 2345678'); ok = false; }
+    if (!ok) { (name.length < 2 ? $('#name') : $('#phone')).focus(); return; }
+    var old = get(), p = old && digits(old.phone) === digits(phone) ? old : { family: [], orders: [] };
+    p.name = name; p.phone = phone; p.since = p.since || Date.now();
+    if (!set(p)) { setErr('phone', 'ما قدرنا نحفظ معلوماتك على هالجهاز. فيك تكمّل كضيف.'); return; }
+    location.href = 'index.html?welcome=1#build';
+  });
+
+  var armed = false, armTimer;
+  $('#logout').addEventListener('click', function () {
+    if (!armed) { armed = true; this.textContent = 'متأكد؟ اكبس كمان مرة لنمسح معلوماتك'; var b = this; clearTimeout(armTimer); armTimer = setTimeout(function () { armed = false; b.textContent = 'اطلع وامسح معلوماتي من هالجهاز'; }, 5000); return; }
+    try { localStorage.removeItem(PKEY); } catch (e) { }
+    armed = false; this.textContent = 'اطلع وامسح معلوماتي من هالجهاز';
+    show(); $('#name').focus();
+  });
+
+  show();
+})();
+</script>
+</body>
+</html>
