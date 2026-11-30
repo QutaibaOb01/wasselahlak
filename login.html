@@ -166,7 +166,7 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
 <p class="or">أو</p>
 <a class="btn btn-line btn-block" href="index.html#build">كمّل كضيف</a>
 <p class="guest-why">الطلب كلو بيمشي عالواتساب، فما في داعي تسجّل إذا ما بدك.</p>
-<p class="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyNote">ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز بس، وما منبعتهن لحدا.</span></p>
+<p class="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyNote">ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز وبسجلّ زبائن وصّل، لنتواصل معك عالواتساب بخصوص طلباتك. وما منشاركهن مع حدا.</span></p>
 </div>
 </div>
 
@@ -206,30 +206,39 @@ html[data-theme="dark"] .btn-line:hover{border-color:var(--ink)}
   function tick() { if (tf) $('#nowText').textContent = 'هلّق بالشام ' + tf.format(new Date()) + '، ' + df.format(new Date()); }
   tick(); setInterval(tick, 30000);
 
-  /* sign-ins reach Wassel on WhatsApp through CallMeBot; the number and key live in notify.json on GitHub */
-  var NOTIFY_URLS = ['https://raw.githubusercontent.com/QutaibaOb01/wasselahlak/main/notify.json', 'notify.json'];
-  var notifyCfg = new Promise(function (resolve) {
-    if (!window.fetch) return resolve(null);
-    var v = Math.floor(Date.now() / 60000);
-    (function next(i) {
-      if (i >= NOTIFY_URLS.length) return resolve(null);
-      var done = false, t = setTimeout(function () { if (!done) { done = true; next(i + 1); } }, 3000);
-      fetch(NOTIFY_URLS[i] + '?v=' + v, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-        .then(function (c) { if (done) return; done = true; clearTimeout(t); if (c && c.apikey && c.phone) resolve(c); else resolve(null); })
-        .catch(function () { if (done) return; done = true; clearTimeout(t); next(i + 1); });
-    })(0);
-  });
-  notifyCfg.then(function (c) { if (c) $('#privacyNote').textContent = 'ما في كلمة سر. اسمك ورقمك بينحفظوا على هالجهاز، وبيوصلونا عالواتساب لنخدمك أسرع. وما منشاركهن مع حدا.'; });
+  /* every sign-in lands in Wassel's list of customers (Firebase), one record per WhatsApp number */
+  var FS_KEY = 'AIzaSyBnVVJM3AdG1gzbQme6XaKydivsw3lMheM';
+  var FS_DOCS = 'https://firestore.googleapis.com/v1/projects/wasselahlak/databases/(default)/documents/';
+  function fsVal(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (v instanceof Date) return { timestampValue: v.toISOString() };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(fsVal) } };
+    if (typeof v === 'object') return { mapValue: { fields: fsFields(v) } };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Math.floor(v) === v ? { integerValue: String(v) } : { doubleValue: v };
+    return { stringValue: String(v) };
+  }
+  function fsFields(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = fsVal(o[k]); }); return f; }
+  function fsNum(v) { return !v ? NaN : v.integerValue != null ? +v.integerValue : v.doubleValue != null ? +v.doubleValue : NaN; }
+  function fsSend(method, path, body) {
+    if (!window.fetch) return Promise.resolve(null);
+    try {
+      return fetch(FS_DOCS + path + (path.indexOf('?') > -1 ? '&' : '?') + 'key=' + FS_KEY, {
+        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
   function notifySignin(p) {
-    return notifyCfg.then(function (c) {
-      if (!c) return;
-      var text = 'تسجيل جديد على «وصّل لأهلك»\nالاسم: ' + p.name + '\nالواتساب: ' + p.phone + '\nhttps://wa.me/' + digits(p.phone);
-      var url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(c.phone) + '&apikey=' + encodeURIComponent(c.apikey) + '&text=' + encodeURIComponent(text);
-      return Promise.race([
-        fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () { }),
-        new Promise(function (r) { setTimeout(r, 2500); })
-      ]);
-    }).catch(function () { });
+    var d = String(p.phone || '').replace(/\D/g, '').replace(/^00/, ''), now = new Date();
+    if (d.length < 7 || d.length > 16) return Promise.resolve();
+    var fields = { name: String(p.name).slice(0, 80), phone: String(p.phone).slice(0, 40), first: now, last: now, from: /; wv\)/.test(navigator.userAgent) ? 'التطبيق' : 'الموقع' };
+    var save = fsSend('POST', 'people?documentId=' + d, { fields: fsFields(fields) }).then(function (r) {
+      if (r && r.status === 409) {
+        delete fields.first;
+        return fsSend('PATCH', 'people/' + d + '?updateMask.fieldPaths=name&updateMask.fieldPaths=phone&updateMask.fieldPaths=last&updateMask.fieldPaths=from', { fields: fsFields(fields) });
+      }
+    });
+    return Promise.race([save, new Promise(function (r) { setTimeout(r, 2500); })]);
   }
 
   function setErr(id, msg) { var i = document.getElementById(id); $('#' + id + 'Err').textContent = msg; if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }

@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // the dashboard: only Wassel's Google account (the real address is in the rules published on Firebase, not here)
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email == 'WASSEL_GOOGLE_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
+    function str(v, n) { return v is string && v.size() <= n; }
+    function num(v, lo, hi) { return (v is int || v is float) && v >= lo && v <= hi; }
+
+    // an order exactly as the site sends it, the moment the customer taps send
+    function siteOrder(d, id) {
+      return d.keys().hasOnly(['code', 'status', 'createdAt', 'updatedAt', 'createdBy', 'budget', 'fee', 'total', 'currency',
+                               'split', 'notes', 'shops', 'leftover', 'recipient', 'card', 'sender', 'spent', 'internal',
+                               'photos', 'history', 'source', 'demo'])
+        && d.code == id && d.status == 'new' && d.source == 'site' && d.demo == false && d.createdBy == null
+        && num(d.budget, 1, 10000) && num(d.fee, 0, 2000) && num(d.total, 1, 12000) && d.currency == 'USD'
+        && str(d.createdAt, 40) && str(d.updatedAt, 40)
+        && d.split is list && d.split.size() <= 20
+        && str(d.notes, 400) && str(d.shops, 200) && str(d.leftover, 120) && str(d.card, 300)
+        && d.recipient is map && d.recipient.keys().hasOnly(['name', 'rel', 'phone', 'area', 'addr', 'time'])
+        && str(d.recipient.name, 80) && d.recipient.name.size() > 0
+        && str(d.recipient.rel, 40) && str(d.recipient.phone, 40) && str(d.recipient.area, 80)
+        && str(d.recipient.addr, 300) && str(d.recipient.time, 40)
+        && d.sender is map && d.sender.keys().hasOnly(['name', 'phone'])
+        && str(d.sender.name, 80) && str(d.sender.phone, 40)
+        && d.spent == null && d.internal == '' && d.photos == {'receipt': null, 'delivery': null}
+        && d.history is list && d.history.size() == 1;
+    }
+    // sent again before anyone at Wassel touched it: the latest copy wins
+    function untouched(r) {
+      return r.source == 'site' && r.status == 'new' && r.history.size() == 1
+        && !('family' in r) && !('payment' in r) && !('archived' in r);
+    }
+
+    match /orders/{id} {
+      allow read: if owner();
+      allow create: if owner() || (id.matches('^W-[A-Z0-9]{4}$') && id != 'W-DEMO' && siteOrder(request.resource.data, id));
+      allow update: if owner() || (untouched(resource.data) && siteOrder(request.resource.data, id));
+      allow delete: if false;
+    }
+
+    // the price is public, so the site can show it
+    match /settings/{id} {
+      allow read: if id == 'fees' || owner();
+      allow write: if owner();
+    }
+
+    // people who sign in on the site: one record per WhatsApp number
+    match /people/{id} {
+      allow read, delete: if owner();
+      allow create, update: if id.matches('^[0-9]{7,16}$')
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'first', 'last', 'from'])
+        && str(request.resource.data.name, 80) && request.resource.data.name.size() >= 2
+        && str(request.resource.data.phone, 40) && str(request.resource.data.from, 20)
+        && request.resource.data.first is timestamp && request.resource.data.last is timestamp
+        && (resource == null || request.resource.data.first == resource.data.first);
+    }
+
+    // receipt and delivery photos
+    match /photos/{id} {
+      allow read, write: if owner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

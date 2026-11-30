@@ -820,6 +820,28 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
   'use strict';
 
   /* ===== إعدادات وصّل: عدّلها هون ===== */
+  /* every order and sign-in also lands in Wassel's database (Firebase), the moment it's sent */
+  var FS_KEY = 'AIzaSyBnVVJM3AdG1gzbQme6XaKydivsw3lMheM';
+  var FS_DOCS = 'https://firestore.googleapis.com/v1/projects/wasselahlak/databases/(default)/documents/';
+  function fsVal(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (v instanceof Date) return { timestampValue: v.toISOString() };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(fsVal) } };
+    if (typeof v === 'object') return { mapValue: { fields: fsFields(v) } };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Math.floor(v) === v ? { integerValue: String(v) } : { doubleValue: v };
+    return { stringValue: String(v) };
+  }
+  function fsFields(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = fsVal(o[k]); }); return f; }
+  function fsNum(v) { return !v ? NaN : v.integerValue != null ? +v.integerValue : v.doubleValue != null ? +v.doubleValue : NaN; }
+  function fsSend(method, path, body) {
+    if (!window.fetch) return Promise.resolve(null);
+    try {
+      return fetch(FS_DOCS + path + (path.indexOf('?') > -1 ? '&' : '?') + 'key=' + FS_KEY, {
+        method: method, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
   var WHATSAPP_NUMBER = '962798313778';      // رقم واتساب وصّل بالصيغة الدولية بلا + ولا مسافات، مثلاً 962790000000
   var FEE_PERCENT = 10;          // رسوم الخدمة والتوصيل كنسبة من المبلغ
   var FEE_MIN = 3;               // أقل رسوم بالدولار
@@ -911,11 +933,16 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
   function loadPrices() {
     if (!window.fetch) return;
     var v = Math.floor(Date.now() / 60000);
+    var sources = [function () {
+      return fetch(FS_DOCS + 'settings/fees?key=' + FS_KEY, { cache: 'no-store', credentials: 'omit' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (d) { var f = (d && d.fields) || {}; return { fee_percent: fsNum(f.percent), fee_min: fsNum(f.min) }; });
+    }].concat(PRICE_URLS.map(function (u) {
+      return function () { return fetch(u + '?v=' + v, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+    }));
     (function next(i) {
-      if (i >= PRICE_URLS.length) return;
+      if (i >= sources.length) return;
       var done = false, t = setTimeout(function () { if (!done) { done = true; next(i + 1); } }, 4000);
-      fetch(PRICE_URLS[i] + '?v=' + v, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-        .then(function (c) { if (done) return; done = true; clearTimeout(t); if (!applyPrices(c)) next(i + 1); })
+      sources[i]().then(function (c) { if (done) return; done = true; clearTimeout(t); if (!applyPrices(c)) next(i + 1); })
         .catch(function () { if (done) return; done = true; clearTimeout(t); next(i + 1); });
     })(0);
   }
@@ -1138,6 +1165,30 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     L.push('');
     L.push('من: ' + (line(f.sName) || '-'));
     return L.join('\n');
+  }
+  /* the same order as a database record, shaped the way the dashboard keeps it */
+  function cut(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+  function orderDoc() {
+    var r = relOf(state.rel), f = state.form, p = getProfile(), now = new Date().toISOString(), fe = fee(state.amount), split = [];
+    state.cats.forEach(function (id) { var v = state.split[id] || 0; if (v > 0) split.push({ cat: cut(catOf(id).name, 60), amount: v }); });
+    if (unallocated() > 0) split.push({ cat: 'على ذوقكن', amount: unallocated() });
+    return {
+      code: state.code, status: 'new', createdAt: now, updatedAt: now, createdBy: null,
+      budget: state.amount, fee: fe, total: state.amount + fe, currency: 'USD',
+      split: split.slice(0, 20), notes: cut(state.notes, 400), shops: cut(f.shops, 200), leftover: cut(state.leftover, 120),
+      recipient: { name: cut(f.rName, 80), rel: cut(r.label, 40), phone: cut(f.rPhone, 40), area: cut(f.rArea, 80), addr: cut(f.rAddr, 300), time: cut(f.time, 40) },
+      card: cut(f.msg, 300), sender: { name: cut(f.sName, 80), phone: cut(p && p.phone, 40) },
+      spent: null, internal: '', photos: { receipt: null, delivery: null },
+      history: [{ status: 'new', at: now, by: null }], source: 'site', demo: false
+    };
+  }
+  /* sent twice before Wassel touches it: the database keeps the latest copy */
+  function saveOrder() {
+    var o = orderDoc(), body = { fields: fsFields(o) };
+    return fsSend('POST', 'orders?documentId=' + encodeURIComponent(o.code), body).then(function (r) {
+      if (r && r.status === 409) return fsSend('PATCH', 'orders/' + encodeURIComponent(o.code) + '?currentDocument.exists=true', body);
+      return r;
+    });
   }
   function waLink(text) { return (WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/') + '?text=' + encodeURIComponent(text); }
   function updateLinks() {
@@ -2339,6 +2390,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
       if (e3.length) { e.preventDefault(); goStep(3); showErrors(e3); $('#sendErr').textContent = 'كمّل معلومات المستلم بالخطوة الثالثة.'; return; }
       if (e4.length) { e.preventDefault(); goStep(4); showErrors(e4); $('#sendErr').textContent = 'اكتب اسمك بالخطوة الرابعة.'; return; }
       this.href = waLink(orderText());
+      saveOrder();
       rememberOrder();
       $('#afterSend').hidden = false;
       $('#copyOut').hidden = true;
