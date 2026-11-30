@@ -16,4 +16,4 @@
 
 ## الاستضافة
 
-الموقع منشور على GitHub Pages من فرع `main`. لربطه بدومين خاص (مثلاً `wasselahlak.com`) أضف ملف `CNAME` فيه اسم الدومين، وعدّل الـ DNS عند شركة الدومين.
+الموقع منشور على GitHub Pages من فرع `gh-pages`، وهو نسخة طبق الأصل عن `main`. بعد أي تعديل على `main` ابعته كمان لـ `gh-pages`: `git push origin main:gh-pages`. لربطه بدومين خاص (مثلاً `wasselahlak.com`) أضف ملف `CNAME` فيه اسم الدومين، وعدّل الـ DNS عند شركة الدومين.

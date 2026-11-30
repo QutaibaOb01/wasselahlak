@@ -804,7 +804,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
   'use strict';
 
   /* ===== إعدادات وصّل: عدّلها هون ===== */
-  var WHATSAPP_NUMBER = '';      // رقم واتساب وصّل بالصيغة الدولية بلا + ولا مسافات، مثلاً 962790000000
+  var WHATSAPP_NUMBER = '962798313778';      // رقم واتساب وصّل بالصيغة الدولية بلا + ولا مسافات، مثلاً 962790000000
   var FEE_PERCENT = 10;          // رسوم الخدمة والتوصيل كنسبة من المبلغ
   var FEE_MIN = 3;               // أقل رسوم بالدولار
   var AMOUNTS = [25, 50, 75, 100, 150, 200];
@@ -961,7 +961,7 @@ html[data-theme="dark"] .site-head.on-sky .theme .moon{color:#FFF1CC}
     $('#faqList').innerHTML = faq.map(function (q) {
       return '<details><summary>' + q[0] + '<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>' + q[1] + '</p></details>';
     }).join('');
-    $('#waNumText').textContent = WHATSAPP_NUMBER ? '+' + WHATSAPP_NUMBER : '';
+    $('#waNumText').innerHTML = WHATSAPP_NUMBER ? '<bdi dir="ltr">+' + WHATSAPP_NUMBER.replace(/\D/g, '') + '</bdi>' : '';
   }
 
   function cardDefault() {
