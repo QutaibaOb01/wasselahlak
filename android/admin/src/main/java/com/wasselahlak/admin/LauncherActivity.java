@@ -6,9 +6,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
-/** Opens the Wassel dashboard on Claude in a Chrome tab, where the owner is already signed in. */
+/** Opens the Wassel dashboard on GitHub Pages in a Chrome tab; Chrome keeps the owner signed in with Google. */
 public class LauncherActivity extends Activity {
-    static final String DASHBOARD = "https://claude.ai/artifact/WpehGeF5TUDbMxZPB3DBu9";
+    static final String DASHBOARD = "https://qutaibaob01.github.io/wasselahlak/admin/";
 
     @Override
     protected void onCreate(Bundle state) {
