@@ -676,7 +676,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
   function newToken() { var b = new Uint8Array(16), s = ''; try { crypto.getRandomValues(b); } catch (e) { for (var k = 0; k < 16; k++) b[k] = Math.floor(Math.random() * 256); } for (var i = 0; i < 16; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   /* the 22 countries the site serves; an order without one is from before (Syria) */
   var CTRY = {"sy": "سوريا", "lb": "لبنان", "jo": "الأردن", "ps": "فلسطين", "eg": "مصر", "sd": "السودان", "iq": "العراق", "sa": "السعودية", "kw": "الكويت", "ae": "الإمارات", "qa": "قطر", "bh": "البحرين", "om": "عُمان", "ye": "اليمن", "ly": "ليبيا", "tn": "تونس", "dz": "الجزائر", "ma": "المغرب", "mr": "موريتانيا", "so": "الصومال", "dj": "جيبوتي", "km": "جزر القمر"};
-  /* no country on the order (an old page, an edited message): the recipient's dialling code tells it */
+  /* dialling codes: for a pasted message that names no country, and for the family's number written the local way */
   var DIAL = {"963": "sy", "961": "lb", "962": "jo", "970": "ps", "20": "eg", "249": "sd", "964": "iq", "966": "sa", "965": "kw", "971": "ae", "974": "qa", "973": "bh", "968": "om", "967": "ye", "218": "ly", "216": "tn", "213": "dz", "212": "ma", "222": "mr", "252": "so", "253": "dj", "269": "km"};
   function ccFromPhone(p) {
     var d = String(p || '').replace(/[\u0660-\u0669]/g, function (x) { return x.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (x) { return x.charCodeAt(0) - 0x6F0; }).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
@@ -685,7 +685,8 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     for (var n = 3; n >= 1; n--) { var c = DIAL[d.slice(0, n)]; if (c) return c; }
     return '';
   }
-  function ccOf(o) { return o && CTRY[o.country] ? o.country : (o && ccFromPhone((o.recipient || {}).phone)) || 'sy'; }
+  /* an order without a country is from before the Arab countries: Syria */
+  function ccOf(o) { return o && CTRY[o.country] ? o.country : 'sy'; }
   function flagImg(cc, w) { return '<img class="cflag" src="../flags/' + cc + '.svg" alt="' + CTRY[cc] + '" title="' + CTRY[cc] + '" width="' + (w || 20) + '" height="' + Math.round((w || 20) * .75) + '">'; }
   /* the customer's tracking page, in the customer's own country and dialect */
   function trackLink(o) { return o && /^[A-Za-z0-9_-]{22}$/.test(o.track || '') ? SITE_URL + 'track.html?c=' + ccOf(o) + '#' + o.track : ''; }
@@ -906,6 +907,7 @@ html[data-theme="dark"] .safety.late{color:#F2C46D}
     var nm = function (x) { return String(x || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/^ال/, '').trim(); };
     var cn = nm(get('البلد')); o.country = ''; Object.keys(CTRY).forEach(function (c) { if (cn && nm(CTRY[c]) === cn) o.country = c; });
     if (!o.country) { var tc = (text.match(/track\.html\?c=([a-z]{2})#/) || [])[1]; if (tc && CTRY[tc]) o.country = tc; }
+    if (!o.country && /track\.html#/.test(text)) o.country = 'sy';
     if (!o.country) o.country = ccFromPhone(o.rPhone);
     return o;
   }
